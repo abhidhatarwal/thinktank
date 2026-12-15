@@ -1,0 +1,46 @@
+import { NextResponse } from "next/server";
+import { buildDemonstrationPdfBuffer, readLocalUpload } from "@/lib/data/local-store";
+import { hasMinimumRole } from "@/lib/security";
+import { getCurrentSession } from "@/lib/services/auth";
+import { getPublicationById, recordPublicationDownload } from "@/lib/services/repository";
+
+export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params;
+  const pub = await getPublicationById(id);
+  if (!pub) {
+    return NextResponse.json({ error: "Publication not found." }, { status: 404 });
+  }
+
+  // Enforce permission check for non-public or unpublished documents
+  if (!pub.isPublic || pub.status !== "published") {
+    const session = await getCurrentSession();
+    if (!session || !hasMinimumRole(session.user.roleSlug, "researcher")) {
+      return NextResponse.json({ error: "Forbidden: restricted document requires staff authorization." }, { status: 403 });
+    }
+  }
+
+  await recordPublicationDownload(pub.id);
+
+  let pdfBuffer: Buffer | null = null;
+  if (pub.pdfStoragePath) {
+    pdfBuffer = readLocalUpload(pub.pdfStoragePath);
+  }
+  if (!pdfBuffer) {
+    pdfBuffer = buildDemonstrationPdfBuffer({
+      title: pub.title,
+      author: pub.authorName,
+      abstract: pub.abstract,
+      year: pub.publicationYear,
+      doi: pub.doi,
+    });
+  }
+
+  return new NextResponse(new Uint8Array(pdfBuffer), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="${pub.slug}.pdf"`,
+      "Cache-Control": "private, no-store",
+    },
+  });
+}

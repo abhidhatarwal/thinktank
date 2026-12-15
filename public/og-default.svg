@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#101A2C"/>
+  <g stroke="#B69A62" stroke-opacity="0.16" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="473" x2="1200" y2="473"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+  <circle cx="930" cy="315" r="185" stroke="#B69A62" stroke-opacity="0.45" stroke-width="1.5"/>
+  <ellipse cx="930" cy="315" rx="92" ry="185" stroke="#F4F0E7" stroke-opacity="0.25" stroke-width="1.2"/>
+  <circle cx="930" cy="315" r="10" fill="#B69A62"/>
+  <text x="96" y="210" fill="#B69A62" font-family="sans-serif" font-size="18" letter-spacing="5">INDEPENDENT RESEARCH &amp; STRATEGIC ANALYSIS</text>
+  <text x="96" y="290" fill="#FFFFFF" font-family="Georgia, serif" font-size="54" font-weight="700">THUGGEE AND DACOITY</text>
+  <text x="96" y="356" fill="#FFFFFF" font-family="Georgia, serif" font-size="54" font-weight="700">DEPARTMENT</text>
+  <line x1="96" y1="398" x2="260" y2="398" stroke="#B69A62" stroke-width="2.5"/>
+  <text x="96" y="452" fill="#F4F0E7" font-family="Georgia, serif" font-size="30" font-style="italic">TDD — Insight Unveiled.</text>
+</svg>

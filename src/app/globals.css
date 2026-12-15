@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101A2C;
+  --color-charcoal: #17191D;
+  --color-gold: #B69A62;
+  --color-ivory: #F4F0E7;
+  --color-slate-muted: #747D89;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-ibm-plex), system-ui, sans-serif;
+}
+
+:root {
+  --tdd-navy: #101A2C;
+  --tdd-charcoal: #17191D;
+  --tdd-gold: #B69A62;
+  --tdd-ivory: #F4F0E7;
+  --tdd-slate: #747D89;
+  --tdd-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #17191D;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-label-meta {
+  font-family: var(--font-ibm-plex), system-ui, sans-serif;
+}
+
+/* Editorial Prose Typography */
+.tdd-prose {
+  color: #17191D;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.tdd-prose h2 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: #101A2C;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.25;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #E5DFD3;
+}
+
+.tdd-prose h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: #101A2C;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.tdd-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.tdd-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1.15rem 1.5rem;
+  background-color: #F4F0E7;
+  border-left: 3px solid #B69A62;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #101A2C;
+}
+
+.tdd-prose ul,
+.tdd-prose ol {
+  margin: 1rem 0 1.4rem 1.5rem;
+}
+
+.tdd-prose ul {
+  list-style-type: disc;
+}
+
+.tdd-prose ol {
+  list-style-type: decimal;
+}
+
+.tdd-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.tdd-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.92rem;
+}
+
+.tdd-prose th {
+  background-color: #101A2C;
+  color: #FFFFFF;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-ibm-plex), sans-serif;
+}
+
+.tdd-prose td {
+  border-bottom: 1px solid #E5DFD3;
+  padding: 0.65rem 0.9rem;
+}
+
+.tdd-prose tr:nth-child(even) td {
+  background-color: #FAF8F3;
+}
+
+.tdd-prose a {
+  color: #101A2C;
+  text-decoration: underline;
+  text-decoration-color: #B69A62;
+  text-underline-offset: 3px;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .tdd-prose {
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+}
