@@ -39,28 +39,32 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
     <header className="sticky top-0 z-40 border-b border-[#E4DFD4] bg-white/95 backdrop-blur-sm">
       {/* Institutional utility bar */}
       <div className="bg-[#101A2C] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-[11px] tracking-wider uppercase sm:px-6 lg:px-8">
-          <span className="font-label-meta text-[#F4F0E7]/85">
-            Independent Research &amp; Strategic Analysis Institution
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[10.5px] sm:text-[11px] tracking-wider uppercase sm:px-6 lg:px-8">
+          <span className="font-label-meta min-w-0 truncate text-[#F4F0E7]/85">
+            <span className="sm:hidden">TDD · Independent Research</span>
+            <span className="hidden sm:inline">Independent Research &amp; Strategic Analysis Institution</span>
           </span>
-          <div className="flex items-center gap-4">
-            <Link href="/rss.xml" className="text-[#B69A62] hover:text-white transition-colors">
-              RSS Feed
-            </Link>
+          <div className="flex shrink-0 items-center">
             {isStaff ? (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 text-[#F4F0E7] hover:text-[#B69A62] transition-colors"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-[#B69A62]" />
                 Admin Console
               </Link>
             ) : currentUser ? (
-              <Link href="/account" className="text-[#F4F0E7] hover:text-[#B69A62] transition-colors">
+              <Link
+                href="/account"
+                className="whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+              >
                 Reader Account
               </Link>
             ) : (
-              <Link href="/auth/login" className="text-[#F4F0E7] hover:text-[#B69A62] transition-colors">
+              <Link
+                href="/auth/login"
+                className="whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+              >
                 Sign In
               </Link>
             )}
@@ -69,17 +73,17 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
       </div>
 
       {/* Main brand & action row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="/" className="focus:outline-none" aria-label="TDD Home">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        <Link href="/" className="min-w-0 shrink focus:outline-none" aria-label="TDD Home">
           <TddLogo variant="light" />
         </Link>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Open global search"
-            className="inline-flex items-center gap-2 border border-[#D8D1C5] px-3 py-2 text-xs font-medium text-[#101A2C] hover:border-[#B69A62] hover:bg-[#F4F0E7] transition-colors"
+            className="inline-flex items-center gap-2 border border-[#D8D1C5] px-2.5 py-2 text-xs font-medium text-[#101A2C] hover:border-[#B69A62] hover:bg-[#F4F0E7] transition-colors sm:px-3"
           >
             <Search className="h-4 w-4 text-[#101A2C]" />
             <span className="hidden sm:inline">Search</span>
@@ -87,7 +91,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
 
           <Link
             href="/newsletter"
-            className="bg-[#101A2C] px-4 py-2 text-xs font-semibold tracking-wider text-white uppercase border border-[#101A2C] hover:bg-[#1A2A44] transition-colors"
+            className="whitespace-nowrap bg-[#101A2C] px-3 py-2 text-[11px] font-semibold tracking-wider text-white uppercase border border-[#101A2C] hover:bg-[#1A2A44] transition-colors sm:px-4 sm:text-xs"
           >
             Subscribe
           </Link>
@@ -110,7 +114,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
         className="hidden border-t border-[#ECE7DC] bg-[#FAF8F3] lg:block"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <ul className="flex flex-wrap items-center gap-1">
+          <ul className="flex flex-wrap items-center gap-x-0.5 xl:gap-x-1">
             {navItems.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
               const isResearch = item.href === "/research";
@@ -126,7 +130,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 px-2.5 py-2.5 text-[12.5px] font-medium tracking-wide transition-colors border-b-2 ${
+                    className={`inline-flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-[12px] xl:px-2.5 xl:text-[12.5px] font-medium tracking-wide transition-colors border-b-2 ${
                       active
                         ? "border-[#B69A62] text-[#101A2C]"
                         : "border-transparent text-[#17191D]/85 hover:text-[#101A2C] hover:border-[#B69A62]/60"
@@ -197,7 +201,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
       {/* Expandable Search Bar */}
       {searchOpen && (
         <div className="border-t border-[#E4DFD4] bg-[#F4F0E7] px-4 py-4 sm:px-6 lg:px-8">
-          <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-4xl items-center gap-2">
+          <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center">
             <label htmlFor="global-search-input" className="sr-only">
               Search TDD research, publications, countries, contributors, and events
             </label>
@@ -207,22 +211,24 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
               autoFocus
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search articles, research papers, countries, topics, contributors..."
+              placeholder="Search articles, research papers, countries, topics..."
               className="w-full border border-[#C9C1B2] bg-white px-4 py-2.5 text-sm text-[#17191D] focus:border-[#101A2C] focus:outline-none"
             />
-            <button
-              type="submit"
-              className="bg-[#101A2C] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#1A2A44]"
-            >
-              Search
-            </button>
-            <button
-              type="button"
-              onClick={() => setSearchOpen(false)}
-              className="border border-[#C9C1B2] bg-white px-3 py-2.5 text-xs text-[#17191D]"
-            >
-              Close
-            </button>
+            <div className="flex gap-2 shrink-0">
+              <button
+                type="submit"
+                className="flex-1 sm:flex-none bg-[#101A2C] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#1A2A44]"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="border border-[#C9C1B2] bg-white px-3 py-2.5 text-xs text-[#17191D]"
+              >
+                Close
+              </button>
+            </div>
           </form>
         </div>
       )}

@@ -140,7 +140,7 @@ export default async function ArticleDetailPage({
               </p>
               {article.authorRoleTitle && <p className="text-[#9AA3AE]">{article.authorRoleTitle}</p>}
             </div>
-            <div className="text-right">
+            <div className="sm:text-right">
               <p>Published: {formatInstitutionalDate(article.publishedAt || article.createdAt)}</p>
               <p className="text-[#9AA3AE]">Updated: {formatInstitutionalDate(article.updatedAt)}</p>
             </div>
@@ -152,7 +152,7 @@ export default async function ArticleDetailPage({
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Left Sticky TOC & Tools */}
-          <aside className="lg:col-span-3 space-y-6">
+          <aside className="min-w-0 lg:col-span-3 space-y-6">
             {toc.length > 0 && (
               <nav aria-label="Table of Contents" className="no-print border border-[#E5DFD3] bg-[#FAF8F3] p-5">
                 <p className="font-label-meta text-[11px] font-semibold tracking-widest text-[#B69A62] uppercase">
@@ -181,7 +181,7 @@ export default async function ArticleDetailPage({
           </aside>
 
           {/* Article Body */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             {article.coverImageUrl && (
               <figure className="mb-8 border border-[#E5DFD3]">
                 <img

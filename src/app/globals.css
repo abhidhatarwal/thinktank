@@ -44,6 +44,7 @@ body {
   color: #17191D;
   font-size: 1.0625rem;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .tdd-prose h2 {
@@ -104,6 +105,14 @@ body {
   border-collapse: collapse;
   margin: 1.75rem 0;
   font-size: 0.92rem;
+}
+
+@media (max-width: 768px) {
+  .tdd-prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .tdd-prose th {

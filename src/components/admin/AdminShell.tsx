@@ -140,28 +140,28 @@ export function AdminShell({
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="flex items-center justify-between border-b border-[#DFD8CA] bg-white px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CA] bg-white px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin menu"
-              className="border border-[#D8D1C5] p-1.5 text-[#101A2C] lg:hidden"
+              className="shrink-0 border border-[#D8D1C5] p-1.5 text-[#101A2C] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="font-label-meta text-xs font-semibold tracking-wider text-[#101A2C] uppercase">
-              TDD Institutional CMS &amp; Governance
+            <span className="font-label-meta truncate text-xs font-semibold tracking-wider text-[#101A2C] uppercase">
+              TDD CMS &amp; Governance
             </span>
           </div>
           <span
-            className={`px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+            className={`shrink-0 px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider ${
               mode === "supabase"
                 ? "bg-emerald-50 text-emerald-900 border border-emerald-300"
                 : "bg-[#F4F0E7] text-[#101A2C] border border-[#B69A62]"
             }`}
           >
-            {mode === "supabase" ? "Supabase Connected" : "Local Store Mode (Awaiting Supabase Env)"}
+            {mode === "supabase" ? "Supabase Connected" : "Local Mode"}
           </span>
         </header>
 

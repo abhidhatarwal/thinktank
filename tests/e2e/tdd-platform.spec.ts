@@ -124,12 +124,87 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(page.getByRole("heading", { name: "General Settings" })).toBeVisible();
   });
 
-  test("Mobile responsive viewport renders navigation drawer cleanly", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test("Mobile & desktop layout audit: top bar has no RSS Feed, no overlaps, and zero horizontal overflow across routes", async ({ page }) => {
+    const routes = [
+      "/",
+      "/about",
+      "/research",
+      "/research/chokepoints-and-subsea-resilience-2026",
+      "/geopolitics",
+      "/strategic-affairs",
+      "/publications",
+      "/intelligence",
+      "/intelligence/countries/india",
+      "/contributors",
+      "/events",
+      "/contact",
+      "/search",
+      "/newsletter",
+      "/auth/login",
+    ];
+
+    // 1. Mobile 375x812 check
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
+
+    // Top bar must not have RSS Feed link
+    const header = page.locator("header");
+    await expect(header.getByRole("link", { name: "RSS Feed" })).toHaveCount(0);
+
+    // Check bounding boxes in mobile header do not overlap
+    const layoutMetrics = await page.evaluate(() => {
+      const h = document.querySelector("header");
+      if (!h) return { ok: false, reason: "missing header" };
+      const topBarText = h.querySelector("div:first-child span")?.getBoundingClientRect();
+      const signIn = h.querySelector('a[href="/auth/login"]')?.getBoundingClientRect();
+      const logo = h.querySelector('a[aria-label="TDD Home"]')?.getBoundingClientRect();
+      const searchBtn = h.querySelector('button[aria-label="Open global search"]')?.getBoundingClientRect();
+      const subscribe = h.querySelector('a[href="/newsletter"]')?.getBoundingClientRect();
+      const menuBtn = h.querySelector('button[aria-label="Toggle navigation menu"]')?.getBoundingClientRect();
+
+      const overlaps = (a?: DOMRect, b?: DOMRect) => {
+        if (!a || !b) return false;
+        return !(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
+      };
+
+      return {
+        ok:
+          !overlaps(topBarText, signIn) &&
+          !overlaps(logo, searchBtn) &&
+          !overlaps(searchBtn, subscribe) &&
+          !overlaps(subscribe, menuBtn),
+        topBarGap: topBarText && signIn ? signIn.left - topBarText.right : null,
+        logoToSearchGap: logo && searchBtn ? searchBtn.left - logo.right : null,
+      };
+    });
+    expect(layoutMetrics.ok).toBe(true);
+
+    // Mobile drawer still works
     const menuBtn = page.getByRole("button", { name: "Toggle navigation menu" });
     await expect(menuBtn).toBeVisible();
     await menuBtn.click();
     await expect(page.getByRole("link", { name: "About TDD" }).first()).toBeVisible();
+    await menuBtn.click();
+
+    // Check zero horizontal overflow across all routes on mobile
+    for (const route of routes) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect(overflow.scrollWidth, `Mobile overflow on ${route}`).toBeLessThanOrEqual(overflow.clientWidth);
+    }
+
+    // 2. Desktop 1280x800 check across all routes
+    await page.setViewportSize({ width: 1280, height: 800 });
+    for (const route of routes) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect(overflow.scrollWidth, `Desktop overflow on ${route}`).toBeLessThanOrEqual(overflow.clientWidth);
+    }
   });
 });

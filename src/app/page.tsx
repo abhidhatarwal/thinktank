@@ -108,7 +108,7 @@ export default async function HomePage() {
       <section className="bg-[#FAF8F3] py-16 border-b border-[#E5DFD3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <p className="font-label-meta text-[11px] font-semibold tracking-[0.2em] text-[#B69A62] uppercase">
                 Continuous Dispatch
               </p>

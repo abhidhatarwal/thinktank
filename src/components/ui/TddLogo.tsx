@@ -15,11 +15,11 @@ export function TddLogo({ variant = "light", compact = false, className = "" }: 
   const textTagline = isMono ? "currentColor" : isDarkBg ? "#B69A62" : "#747D89";
 
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex min-w-0 items-center gap-2 sm:gap-3 ${className}`}>
       <svg
         viewBox="0 0 64 64"
         fill="none"
-        className="h-9 w-9 shrink-0"
+        className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
         aria-hidden="true"
       >
         <circle cx="32" cy="32" r="26" stroke={strokePrimary} strokeWidth="1.75" />
@@ -30,10 +30,10 @@ export function TddLogo({ variant = "light", compact = false, className = "" }: 
         <circle cx="32" cy="32" r="3.4" fill={strokeAccent} />
       </svg>
 
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span className="flex items-center gap-2">
           <span
-            className="font-serif-display text-lg font-bold tracking-[0.2em]"
+            className="font-serif-display text-base font-bold tracking-[0.18em] sm:text-lg sm:tracking-[0.2em]"
             style={{ color: textPrimary }}
           >
             TDD
@@ -41,12 +41,12 @@ export function TddLogo({ variant = "light", compact = false, className = "" }: 
           {!compact && (
             <>
               <span
-                className="hidden h-3.5 w-px sm:inline-block"
+                className="hidden h-3.5 w-px md:inline-block"
                 style={{ backgroundColor: strokeAccent }}
                 aria-hidden="true"
               />
               <span
-                className="hidden font-serif-display text-[11px] font-semibold tracking-[0.14em] uppercase sm:inline-block"
+                className="hidden font-serif-display text-[11px] font-semibold tracking-[0.14em] uppercase md:inline-block"
                 style={{ color: textPrimary }}
               >
                 Thuggee and Dacoity Department
@@ -55,7 +55,7 @@ export function TddLogo({ variant = "light", compact = false, className = "" }: 
           )}
         </span>
         <span
-          className="font-label-meta mt-1 text-[10px] font-medium tracking-[0.22em] uppercase"
+          className="font-label-meta mt-1 truncate text-[9px] font-medium tracking-[0.15em] uppercase sm:text-[10px] sm:tracking-[0.22em]"
           style={{ color: textTagline }}
         >
           Insight Unveiled.

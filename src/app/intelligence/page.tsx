@@ -234,7 +234,7 @@ export default async function IntelligenceDeskPage() {
           </div>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             {datasets.map((ds) => (
-              <div key={ds.id} className="border border-[#DFD8CA] bg-white p-6">
+              <div key={ds.id} className="min-w-0 border border-[#DFD8CA] bg-white p-6">
                 <div className="flex items-center justify-between text-xs text-[#747D89]">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#B69A62] uppercase">
                     <Database className="h-3.5 w-3.5" /> {ds.category}
