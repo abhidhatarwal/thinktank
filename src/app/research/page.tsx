@@ -20,7 +20,7 @@ export default async function ResearchIndexPage() {
   ]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Research & Analysis"
         title="Strategic Research Archive"

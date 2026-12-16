@@ -24,7 +24,7 @@ export default async function GeopoliticsPage() {
   const combined = [...geoRes.items, ...irRes.items];
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Geopolitics & International Order"
         title="Geopolitics"

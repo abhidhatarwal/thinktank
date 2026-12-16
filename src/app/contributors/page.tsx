@@ -17,7 +17,7 @@ export default async function ContributorsPage() {
   const contributors = await listContributors(false);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Research Directory"
         title="Contributors & Researchers"

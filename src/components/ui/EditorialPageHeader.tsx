@@ -20,25 +20,34 @@ export function EditorialPageHeader({
   children,
 }: EditorialPageHeaderProps) {
   return (
-    <section className="border-b border-[#101A2C]/20 bg-[#FAF8F3]">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <section className="border-b border-[#1C1915]/25 bg-[#FAF7EE]">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:px-8">
+        {/* 1854 Printed Running Sheet Header */}
+        <div className="mb-7 text-center">
+          <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#1C1915]/75 uppercase">
+            Thuggee and Dacoity.
+          </p>
+          <div className="mx-auto mt-2 w-40 border-t border-[#1C1915]/45" />
+        </div>
+
         {backHref && backLabel && (
           <Link
             href={backHref}
-            className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#747D89] hover:text-[#101A2C]"
+            className="font-typewriter mb-4 inline-flex items-center gap-1.5 text-xs tracking-wider text-[#6C655B] uppercase hover:text-[#101A2C]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> {backLabel}
           </Link>
         )}
-        <div className="border-l-2 border-[#B69A62] pl-4 sm:pl-5">
-          <p className="font-label-meta text-[11px] font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            {kicker}
+
+        <div className="border-l-2 border-[#8E7342] pl-4 sm:pl-6">
+          <p className="font-typewriter text-[11px] font-bold tracking-[0.2em] text-[#8E7342] uppercase">
+            Record Series · {kicker}
           </p>
-          <h1 className="font-serif-display mt-1.5 text-3xl font-bold tracking-tight text-[#101A2C] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+          <h1 className="font-serif-display mt-2 text-3xl font-semibold tracking-wide text-[#101A2C] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
             {title}
           </h1>
           {description && (
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#4A515B] sm:text-base">
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#38332C] sm:text-lg">
               {description}
             </p>
           )}

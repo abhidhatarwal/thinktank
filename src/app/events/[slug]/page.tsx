@@ -25,27 +25,33 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   const isClosed = ev.status !== "upcoming" || (ev.registrationCount ?? 0) >= ev.registrationLimit;
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
+      <section className="border-b-2 border-[#1C1915] bg-[#FAF7EE] py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Link href="/events" className="inline-flex items-center gap-1.5 text-xs text-[#B69A62] hover:text-white">
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Events
+          <div className="mb-6 text-center">
+            <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#1C1915]/80 uppercase">
+              Thuggee and Dacoity · Proceedings &amp; Lectures
+            </p>
+            <div className="mx-auto mt-2 w-40 border-t border-[#1C1915]/50" />
+          </div>
+          <Link href="/events" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#6C655B] uppercase hover:text-[#101A2C]">
+            <ArrowLeft className="h-3.5 w-3.5" /> Return to Events Archive
           </Link>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs">
-            <span className="bg-[#B69A62] px-2.5 py-0.5 font-semibold text-[#101A2C] uppercase">
+          <div className="font-typewriter mt-5 flex flex-wrap gap-2 text-xs">
+            <span className="border border-[#8E7342] bg-[#F4EFE4] px-2.5 py-0.5 font-bold text-[#101A2C] uppercase">
               {ev.eventType}
             </span>
-            <span className="border border-[#F4F0E7]/40 px-2.5 py-0.5">{ev.format}</span>
+            <span className="border border-[#C9BFA9] px-2.5 py-0.5 text-[#6C655B]">{ev.format}</span>
           </div>
-          <h1 className="font-serif-display mt-3 text-3xl font-bold sm:text-4xl">{ev.title}</h1>
-          <div className="mt-5 flex flex-wrap gap-6 text-xs text-[#D8D3C8]">
+          <h1 className="font-serif-display mt-3 text-3xl font-semibold text-[#101A2C] sm:text-4xl">{ev.title}</h1>
+          <div className="font-typewriter mt-5 flex flex-wrap gap-6 text-xs text-[#3D372F]">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-[#B69A62]" />
+              <Calendar className="h-4 w-4 text-[#8E7342]" />
               {formatInstitutionalDate(ev.startsAt)} · {new Date(ev.startsAt).toISOString().slice(11, 16)} {ev.timezone}
             </span>
             {ev.venueDetails && (
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#B69A62]" />
+                <MapPin className="h-4 w-4 text-[#8E7342]" />
                 {ev.venueDetails}
               </span>
             )}

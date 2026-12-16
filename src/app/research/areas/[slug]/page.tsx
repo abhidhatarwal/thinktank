@@ -32,7 +32,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
   ]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="TDD Research Programme"
         title={area.name}

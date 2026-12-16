@@ -22,20 +22,23 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="About the Institution"
         title="Thuggee and Dacoity Department"
-        description="Insight Unveiled. — An independent intellectual institution dedicated to research, critical thinking, geopolitical analysis, strategic affairs, international relations, security studies, economic developments, policy research, technology, history, and contemporary global affairs."
+        description="Insight Unveiled. — An independent intellectual institution dedicated to archival inquiry, critical thinking, geopolitical analysis, strategic affairs, security studies, economics, technology, history, and global affairs."
       />
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-14">
         {/* Our Identity */}
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="font-serif-display text-2xl font-bold text-[#101A2C]">Our Identity</h2>
+            <p className="font-typewriter text-[10.5px] font-bold tracking-[0.18em] text-[#8E7342] uppercase">
+              Section I
+            </p>
+            <h2 className="font-serif-display mt-1 text-2xl font-semibold text-[#101A2C]">Our Identity</h2>
           </div>
-          <div className="lg:col-span-8 space-y-4 text-sm leading-relaxed text-[#17191D]">
+          <div className="lg:col-span-8 space-y-4 text-lg leading-relaxed text-[#24201B]">
             <p>
               The Thuggee and Dacoity Department (TDD) operates as an independent research and strategic analysis think tank. Inspired by the analytical tradition of uncovering complex patterns obscured beneath surface narratives, TDD examines the structural forces, institutional arrangements, and strategic incentives shaping international affairs.
             </p>

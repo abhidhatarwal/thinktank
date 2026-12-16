@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Article, ArticleCategory } from "@/lib/types";
 import { formatInstitutionalDate } from "@/lib/utils";
 import { ComingSoonNotice } from "../ui/ComingSoonNotice";
@@ -45,28 +45,28 @@ export function LatestAnalysisFeed({ initialArticles, totalCount, categories }: 
 
   return (
     <div>
-      {/* Classic Editorial Index Tabs */}
-      <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-[#101A2C]/20 pb-3">
+      {/* Library Catalogue Filter Ledger */}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-[#1C1915]/25 pb-3">
         <button
           type="button"
           onClick={() => handleSelectCategory("all")}
-          className={`pb-1.5 text-xs font-medium tracking-wide transition-colors border-b-2 ${
+          className={`font-typewriter pb-1 text-xs tracking-wide transition-colors border-b-2 ${
             selectedSlug === "all"
-              ? "border-[#101A2C] font-semibold text-[#101A2C]"
-              : "border-transparent text-[#747D89] hover:text-[#101A2C]"
+              ? "border-[#101A2C] font-bold text-[#101A2C]"
+              : "border-transparent text-[#6C655B] hover:text-[#101A2C]"
           }`}
         >
-          All
+          All Records
         </button>
         {categories.map((cat) => (
           <button
             key={cat.id}
             type="button"
             onClick={() => handleSelectCategory(cat.slug)}
-            className={`pb-1.5 text-xs font-medium tracking-wide transition-colors border-b-2 ${
+            className={`font-typewriter pb-1 text-xs tracking-wide transition-colors border-b-2 ${
               selectedSlug === cat.slug
-                ? "border-[#101A2C] font-semibold text-[#101A2C]"
-                : "border-transparent text-[#747D89] hover:text-[#101A2C]"
+                ? "border-[#101A2C] font-bold text-[#101A2C]"
+                : "border-transparent text-[#6C655B] hover:text-[#101A2C]"
             }`}
           >
             {cat.name}
@@ -74,48 +74,46 @@ export function LatestAnalysisFeed({ initialArticles, totalCount, categories }: 
         ))}
       </div>
 
-      {/* Article Rows */}
-      <div className="mt-4 divide-y divide-[#E5DFD3]">
+      {/* Archival Bibliography Rows */}
+      <div className="mt-3 divide-y divide-[#DDD5C3]">
         {articles.length === 0 ? (
           <div className="py-6">
             <ComingSoonNotice
               section="Editorial Dispatches"
               heading="Coming Soon"
-              description="New research dispatches and analytical articles in this category are forthcoming."
+              description="New factual monographs and archival dispatches in this subject division are forthcoming."
               showSubscribeCta={false}
             />
           </div>
         ) : (
-          articles.map((article) => (
+          articles.map((article, idx) => (
             <article key={article.id} className="grid gap-3 py-6 sm:grid-cols-12 sm:items-start">
-              <div className="sm:col-span-3">
-                <span className="font-label-meta inline-block text-[10.5px] font-semibold tracking-[0.18em] text-[#B69A62] uppercase">
-                  {article.categoryName}
+              <div className="font-typewriter sm:col-span-3 space-y-1 text-[11px] text-[#6C655B]">
+                <span className="inline-block font-bold tracking-[0.12em] text-[#8E7342] uppercase">
+                  Record No. {String(idx + 1).padStart(2, "0")}
                 </span>
-                <p className="mt-1 text-xs text-[#747D89]">
-                  {formatInstitutionalDate(article.publishedAt || article.createdAt)}
-                </p>
-                <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#747D89]">
-                  <Clock className="h-3 w-3" />
-                  {article.readingTimeMinutes} min read
-                </p>
+                <p className="font-bold text-[#1C1915]">{article.categoryName}</p>
+                <p>{formatInstitutionalDate(article.publishedAt || article.createdAt)}</p>
+                <p>{article.readingTimeMinutes} min reading</p>
               </div>
               <div className="min-w-0 sm:col-span-9">
                 <Link href={`/research/${article.slug}`} className="group block">
-                  <h3 className="font-serif-display text-xl font-bold leading-snug text-[#101A2C] group-hover:text-[#B69A62] transition-colors">
+                  <h3 className="font-serif-display text-xl font-semibold leading-snug text-[#101A2C] group-hover:text-[#8E7342] transition-colors sm:text-[1.35rem]">
                     {article.title}
                   </h3>
                 </Link>
-                <p className="mt-2 text-sm leading-relaxed text-[#4A515B]">
+                <p className="mt-2 text-base leading-relaxed text-[#38332C]">
                   {article.abstract}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-medium text-[#17191D]">{article.authorName}</span>
+                  <span className="font-serif-display italic text-[#4A433A]">
+                    Compiled by {article.authorName}
+                  </span>
                   <Link
                     href={`/research/${article.slug}`}
-                    className="inline-flex items-center gap-1 font-semibold text-[#101A2C] underline decoration-[#B69A62] underline-offset-4 hover:text-[#B69A62]"
+                    className="font-typewriter inline-flex items-center gap-1 font-bold text-[#101A2C] underline decoration-[#8E7342] underline-offset-4 hover:text-[#8E7342]"
                   >
-                    Read Analysis
+                    Read Record
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -131,7 +129,7 @@ export function LatestAnalysisFeed({ initialArticles, totalCount, categories }: 
             type="button"
             disabled={loading}
             onClick={handleLoadMore}
-            className="border border-[#101A2C] bg-white px-6 py-2.5 text-xs font-semibold tracking-widest text-[#101A2C] uppercase hover:bg-[#101A2C] hover:text-white disabled:opacity-50 transition-colors"
+            className="font-typewriter border border-[#1C1915] bg-[#FCFBF7] px-6 py-2.5 text-xs font-bold tracking-[0.14em] text-[#1C1915] uppercase hover:bg-[#101A2C] hover:text-[#FAF7EE] disabled:opacity-50 transition-colors"
           >
             {loading ? "Loading..." : `Load More (${total - articles.length} remaining)`}
           </button>

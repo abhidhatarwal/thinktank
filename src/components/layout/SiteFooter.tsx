@@ -47,10 +47,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
           {/* Research */}
           <div className="lg:col-span-2">
-            <h3 className="font-label-meta text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
-              Research
+            <h3 className="font-typewriter text-[11px] font-bold tracking-[0.18em] text-[#B69A62] uppercase">
+              Catalogue · I
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D8D3C8]">
+            <p className="font-serif-display mt-0.5 text-sm font-semibold text-white">Research</p>
+            <ul className="mt-3 space-y-2 text-sm text-[#D8D3C8]">
               <li><Link href="/research" className="hover:text-white">All Analysis</Link></li>
               <li><Link href="/geopolitics" className="hover:text-white">Geopolitics</Link></li>
               <li><Link href="/strategic-affairs" className="hover:text-white">Strategic Affairs</Link></li>
@@ -62,10 +63,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
           {/* Publications */}
           <div className="lg:col-span-2">
-            <h3 className="font-label-meta text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
-              Publications
+            <h3 className="font-typewriter text-[11px] font-bold tracking-[0.18em] text-[#B69A62] uppercase">
+              Catalogue · II
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D8D3C8]">
+            <p className="font-serif-display mt-0.5 text-sm font-semibold text-white">Publications</p>
+            <ul className="mt-3 space-y-2 text-sm text-[#D8D3C8]">
               <li><Link href="/publications" className="hover:text-white">Publication Library</Link></li>
               <li><Link href="/publications?category=research-papers" className="hover:text-white">Research Papers</Link></li>
               <li><Link href="/publications?category=policy-briefs" className="hover:text-white">Policy Briefs</Link></li>
@@ -77,10 +79,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
           {/* Institution */}
           <div className="lg:col-span-2">
-            <h3 className="font-label-meta text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
-              Institution
+            <h3 className="font-typewriter text-[11px] font-bold tracking-[0.18em] text-[#B69A62] uppercase">
+              Catalogue · III
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D8D3C8]">
+            <p className="font-serif-display mt-0.5 text-sm font-semibold text-white">Institution</p>
+            <ul className="mt-3 space-y-2 text-sm text-[#D8D3C8]">
               <li><Link href="/about" className="hover:text-white">About TDD</Link></li>
               <li><Link href="/contributors" className="hover:text-white">Contributors</Link></li>
               <li><Link href="/events" className="hover:text-white">Events &amp; Dialogues</Link></li>
@@ -92,10 +95,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
           {/* Contact & Briefings */}
           <div className="lg:col-span-2">
-            <h3 className="font-label-meta text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
-              Briefings &amp; Contact
+            <h3 className="font-typewriter text-[11px] font-bold tracking-[0.18em] text-[#B69A62] uppercase">
+              Registry
             </h3>
-            <p className="mt-4 text-sm text-[#D8D3C8]">
+            <p className="font-serif-display mt-0.5 text-sm font-semibold text-white">Briefings &amp; Contact</p>
+            <p className="mt-3 text-sm text-[#D8D3C8]">
               General: <a href={`mailto:${settings.contactEmail}`} className="underline decoration-[#B69A62]">{settings.contactEmail}</a>
             </p>
             {settings.pressEmail && (
@@ -113,8 +117,8 @@ export function SiteFooter({ settings }: SiteFooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#23324D] pt-6 text-xs text-[#9AA3AE] sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {settings.siteTitle} ({settings.siteAbbreviation}). {settings.tagline}
+          <p className="font-typewriter text-[11px]">
+            PUBLISHED FOR PUBLIC INQUIRY · © {new Date().getFullYear()} {settings.siteTitle} ({settings.siteAbbreviation}). {settings.tagline}
           </p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>

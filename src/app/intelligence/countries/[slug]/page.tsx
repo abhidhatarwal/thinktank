@@ -43,22 +43,28 @@ export default async function CountryProfilePage({ params }: { params: Promise<{
   ];
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
+      <section className="border-b-2 border-[#1C1915] bg-[#FAF7EE] py-10 sm:py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Link href="/intelligence#countries" className="inline-flex items-center gap-1.5 text-xs text-[#B69A62] hover:text-white">
-            <ArrowLeft className="h-3.5 w-3.5" /> TDD Intelligence Desk
+          <div className="mb-6 text-center">
+            <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#1C1915]/80 uppercase">
+              Thuggee and Dacoity · Country Record
+            </p>
+            <div className="mx-auto mt-2 w-40 border-t border-[#1C1915]/50" />
+          </div>
+          <Link href="/intelligence#countries" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#6C655B] uppercase hover:text-[#101A2C]">
+            <ArrowLeft className="h-3.5 w-3.5" /> Return to Intelligence Desk
           </Link>
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#D8D3C8]">
-            <span className="bg-[#B69A62] px-2.5 py-0.5 font-semibold text-[#101A2C] uppercase">
+          <div className="font-typewriter mt-4 flex flex-wrap items-center gap-3 text-xs text-[#6C655B]">
+            <span className="border border-[#8E7342] bg-[#F4EFE4] px-2.5 py-0.5 font-bold text-[#101A2C] uppercase">
               {country.regionName || "Country Profile"}
             </span>
             <span>ISO: {country.isoCode}</span>
             {country.capital && <span>· Capital: {country.capital}</span>}
-            {country.isDemonstration && <span className="border border-[#B69A62]/60 px-2 py-0.5">Demonstration Dossier</span>}
+            {country.isDemonstration && <span className="border border-[#C9BFA9] px-2 py-0.5">Demonstration Dossier</span>}
           </div>
-          <h1 className="font-serif-display mt-3 text-4xl font-bold">{country.name}</h1>
-          <div className="mt-4 flex flex-wrap gap-6 text-xs text-[#D8D3C8]">
+          <h1 className="font-serif-display mt-3 text-3xl font-semibold text-[#101A2C] sm:text-4xl">{country.name}</h1>
+          <div className="font-typewriter mt-4 flex flex-wrap gap-6 text-xs text-[#6C655B]">
             {country.populationEstimate && <span>Population: {country.populationEstimate}</span>}
             {country.gdpNominalEstimate && <span>Nominal GDP: {country.gdpNominalEstimate}</span>}
             <span>Reviewed: {formatInstitutionalDate(country.lastReviewedAt)}</span>

@@ -47,7 +47,7 @@ export default async function IntelligenceDeskPage() {
   ]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Data & Open-Source Analysis"
         title="TDD Intelligence Desk"

@@ -33,17 +33,23 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
   const regionalCountries = countries.filter((c) => c.regionId === region.id);
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
+      <section className="border-b-2 border-[#1C1915] bg-[#FAF7EE] py-10 sm:py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Link href="/intelligence#regions" className="inline-flex items-center gap-1.5 text-xs text-[#B69A62] hover:text-white">
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Intelligence Desk
+          <div className="mb-6 text-center">
+            <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#1C1915]/80 uppercase">
+              Thuggee and Dacoity · Regional Dossier
+            </p>
+            <div className="mx-auto mt-2 w-40 border-t border-[#1C1915]/50" />
+          </div>
+          <Link href="/intelligence#regions" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#6C655B] uppercase hover:text-[#101A2C]">
+            <ArrowLeft className="h-3.5 w-3.5" /> Return to Intelligence Desk
           </Link>
-          <p className="font-label-meta mt-4 text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
+          <p className="font-typewriter mt-4 text-xs font-bold tracking-[0.2em] text-[#8E7342] uppercase">
             Regional Analysis Hub
           </p>
-          <h1 className="font-serif-display mt-2 text-4xl font-bold">{region.name}</h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#E7E2D8]">{region.summary}</p>
+          <h1 className="font-serif-display mt-2 text-3xl font-semibold text-[#101A2C] sm:text-4xl">{region.name}</h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#38332C]">{region.summary}</p>
         </div>
       </section>
 

@@ -27,32 +27,41 @@ export default async function ContributorProfilePage({ params }: { params: Promi
   const authoredPubs = pubs.filter((p) => p.contributorId === contributor.id);
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
+      <section className="border-b-2 border-[#1C1915] bg-[#FAF7EE] py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Link href="/contributors" className="inline-flex items-center gap-1.5 text-xs text-[#B69A62] hover:text-white">
-            <ArrowLeft className="h-3.5 w-3.5" /> Contributor Directory
+          <div className="mb-7 text-center">
+            <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#1C1915]/80 uppercase">
+              Thuggee and Dacoity · Fellow Record
+            </p>
+            <div className="mx-auto mt-2 w-40 border-t border-[#1C1915]/50" />
+          </div>
+
+          <Link href="/contributors" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#6C655B] uppercase hover:text-[#101A2C]">
+            <ArrowLeft className="h-3.5 w-3.5" /> Return to Contributor Directory
           </Link>
-          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs">
-            <span className="bg-[#B69A62] px-2.5 py-0.5 font-semibold text-[#101A2C] uppercase">
+          <div className="font-typewriter mt-5 flex flex-wrap items-center gap-3 text-xs">
+            <span className="border border-[#8E7342] bg-[#F4EFE4] px-2.5 py-0.5 font-bold text-[#101A2C] uppercase">
               {contributor.roleTitle}
             </span>
             {contributor.isDemonstration && (
-              <span className="border border-[#B69A62]/60 px-2.5 py-0.5 text-[#F4F0E7]">
+              <span className="border border-[#C9BFA9] px-2.5 py-0.5 text-[#6C655B]">
                 Demonstration Profile
               </span>
             )}
           </div>
-          <h1 className="font-serif-display mt-3 text-3xl font-bold sm:text-4xl">{contributor.fullName}</h1>
-          <p className="mt-2 text-base text-[#D8D3C8]">{contributor.positionSummary}</p>
-          <div className="mt-4 flex flex-wrap gap-4 text-xs">
+          <h1 className="font-serif-display mt-3 text-3xl font-semibold text-[#101A2C] sm:text-4xl">
+            {contributor.fullName}
+          </h1>
+          <p className="font-serif-display mt-2 text-lg italic text-[#3D372F]">{contributor.positionSummary}</p>
+          <div className="font-typewriter mt-4 flex flex-wrap gap-4 text-xs">
             {contributor.linkedinUrl && (
-              <a href={contributor.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#B69A62] hover:underline">
+              <a href={contributor.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#8E7342] hover:underline">
                 LinkedIn <ExternalLink className="h-3 w-3" />
               </a>
             )}
             {contributor.websiteUrl && (
-              <a href={contributor.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#B69A62] hover:underline">
+              <a href={contributor.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#8E7342] hover:underline">
                 Personal Website <ExternalLink className="h-3 w-3" />
               </a>
             )}

@@ -20,7 +20,7 @@ export default async function SearchPage({
   const initialResults = await globalSearch({ query: q, sort: "relevance" });
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Institutional Index"
         title="Search TDD Research"

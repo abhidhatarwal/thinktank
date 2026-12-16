@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ArticleInteractiveTools } from "@/components/research/ArticleInteractiveTools";
 import { extractTocFromMarkdown, renderSafeMarkdownHtml } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
@@ -90,59 +90,69 @@ export default async function ArticleDetailPage({
   };
 
   return (
-    <article className="bg-white">
+    <article className="bg-[#FCFBF7] text-[#1C1915]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      {/* Editorial Header */}
-      <header className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
+      {/* 1854 Printed Archival Dispatch Sheet Header */}
+      <header className="border-b-2 border-[#1C1915] bg-[#FAF7EE] py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/research"
-            className="no-print inline-flex items-center gap-1.5 text-xs font-medium text-[#B69A62] hover:text-white"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Research
-          </Link>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
-            <span className="font-label-meta bg-[#B69A62] px-2.5 py-1 font-semibold tracking-wider text-[#101A2C] uppercase">
-              {article.categoryName}
-            </span>
-            <span className="text-[#D8D3C8] uppercase tracking-wider">{article.articleType}</span>
-            <span className="text-[#9AA3AE]">·</span>
-            <span className="inline-flex items-center gap-1 text-[#D8D3C8]">
-              <Clock className="h-3.5 w-3.5 text-[#B69A62]" />
-              {article.readingTimeMinutes} min read
-            </span>
+          <div className="mb-7 text-center">
+            <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#1C1915]/80 uppercase">
+              Thuggee and Dacoity.
+            </p>
+            <div className="mx-auto mt-2 w-40 border-t border-[#1C1915]/50" />
+            <p className="font-typewriter mt-2 text-[10.5px] font-bold tracking-[0.2em] text-[#6C655B] uppercase">
+              Archive Record · {article.articleType} · {article.categoryName}
+            </p>
           </div>
 
-          <h1 className="font-serif-display mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <Link
+            href="/research"
+            className="font-typewriter no-print inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#6C655B] uppercase hover:text-[#101A2C]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> Return to Research Library
+          </Link>
+
+          <h1 className="font-serif-display mt-5 text-3xl font-semibold leading-tight text-[#101A2C] sm:text-4xl lg:text-[2.95rem]">
             {article.title}
           </h1>
           {article.subtitle && (
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#E7E2D8]">
+            <p className="mt-3 max-w-3xl font-serif-display text-xl italic leading-relaxed text-[#3D372F]">
               {article.subtitle}
             </p>
           )}
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#243451] pt-5 text-xs text-[#D8D3C8]">
-            <div>
-              <p className="font-semibold text-white">
-                {contributor ? (
-                  <Link href={`/contributors/${contributor.slug}`} className="hover:text-[#B69A62]">
-                    {article.authorName}
-                  </Link>
-                ) : (
-                  article.authorName
-                )}
+          {/* Traditional 1854 Correspondence Attribution Block */}
+          <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-y border-[#C9BFA9] py-4 text-sm text-[#2B2620]">
+            <div className="space-y-0.5">
+              <p>
+                <span className="font-typewriter text-[11px] uppercase text-[#6C655B]">From </span>
+                <span className="font-semibold text-[#101A2C]">
+                  {contributor ? (
+                    <Link href={`/contributors/${contributor.slug}`} className="underline decoration-[#8E7342]/60 underline-offset-4 hover:text-[#8E7342]">
+                      {article.authorName}
+                    </Link>
+                  ) : (
+                    article.authorName
+                  )}
+                </span>
               </p>
-              {article.authorRoleTitle && <p className="text-[#9AA3AE]">{article.authorRoleTitle}</p>}
+              {article.authorRoleTitle && (
+                <p className="font-serif-display italic text-[#5B544B] pl-10">{article.authorRoleTitle}</p>
+              )}
+              <p>
+                <span className="font-typewriter text-[11px] uppercase text-[#6C655B]">To </span>
+                <span>The Public Reading Room</span>
+              </p>
             </div>
-            <div className="sm:text-right">
-              <p>Published: {formatInstitutionalDate(article.publishedAt || article.createdAt)}</p>
-              <p className="text-[#9AA3AE]">Updated: {formatInstitutionalDate(article.updatedAt)}</p>
+            <div className="sm:text-right font-serif-display italic text-[#4A433A]">
+              <p>Dated {formatInstitutionalDate(article.publishedAt || article.createdAt)}</p>
+              <p className="font-typewriter not-italic text-[11px] text-[#6C655B] mt-0.5">
+                Amended {formatInstitutionalDate(article.updatedAt)} · {article.readingTimeMinutes} min reading
+              </p>
             </div>
           </div>
         </div>
@@ -154,14 +164,14 @@ export default async function ArticleDetailPage({
           {/* Left Sticky TOC & Tools */}
           <aside className="min-w-0 lg:col-span-3 space-y-6">
             {toc.length > 0 && (
-              <nav aria-label="Table of Contents" className="no-print border border-[#E5DFD3] bg-[#FAF8F3] p-5">
-                <p className="font-label-meta text-[11px] font-semibold tracking-widest text-[#B69A62] uppercase">
-                  Contents
+              <nav aria-label="Table of Contents" className="no-print border border-[#C9BFA9] bg-[#FAF7EE] p-5">
+                <p className="font-typewriter text-[11px] font-bold tracking-[0.18em] text-[#8E7342] uppercase">
+                  Index of Sections
                 </p>
-                <ul className="mt-3 space-y-2 text-xs">
+                <ul className="mt-3 space-y-2 text-sm">
                   {toc.map((h) => (
                     <li key={h.id} className={h.level === 3 ? "pl-3" : ""}>
-                      <a href={`#${h.id}`} className="text-[#101A2C] hover:text-[#B69A62]">
+                      <a href={`#${h.id}`} className="text-[#101A2C] hover:text-[#8E7342]">
                         {h.text}
                       </a>
                     </li>
@@ -183,14 +193,14 @@ export default async function ArticleDetailPage({
           {/* Article Body */}
           <div className="min-w-0 lg:col-span-6">
             {article.coverImageUrl && (
-              <figure className="mb-8 border border-[#E5DFD3]">
+              <figure className="mb-8 border border-[#C9BFA9]">
                 <img
                   src={article.coverImageUrl}
                   alt={article.coverImageAlt || article.title}
                   className="w-full object-cover"
                 />
                 {(article.coverImageCaption || article.coverImageCredit) && (
-                  <figcaption className="bg-[#FAF8F3] px-4 py-2 text-xs text-[#747D89]">
+                  <figcaption className="font-typewriter bg-[#FAF7EE] px-4 py-2 text-[11px] text-[#6C655B]">
                     {article.coverImageCaption}{" "}
                     {article.coverImageCredit && <span className="italic">({article.coverImageCredit})</span>}
                   </figcaption>
@@ -198,11 +208,11 @@ export default async function ArticleDetailPage({
               </figure>
             )}
 
-            <div className="mb-8 border-l-4 border-[#B69A62] bg-[#F4F0E7] p-5">
-              <p className="font-label-meta text-[11px] font-semibold tracking-widest text-[#101A2C] uppercase">
+            <div className="mb-8 border-l-2 border-[#8E7342] bg-[#F4EFE4] p-5">
+              <p className="font-typewriter text-[10.5px] font-bold tracking-[0.18em] text-[#101A2C] uppercase">
                 Executive Abstract
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#17191D]">{article.abstract}</p>
+              <p className="mt-2 text-base leading-relaxed text-[#24201B]">{article.abstract}</p>
             </div>
 
             <div
@@ -210,14 +220,18 @@ export default async function ArticleDetailPage({
               dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
 
-            {/* Footnotes */}
+            {/* Footnotes styled after 1854 Printed Sheet */}
             {article.footnotes.length > 0 && (
-              <section className="mt-10 border-t border-[#E5DFD3] pt-6">
-                <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">Footnotes &amp; Endnotes</h2>
-                <ol className="mt-3 space-y-2 text-xs leading-relaxed text-[#4A515B]">
+              <section className="mt-10 border-t border-[#1C1915]/50 pt-5">
+                <div className="mb-3 w-24 border-t border-[#1C1915]" />
+                <h2 className="font-typewriter text-xs font-bold tracking-[0.18em] text-[#101A2C] uppercase">
+                  Footnotes &amp; Source Notes
+                </h2>
+                <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#3D372F]">
                   {article.footnotes.map((fn) => (
                     <li key={fn.id}>
-                      <span className="font-semibold text-[#101A2C]">[{fn.id}]</span> {fn.text}
+                      <span className="font-typewriter text-xs font-bold text-[#101A2C]">[{fn.id}]</span>{" "}
+                      {fn.text}
                     </li>
                   ))}
                 </ol>
@@ -226,9 +240,11 @@ export default async function ArticleDetailPage({
 
             {/* Bibliography */}
             {article.bibliography.length > 0 && (
-              <section className="mt-8 border-t border-[#E5DFD3] pt-6">
-                <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">References &amp; Bibliography</h2>
-                <ul className="mt-3 list-disc pl-5 space-y-1.5 text-xs text-[#4A515B]">
+              <section className="mt-8 border-t border-[#D5CCB9] pt-6">
+                <h2 className="font-serif-display text-xl font-semibold text-[#101A2C]">
+                  References &amp; Bibliography
+                </h2>
+                <ul className="mt-3 list-disc pl-5 space-y-1.5 text-sm text-[#3D372F]">
                   {article.bibliography.map((ref, idx) => (
                     <li key={idx}>{ref}</li>
                   ))}
@@ -238,17 +254,19 @@ export default async function ArticleDetailPage({
 
             {/* Author Box */}
             {contributor && (
-              <section className="mt-10 border border-[#DFD8CA] bg-[#FAF8F3] p-6">
-                <p className="font-label-meta text-[11px] font-semibold tracking-widest text-[#B69A62] uppercase">
-                  About the Author
+              <section className="mt-10 border border-[#C9BFA9] bg-[#FAF7EE] p-6">
+                <p className="font-typewriter text-[10.5px] font-bold tracking-[0.18em] text-[#8E7342] uppercase">
+                  Compiler &amp; Author Record
                 </p>
-                <h3 className="font-serif-display mt-1 text-lg font-bold text-[#101A2C]">
-                  <Link href={`/contributors/${contributor.slug}`} className="hover:text-[#B69A62]">
+                <h3 className="font-serif-display mt-1 text-xl font-semibold text-[#101A2C]">
+                  <Link href={`/contributors/${contributor.slug}`} className="hover:text-[#8E7342]">
                     {contributor.fullName}
                   </Link>
                 </h3>
-                <p className="text-xs font-medium text-[#747D89]">{contributor.positionSummary}</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#4A515B]">{contributor.biography}</p>
+                <p className="font-serif-display text-sm italic text-[#6C655B]">
+                  {contributor.positionSummary}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#38332C]">{contributor.biography}</p>
               </section>
             )}
           </div>
@@ -256,17 +274,17 @@ export default async function ArticleDetailPage({
           {/* Right Sidebar: Related & Most Read */}
           <aside className="no-print lg:col-span-3 space-y-6">
             {related.length > 0 && (
-              <div className="border border-[#E5DFD3] bg-white p-5">
-                <h2 className="font-serif-display text-lg font-bold text-[#101A2C] border-b border-[#ECE7DC] pb-2">
-                  Related Research
+              <div className="border border-[#C9BFA9] bg-[#FAF7EE] p-5">
+                <h2 className="font-typewriter text-xs font-bold tracking-[0.16em] text-[#101A2C] uppercase border-b border-[#D5CCB9] pb-2">
+                  Related Records
                 </h2>
                 <div className="mt-4 space-y-4">
                   {related.map((r) => (
                     <Link key={r.id} href={`/research/${r.slug}`} className="block group">
-                      <span className="text-[10px] font-semibold tracking-wider text-[#B69A62] uppercase">
+                      <span className="font-typewriter text-[10px] font-bold tracking-wider text-[#8E7342] uppercase">
                         {r.categoryName}
                       </span>
-                      <p className="font-serif-display mt-0.5 text-sm font-semibold text-[#101A2C] group-hover:text-[#B69A62]">
+                      <p className="font-serif-display mt-0.5 text-base font-semibold text-[#101A2C] group-hover:text-[#8E7342]">
                         {r.title}
                       </p>
                     </Link>
@@ -275,17 +293,17 @@ export default async function ArticleDetailPage({
               </div>
             )}
 
-            <div className="border border-[#E5DFD3] bg-[#FAF8F3] p-5">
-              <h2 className="font-serif-display text-lg font-bold text-[#101A2C] border-b border-[#ECE7DC] pb-2">
-                Most-Read Research
+            <div className="border border-[#C9BFA9] bg-[#FAF7EE] p-5">
+              <h2 className="font-typewriter text-xs font-bold tracking-[0.16em] text-[#101A2C] uppercase border-b border-[#D5CCB9] pb-2">
+                Most-Consulted
               </h2>
               <div className="mt-4 space-y-3">
                 {mostRead.map((m, idx) => (
                   <Link key={m.id} href={`/research/${m.slug}`} className="flex items-start gap-2.5 group">
-                    <span className="font-label-meta text-xs font-bold text-[#B69A62]">
+                    <span className="font-typewriter text-xs font-bold text-[#8E7342]">
                       0{idx + 1}
                     </span>
-                    <span className="text-xs font-medium text-[#101A2C] group-hover:text-[#B69A62]">
+                    <span className="font-serif-display text-sm font-medium text-[#101A2C] group-hover:text-[#8E7342]">
                       {m.title}
                     </span>
                   </Link>

@@ -80,7 +80,7 @@ export function AdminShell({
   const visibleNav = ADMIN_NAV.filter((item) => hasMinimumRole(user.roleSlug, item.minRole));
 
   return (
-    <div className="min-h-screen flex bg-[#FAF8F3]">
+    <div className="admin-ui min-h-screen flex bg-[#FAF8F3]">
       {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 w-64 flex-col bg-[#101A2C] text-white border-r border-[#23324D] transition-transform lg:static lg:flex lg:translate-x-0 ${

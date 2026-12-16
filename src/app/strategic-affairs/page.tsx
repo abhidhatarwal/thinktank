@@ -23,7 +23,7 @@ export default async function StrategicAffairsPage() {
   const combined = [...saRes.items, ...secRes.items, ...defRes.items];
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Security, Defence & Strategy"
         title="Strategic Affairs"

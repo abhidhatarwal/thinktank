@@ -17,7 +17,7 @@ export default async function NewsletterPage({
   const { status } = await searchParams;
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Briefings & Dispatches"
         title="Stay Informed. Think Independently."

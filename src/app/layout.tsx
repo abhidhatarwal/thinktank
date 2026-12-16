@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Inter, Playfair_Display } from "next/font/google";
+import { Courier_Prime, EB_Garamond, IBM_Plex_Sans, Special_Elite } from "next/font/google";
 import "./globals.css";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -7,15 +7,26 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getCurrentSession } from "@/lib/services/auth";
 import { getNavigationItems, getSiteSettings, listResearchAreas } from "@/lib/services/repository";
 
-const playfair = Playfair_Display({
+const ebGaramond = EB_Garamond({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-book",
   display: "swap",
 });
 
-const inter = Inter({
+const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-typewriter",
+  display: "swap",
+});
+
+const specialElite = Special_Elite({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-stamp",
   display: "swap",
 });
 
@@ -79,8 +90,11 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${ibmPlex.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#17191D]">
+    <html
+      lang="en"
+      className={`${ebGaramond.variable} ${courierPrime.variable} ${specialElite.variable} ${ibmPlex.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-[#F9F6EE] text-[#1C1915]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

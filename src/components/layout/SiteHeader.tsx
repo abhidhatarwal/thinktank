@@ -36,19 +36,19 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
   const isStaff = currentUser && currentUser.roleSlug !== "subscriber";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E4DFD4] bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#C9BFA9] bg-[#FAF7EE]/95 backdrop-blur-sm">
       {/* Institutional utility bar */}
-      <div className="bg-[#101A2C] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[10.5px] sm:text-[11px] tracking-wider uppercase sm:px-6 lg:px-8">
-          <span className="font-label-meta min-w-0 truncate text-[#F4F0E7]/85">
-            <span className="sm:hidden">TDD · Independent Research</span>
-            <span className="hidden sm:inline">Independent Research &amp; Strategic Analysis Institution</span>
+      <div className="border-b border-[#253147] bg-[#101A2C] text-[#F4EFE4]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[10.5px] sm:text-[11px] tracking-[0.16em] uppercase sm:px-6 lg:px-8">
+          <span className="font-typewriter min-w-0 truncate text-[#F4EFE4]/85">
+            <span className="sm:hidden">TDD · Research Library</span>
+            <span className="hidden sm:inline">Records &amp; Independent Strategic Library · Est. Archival Tradition</span>
           </span>
           <div className="flex shrink-0 items-center">
             {isStaff ? (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+                className="font-typewriter inline-flex items-center gap-1.5 whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F4EFE4] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-[#B69A62]" />
                 Admin Console
@@ -56,14 +56,14 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
             ) : currentUser ? (
               <Link
                 href="/account"
-                className="whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+                className="font-typewriter whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F4EFE4] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
               >
                 Reader Account
               </Link>
             ) : (
               <Link
                 href="/auth/login"
-                className="whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+                className="font-typewriter whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F4EFE4] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
               >
                 Sign In
               </Link>
@@ -83,7 +83,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Open global search"
-            className="inline-flex items-center gap-2 border border-[#D8D1C5] px-2.5 py-2 text-xs font-medium text-[#101A2C] hover:border-[#B69A62] hover:bg-[#F4F0E7] transition-colors sm:px-3"
+            className="font-typewriter inline-flex items-center gap-2 border border-[#B9AE97] bg-[#FCFBF7] px-2.5 py-2 text-xs font-bold text-[#1C1915] hover:border-[#101A2C] hover:bg-[#F0EAD9] transition-colors sm:px-3"
           >
             <Search className="h-4 w-4 text-[#101A2C]" />
             <span className="hidden sm:inline">Search</span>
@@ -91,7 +91,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
 
           <Link
             href="/newsletter"
-            className="whitespace-nowrap bg-[#101A2C] px-3 py-2 text-[11px] font-semibold tracking-wider text-white uppercase border border-[#101A2C] hover:bg-[#1A2A44] transition-colors sm:px-4 sm:text-xs"
+            className="font-typewriter whitespace-nowrap bg-[#101A2C] px-3 py-2 text-[11px] font-bold tracking-[0.14em] text-[#FAF7EE] uppercase border border-[#101A2C] hover:bg-[#1A2A44] transition-colors sm:px-4 sm:text-xs"
           >
             Subscribe
           </Link>
@@ -101,7 +101,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center border border-[#D8D1C5] p-2 text-[#101A2C] lg:hidden"
+            className="inline-flex items-center justify-center border border-[#B9AE97] bg-[#FCFBF7] p-2 text-[#101A2C] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -111,7 +111,7 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
       {/* Desktop 10-item primary navigation */}
       <nav
         aria-label="Primary Institutional Navigation"
-        className="hidden border-t border-[#ECE7DC] bg-[#FAF8F3] lg:block"
+        className="hidden border-t border-[#D8CEBA] bg-[#F3EDE0] lg:block"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <ul className="flex flex-wrap items-center gap-x-0.5 xl:gap-x-1">
@@ -130,14 +130,14 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-[12px] xl:px-2.5 xl:text-[12.5px] font-medium tracking-wide transition-colors border-b-2 ${
+                    className={`inline-flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-[13.5px] xl:px-2.5 xl:text-[14px] font-medium tracking-wide transition-colors border-b-2 ${
                       active
-                        ? "border-[#B69A62] text-[#101A2C]"
-                        : "border-transparent text-[#17191D]/85 hover:text-[#101A2C] hover:border-[#B69A62]/60"
+                        ? "border-[#101A2C] text-[#101A2C] font-semibold"
+                        : "border-transparent text-[#2B2620]/85 hover:text-[#101A2C] hover:border-[#8E7342]/70"
                     }`}
                   >
                     {item.label}
-                    {hasMenu && <ChevronDown className="h-3.5 w-3.5 text-[#747D89]" />}
+                    {hasMenu && <ChevronDown className="h-3.5 w-3.5 text-[#6C655B]" />}
                   </Link>
 
                   {isResearch && openDropdown === item.id && (

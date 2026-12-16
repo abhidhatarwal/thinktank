@@ -18,7 +18,7 @@ export default async function EventsPage() {
   const events = await listEvents(false);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FCFBF7] text-[#1C1915]">
       <EditorialPageHeader
         kicker="Dialogues & Seminars"
         title="Events & Discussions"
