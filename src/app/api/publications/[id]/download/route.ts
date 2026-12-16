@@ -3,6 +3,8 @@ import { buildDemonstrationPdfBuffer, readLocalUpload } from "@/lib/data/local-s
 import { hasMinimumRole } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
 import { getPublicationById, recordPublicationDownload } from "@/lib/services/repository";
+import { sbDownloadStorageFile } from "@/lib/services/supabase-repository";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
@@ -23,7 +25,14 @@ export async function GET(_req: Request, context: { params: Promise<{ id: string
 
   let pdfBuffer: Buffer | null = null;
   if (pub.pdfStoragePath) {
-    pdfBuffer = readLocalUpload(pub.pdfStoragePath);
+    if (isSupabaseConfigured()) {
+      const bucket = pub.isPublic ? "publications-public" : "publications-private";
+      pdfBuffer =
+        (await sbDownloadStorageFile(bucket, pub.pdfStoragePath)) ??
+        (await sbDownloadStorageFile("public-media", pub.pdfStoragePath));
+    } else {
+      pdfBuffer = readLocalUpload(pub.pdfStoragePath);
+    }
   }
   if (!pdfBuffer) {
     pdfBuffer = buildDemonstrationPdfBuffer({

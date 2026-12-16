@@ -9,7 +9,7 @@ import {
   hashPassword,
 } from "../security";
 import { isSupabaseConfigured } from "../supabase/config";
-import { createSupabaseAdminClient, createSupabaseServerClient } from "../supabase/server";
+import * as sb from "./supabase-repository";
 import type {
   AnalyticsSummary,
   Article,
@@ -86,71 +86,12 @@ function hydrateEvent(raw: TddEvent, store: ReturnType<typeof readLocalStore>, i
 // Site Settings, Navigation & Pages
 // ----------------------------------------------------------------------------
 export async function getSiteSettings(): Promise<SiteSettings> {
-  if (isSupabaseConfigured()) {
-    const supabase = await createSupabaseServerClient();
-    if (supabase) {
-      const { data } = await supabase.from("site_settings").select("*").eq("setting_key", "global").single();
-      if (data) {
-        return {
-          siteTitle: data.site_title,
-          siteAbbreviation: data.site_abbreviation,
-          tagline: data.tagline,
-          heroStatement: data.hero_statement,
-          institutionalSummary: data.institutional_summary,
-          footerDescription: data.footer_description,
-          contactEmail: data.contact_email,
-          pressEmail: data.press_email,
-          locationLabel: data.location_label,
-          logoLightUrl: data.logo_light_url,
-          logoDarkUrl: data.logo_dark_url,
-          faviconUrl: data.favicon_url,
-          socialLinkedin: data.social_linkedin,
-          socialX: data.social_x,
-          socialInstagram: data.social_instagram,
-          socialYoutube: data.social_youtube,
-          seoDefaultTitle: data.seo_default_title,
-          seoDefaultDescription: data.seo_default_description,
-          seoDefaultOgImage: data.seo_default_og_image,
-          featuredArticleIds: data.featured_article_ids ?? [],
-          maintenanceMode: Boolean(data.maintenance_mode),
-          maintenanceMessage: data.maintenance_message ?? "",
-          newsletterDoubleOptIn: Boolean(data.newsletter_double_opt_in),
-          demoContentRemoved: Boolean(data.demo_content_removed),
-        };
-      }
-    }
-  }
+  if (isSupabaseConfigured()) return sb.sbGetSiteSettings();
   return readLocalStore().siteSettings;
 }
 
 export async function updateSiteSettings(actor: UserProfile, updates: Partial<SiteSettings>): Promise<SiteSettings> {
-  if (isSupabaseConfigured()) {
-    const admin = createSupabaseAdminClient();
-    if (admin) {
-      await admin
-        .from("site_settings")
-        .update({
-          site_title: updates.siteTitle,
-          site_abbreviation: updates.siteAbbreviation,
-          tagline: updates.tagline,
-          hero_statement: updates.heroStatement,
-          institutional_summary: updates.institutionalSummary,
-          footer_description: updates.footerDescription,
-          contact_email: updates.contactEmail,
-          press_email: updates.pressEmail,
-          social_linkedin: updates.socialLinkedin,
-          social_x: updates.socialX,
-          social_instagram: updates.socialInstagram,
-          social_youtube: updates.socialYoutube,
-          seo_default_title: updates.seoDefaultTitle,
-          seo_default_description: updates.seoDefaultDescription,
-          maintenance_mode: updates.maintenanceMode,
-          maintenance_message: updates.maintenanceMessage,
-          newsletter_double_opt_in: updates.newsletterDoubleOptIn,
-        })
-        .eq("setting_key", "global");
-    }
-  }
+  if (isSupabaseConfigured()) return sb.sbUpdateSiteSettings(actor, updates);
 
   return mutateLocalStore((store) => {
     store.siteSettings = { ...store.siteSettings, ...updates };
@@ -170,16 +111,19 @@ export async function updateSiteSettings(actor: UserProfile, updates: Partial<Si
 }
 
 export async function getNavigationItems(location?: NavigationItem["location"]): Promise<NavigationItem[]> {
+  if (isSupabaseConfigured()) return sb.sbGetNavigationItems(location);
   const items = readLocalStore().navigationItems.filter((n) => n.isVisible);
   const filtered = location ? items.filter((i) => i.location === location) : items;
   return filtered.sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export async function getAllNavigationItemsAdmin(): Promise<NavigationItem[]> {
+  if (isSupabaseConfigured()) return sb.sbGetAllNavigationItemsAdmin();
   return readLocalStore().navigationItems.sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export async function upsertNavigationItem(actor: UserProfile, item: Omit<NavigationItem, "id"> & { id?: string }): Promise<NavigationItem> {
+  if (isSupabaseConfigured()) return sb.sbUpsertNavigationItem(actor, item);
   return mutateLocalStore((store) => {
     const id = item.id || crypto.randomUUID();
     const record: NavigationItem = { ...item, id };
@@ -202,6 +146,7 @@ export async function upsertNavigationItem(actor: UserProfile, item: Omit<Naviga
 }
 
 export async function deleteNavigationItem(actor: UserProfile, id: string): Promise<void> {
+  if (isSupabaseConfigured()) return sb.sbDeleteNavigationItem(actor, id);
   mutateLocalStore((store) => {
     store.navigationItems = store.navigationItems.filter((n) => n.id !== id);
     store.auditLogs.unshift({
@@ -219,6 +164,7 @@ export async function deleteNavigationItem(actor: UserProfile, id: string): Prom
 }
 
 export async function getWebsitePageBySlug(slug: string, includeUnpublished = false): Promise<WebsitePage | null> {
+  if (isSupabaseConfigured()) return sb.sbGetWebsitePageBySlug(slug, includeUnpublished);
   const page = readLocalStore().websitePages.find((p) => p.slug === slug);
   if (!page) return null;
   if (!includeUnpublished && !page.isPublished) return null;
@@ -226,10 +172,12 @@ export async function getWebsitePageBySlug(slug: string, includeUnpublished = fa
 }
 
 export async function listWebsitePagesAdmin(): Promise<WebsitePage[]> {
+  if (isSupabaseConfigured()) return sb.sbListWebsitePagesAdmin();
   return readLocalStore().websitePages;
 }
 
 export async function upsertWebsitePage(actor: UserProfile, page: Omit<WebsitePage, "id" | "updatedAt"> & { id?: string }): Promise<WebsitePage> {
+  if (isSupabaseConfigured()) return sb.sbUpsertWebsitePage(actor, page);
   return mutateLocalStore((store) => {
     const id = page.id || crypto.randomUUID();
     const record: WebsitePage = { ...page, id, updatedAt: new Date().toISOString() };
@@ -255,22 +203,26 @@ export async function upsertWebsitePage(actor: UserProfile, page: Omit<WebsitePa
 // Research Areas, Categories, Tags
 // ----------------------------------------------------------------------------
 export async function listResearchAreas(): Promise<ResearchArea[]> {
+  if (isSupabaseConfigured()) return sb.sbListResearchAreas();
   return readLocalStore()
     .researchAreas.filter((r) => r.isActive)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export async function getResearchAreaBySlug(slug: string): Promise<ResearchArea | null> {
+  if (isSupabaseConfigured()) return sb.sbGetResearchAreaBySlug(slug);
   return readLocalStore().researchAreas.find((r) => r.slug === slug && r.isActive) ?? null;
 }
 
 export async function listArticleCategories(): Promise<ArticleCategory[]> {
+  if (isSupabaseConfigured()) return sb.sbListArticleCategories();
   return readLocalStore()
     .articleCategories.filter((c) => c.isActive)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export async function createArticleCategory(actor: UserProfile, input: { name: string; slug: string; description?: string }): Promise<ArticleCategory> {
+  if (isSupabaseConfigured()) return sb.sbCreateArticleCategory(actor, input);
   return mutateLocalStore((store) => {
     const cat: ArticleCategory = {
       id: crypto.randomUUID(),
@@ -297,10 +249,12 @@ export async function createArticleCategory(actor: UserProfile, input: { name: s
 }
 
 export async function listArticleTags(): Promise<ArticleTag[]> {
+  if (isSupabaseConfigured()) return sb.sbListArticleTags();
   return readLocalStore().articleTags;
 }
 
 export async function createArticleTag(actor: UserProfile, input: { name: string; slug: string }): Promise<ArticleTag> {
+  if (isSupabaseConfigured()) return sb.sbCreateArticleTag(actor, input);
   return mutateLocalStore((store) => {
     const tag: ArticleTag = { id: crypto.randomUUID(), name: input.name, slug: input.slug };
     store.articleTags.push(tag);
@@ -331,6 +285,7 @@ export async function listPublishedArticles(options?: {
   limit?: number;
   offset?: number;
 }): Promise<{ items: Article[]; total: number }> {
+  if (isSupabaseConfigured()) return sb.sbListPublishedArticles(options);
   const store = readLocalStore();
   let items = store.articles
     .filter((a) => a.status === "published")
@@ -363,6 +318,7 @@ export async function listPublishedArticles(options?: {
 }
 
 export async function getPublishedArticleBySlug(slug: string): Promise<Article | null> {
+  if (isSupabaseConfigured()) return sb.sbGetPublishedArticleBySlug(slug);
   const store = readLocalStore();
   const found = store.articles.find((a) => a.slug === slug && a.status === "published");
   if (!found) return null;
@@ -370,6 +326,7 @@ export async function getPublishedArticleBySlug(slug: string): Promise<Article |
 }
 
 export async function incrementArticleView(articleId: string, topicSlug?: string): Promise<void> {
+  if (isSupabaseConfigured()) return sb.sbIncrementArticleView(articleId, topicSlug);
   mutateLocalStore((store) => {
     const article = store.articles.find((a) => a.id === articleId);
     if (article) article.viewCount += 1;
@@ -384,6 +341,7 @@ export async function incrementArticleView(articleId: string, topicSlug?: string
 }
 
 export async function listArticlesForStaff(user: UserProfile): Promise<Article[]> {
+  if (isSupabaseConfigured()) return sb.sbListArticlesForStaff(user);
   const store = readLocalStore();
   let items = store.articles.map((a) => hydrateArticle(a, store));
   if (user.roleSlug === "researcher") {
@@ -393,6 +351,7 @@ export async function listArticlesForStaff(user: UserProfile): Promise<Article[]
 }
 
 export async function getArticleByIdForStaff(user: UserProfile, id: string): Promise<Article | null> {
+  if (isSupabaseConfigured()) return sb.sbGetArticleByIdForStaff(user, id);
   const store = readLocalStore();
   const found = store.articles.find((a) => a.id === id);
   if (!found) return null;
@@ -414,6 +373,7 @@ export async function upsertArticle(
     changeSummary?: string;
   }
 ): Promise<{ success: true; article: Article } | { success: false; error: string; status: number }> {
+  if (isSupabaseConfigured()) return sb.sbUpsertArticle(actor, input);
   const store = readLocalStore();
   const existing = input.id ? store.articles.find((a) => a.id === input.id) : undefined;
   const targetStatus: ArticleStatus = input.status ?? existing?.status ?? "draft";
@@ -538,6 +498,7 @@ export async function transitionArticleWorkflow(
   notes: string,
   scheduledFor?: string | null
 ): Promise<{ success: true; article: Article } | { success: false; error: string; status: number }> {
+  if (isSupabaseConfigured()) return sb.sbTransitionArticleWorkflow(actor, articleId, toStatus, notes, scheduledFor);
   const store = readLocalStore();
   const existing = store.articles.find((a) => a.id === articleId);
   if (!existing) return { success: false, error: "Article not found.", status: 404 };
@@ -595,12 +556,14 @@ export async function transitionArticleWorkflow(
 }
 
 export async function listEditorialReviews(articleId?: string): Promise<EditorialReview[]> {
+  if (isSupabaseConfigured()) return sb.sbListEditorialReviews(articleId);
   const reviews = readLocalStore().editorialReviews;
   const filtered = articleId ? reviews.filter((r) => r.articleId === articleId) : reviews;
   return filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function listArticleVersions(articleId: string): Promise<ArticleVersion[]> {
+  if (isSupabaseConfigured()) return sb.sbListArticleVersions(articleId);
   return readLocalStore()
     .articleVersions.filter((v) => v.articleId === articleId)
     .sort((a, b) => b.versionNumber - a.versionNumber);
@@ -610,12 +573,14 @@ export async function listArticleVersions(articleId: string): Promise<ArticleVer
 // Saved Articles (Bookmarks)
 // ----------------------------------------------------------------------------
 export async function listSavedArticleIds(profileId: string): Promise<string[]> {
+  if (isSupabaseConfigured()) return sb.sbListSavedArticleIds(profileId);
   return readLocalStore()
     .savedArticles.filter((s) => s.profileId === profileId)
     .map((s) => s.articleId);
 }
 
 export async function toggleSavedArticle(profileId: string, articleId: string): Promise<{ saved: boolean }> {
+  if (isSupabaseConfigured()) return sb.sbToggleSavedArticle(profileId, articleId);
   return mutateLocalStore((store) => {
     const idx = store.savedArticles.findIndex((s) => s.profileId === profileId && s.articleId === articleId);
     if (idx >= 0) {
@@ -636,6 +601,7 @@ export async function toggleSavedArticle(profileId: string, articleId: string): 
 // Publications Library
 // ----------------------------------------------------------------------------
 export async function listPublicationCategories(): Promise<PublicationCategory[]> {
+  if (isSupabaseConfigured()) return sb.sbListPublicationCategories();
   return readLocalStore().publicationCategories.sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
@@ -645,6 +611,7 @@ export async function listPublicPublications(filters?: {
   author?: string;
   subjectSlug?: string;
 }): Promise<Publication[]> {
+  if (isSupabaseConfigured()) return sb.sbListPublicPublications(filters);
   const store = readLocalStore();
   let items = store.publications
     .filter((p) => p.status === "published" && p.isPublic)
@@ -669,6 +636,7 @@ export async function listPublicPublications(filters?: {
 }
 
 export async function getPublicationBySlug(slug: string, includeRestricted = false): Promise<Publication | null> {
+  if (isSupabaseConfigured()) return sb.sbGetPublicationBySlug(slug, includeRestricted);
   const store = readLocalStore();
   const found = store.publications.find((p) => p.slug === slug);
   if (!found) return null;
@@ -677,12 +645,14 @@ export async function getPublicationBySlug(slug: string, includeRestricted = fal
 }
 
 export async function getPublicationById(id: string): Promise<Publication | null> {
+  if (isSupabaseConfigured()) return sb.sbGetPublicationById(id);
   const store = readLocalStore();
   const found = store.publications.find((p) => p.id === id);
   return found ? hydratePublication(found, store) : null;
 }
 
 export async function listAllPublicationsAdmin(): Promise<Publication[]> {
+  if (isSupabaseConfigured()) return sb.sbListAllPublicationsAdmin();
   const store = readLocalStore();
   return store.publications.map((p) => hydratePublication(p, store));
 }
@@ -691,6 +661,7 @@ export async function upsertPublication(
   actor: UserProfile,
   input: Omit<Publication, "id" | "createdAt" | "updatedAt" | "downloadCount"> & { id?: string }
 ): Promise<Publication> {
+  if (isSupabaseConfigured()) return sb.sbUpsertPublication(actor, input);
   return mutateLocalStore((store) => {
     const now = new Date().toISOString();
     const existing = input.id ? store.publications.find((p) => p.id === input.id) : undefined;
@@ -736,6 +707,7 @@ export async function upsertPublication(
 }
 
 export async function recordPublicationDownload(publicationId: string): Promise<void> {
+  if (isSupabaseConfigured()) return sb.sbRecordPublicationDownload(publicationId);
   mutateLocalStore((store) => {
     const pub = store.publications.find((p) => p.id === publicationId);
     if (pub) pub.downloadCount += 1;
@@ -752,12 +724,14 @@ export async function recordPublicationDownload(publicationId: string): Promise<
 // Contributors
 // ----------------------------------------------------------------------------
 export async function listContributors(includeInactive = false): Promise<Contributor[]> {
+  if (isSupabaseConfigured()) return sb.sbListContributors(includeInactive);
   const items = readLocalStore().contributors;
   const filtered = includeInactive ? items : items.filter((c) => c.isActive);
   return filtered.sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export async function getContributorBySlug(slug: string): Promise<Contributor | null> {
+  if (isSupabaseConfigured()) return sb.sbGetContributorBySlug(slug);
   return readLocalStore().contributors.find((c) => c.slug === slug && c.isActive) ?? null;
 }
 
@@ -765,6 +739,7 @@ export async function upsertContributor(
   actor: UserProfile,
   input: Omit<Contributor, "id" | "displayOrder"> & { id?: string; displayOrder?: number }
 ): Promise<Contributor> {
+  if (isSupabaseConfigured()) return sb.sbUpsertContributor(actor, input);
   return mutateLocalStore((store) => {
     const existing = input.id ? store.contributors.find((c) => c.id === input.id) : undefined;
     const id = existing?.id || crypto.randomUUID();
@@ -796,14 +771,17 @@ export async function upsertContributor(
 // Intelligence Desk: Regions, Countries, Entries, Datasets, Timelines
 // ----------------------------------------------------------------------------
 export async function listRegions(): Promise<Region[]> {
+  if (isSupabaseConfigured()) return sb.sbListRegions();
   return readLocalStore().regions.sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export async function getRegionBySlug(slug: string): Promise<Region | null> {
+  if (isSupabaseConfigured()) return sb.sbGetRegionBySlug(slug);
   return readLocalStore().regions.find((r) => r.slug === slug) ?? null;
 }
 
 export async function listCountryProfiles(includeDrafts = false): Promise<CountryProfile[]> {
+  if (isSupabaseConfigured()) return sb.sbListCountryProfiles(includeDrafts);
   const store = readLocalStore();
   return store.countryProfiles
     .filter((c) => (includeDrafts ? true : c.status === "published"))
@@ -814,6 +792,7 @@ export async function listCountryProfiles(includeDrafts = false): Promise<Countr
 }
 
 export async function getCountryProfileBySlug(slug: string): Promise<CountryProfile | null> {
+  if (isSupabaseConfigured()) return sb.sbGetCountryProfileBySlug(slug);
   const store = readLocalStore();
   const found = store.countryProfiles.find((c) => c.slug === slug && c.status === "published");
   if (!found) return null;
@@ -824,6 +803,7 @@ export async function getCountryProfileBySlug(slug: string): Promise<CountryProf
 }
 
 export async function upsertCountryProfile(actor: UserProfile, input: Omit<CountryProfile, "id"> & { id?: string }): Promise<CountryProfile> {
+  if (isSupabaseConfigured()) return sb.sbUpsertCountryProfile(actor, input);
   return mutateLocalStore((store) => {
     const id = input.id || crypto.randomUUID();
     const record: CountryProfile = { ...input, id, lastReviewedAt: new Date().toISOString() };
@@ -850,6 +830,7 @@ export async function listIntelligenceEntries(options?: {
   regionId?: string;
   includeDrafts?: boolean;
 }): Promise<IntelligenceEntry[]> {
+  if (isSupabaseConfigured()) return sb.sbListIntelligenceEntries(options);
   let items = readLocalStore().intelligenceEntries;
   if (!options?.includeDrafts) items = items.filter((e) => e.status === "published");
   if (options?.entryType) items = items.filter((e) => e.entryType === options.entryType);
@@ -861,6 +842,7 @@ export async function upsertIntelligenceEntry(
   actor: UserProfile,
   input: Omit<IntelligenceEntry, "id" | "createdAt"> & { id?: string }
 ): Promise<IntelligenceEntry> {
+  if (isSupabaseConfigured()) return sb.sbUpsertIntelligenceEntry(actor, input);
   return mutateLocalStore((store) => {
     const existing = input.id ? store.intelligenceEntries.find((e) => e.id === input.id) : undefined;
     const id = existing?.id || crypto.randomUUID();
@@ -888,11 +870,13 @@ export async function upsertIntelligenceEntry(
 }
 
 export async function listDatasets(includeDrafts = false): Promise<Dataset[]> {
+  if (isSupabaseConfigured()) return sb.sbListDatasets(includeDrafts);
   const items = readLocalStore().datasets;
   return includeDrafts ? items : items.filter((d) => d.status === "published");
 }
 
 export async function upsertDataset(actor: UserProfile, input: Omit<Dataset, "id"> & { id?: string }): Promise<Dataset> {
+  if (isSupabaseConfigured()) return sb.sbUpsertDataset(actor, input);
   return mutateLocalStore((store) => {
     const id = input.id || crypto.randomUUID();
     const record: Dataset = { ...input, id };
@@ -915,6 +899,7 @@ export async function upsertDataset(actor: UserProfile, input: Omit<Dataset, "id
 }
 
 export async function listTimelines(): Promise<Timeline[]> {
+  if (isSupabaseConfigured()) return sb.sbListTimelines();
   return readLocalStore().timelines.filter((t) => t.status === "published");
 }
 
@@ -922,6 +907,7 @@ export async function listTimelines(): Promise<Timeline[]> {
 // Events & Registrations
 // ----------------------------------------------------------------------------
 export async function listEvents(includeDrafts = false): Promise<TddEvent[]> {
+  if (isSupabaseConfigured()) return sb.sbListEvents(includeDrafts);
   const store = readLocalStore();
   return store.events
     .filter((e) => (includeDrafts ? true : e.status !== "draft"))
@@ -930,6 +916,7 @@ export async function listEvents(includeDrafts = false): Promise<TddEvent[]> {
 }
 
 export async function getEventBySlug(slug: string, includePrivateLink = false): Promise<TddEvent | null> {
+  if (isSupabaseConfigured()) return sb.sbGetEventBySlug(slug, includePrivateLink);
   const store = readLocalStore();
   const found = store.events.find((e) => e.slug === slug && e.status !== "draft");
   if (!found) return null;
@@ -937,6 +924,7 @@ export async function getEventBySlug(slug: string, includePrivateLink = false): 
 }
 
 export async function upsertEvent(actor: UserProfile, input: Omit<TddEvent, "id"> & { id?: string }): Promise<TddEvent> {
+  if (isSupabaseConfigured()) return sb.sbUpsertEvent(actor, input);
   return mutateLocalStore((store) => {
     const id = input.id || crypto.randomUUID();
     const existing = store.events.find((e) => e.id === id);
@@ -970,6 +958,7 @@ export async function registerForEvent(input: {
   roleTitle?: string;
   notes?: string;
 }): Promise<{ success: true; registration: EventRegistration; event: TddEvent } | { success: false; error: string; status: number }> {
+  if (isSupabaseConfigured()) return sb.sbRegisterForEvent(input);
   const cleanEmail = input.email.trim().toLowerCase();
   return mutateLocalStore((store) => {
     const event = store.events.find((e) => e.id === input.eventId);
@@ -1016,6 +1005,7 @@ export async function registerForEvent(input: {
 }
 
 export async function listEventRegistrationsAdmin(eventId?: string): Promise<EventRegistration[]> {
+  if (isSupabaseConfigured()) return sb.sbListEventRegistrationsAdmin(eventId);
   const store = readLocalStore();
   const items = eventId ? store.eventRegistrations.filter((r) => r.eventId === eventId) : store.eventRegistrations;
   return items.map((r) => ({
@@ -1029,6 +1019,7 @@ export async function updateRegistrationApproval(
   registrationId: string,
   approvalStatus: EventRegistration["approvalStatus"]
 ): Promise<{ registration: EventRegistration; privateMeetingLink?: string | null } | null> {
+  if (isSupabaseConfigured()) return sb.sbUpdateRegistrationApproval(actor, registrationId, approvalStatus);
   return mutateLocalStore((store) => {
     const reg = store.eventRegistrations.find((r) => r.id === registrationId);
     if (!reg) return null;
@@ -1064,6 +1055,7 @@ export async function subscribeToNewsletter(input: {
   | { status: "created" | "reactivated"; subscriber: NewsletterSubscriber }
   | { status: "duplicate"; message: string }
 > {
+  if (isSupabaseConfigured()) return sb.sbSubscribeToNewsletter(input);
   const cleanEmail = input.email.trim().toLowerCase();
   const store = readLocalStore();
   const doubleOptIn = store.siteSettings.newsletterDoubleOptIn;
@@ -1129,6 +1121,7 @@ export async function subscribeToNewsletter(input: {
 }
 
 export async function verifyNewsletterToken(token: string): Promise<NewsletterSubscriber | null> {
+  if (isSupabaseConfigured()) return sb.sbVerifyNewsletterToken(token);
   return mutateLocalStore((store) => {
     const sub = store.newsletterSubscribers.find((s) => s.verificationToken === token);
     if (!sub) return null;
@@ -1140,6 +1133,7 @@ export async function verifyNewsletterToken(token: string): Promise<NewsletterSu
 }
 
 export async function unsubscribeByToken(token: string): Promise<NewsletterSubscriber | null> {
+  if (isSupabaseConfigured()) return sb.sbUnsubscribeByToken(token);
   return mutateLocalStore((store) => {
     const sub = store.newsletterSubscribers.find((s) => s.unsubscribeToken === token);
     if (!sub) return null;
@@ -1150,10 +1144,12 @@ export async function unsubscribeByToken(token: string): Promise<NewsletterSubsc
 }
 
 export async function listNewsletterSubscribersAdmin(): Promise<NewsletterSubscriber[]> {
+  if (isSupabaseConfigured()) return sb.sbListNewsletterSubscribersAdmin();
   return readLocalStore().newsletterSubscribers;
 }
 
 export async function listNewsletterCampaignsAdmin(): Promise<NewsletterCampaign[]> {
+  if (isSupabaseConfigured()) return sb.sbListNewsletterCampaignsAdmin();
   return readLocalStore().newsletterCampaigns;
 }
 
@@ -1173,6 +1169,7 @@ export async function createNewsletterCampaign(
     failedCount?: number;
   }
 ): Promise<NewsletterCampaign> {
+  if (isSupabaseConfigured()) return sb.sbCreateNewsletterCampaign(actor, input);
   return mutateLocalStore((store) => {
     const now = new Date().toISOString();
     const campaign: NewsletterCampaign = {
@@ -1219,6 +1216,7 @@ export async function createContactEnquiry(input: {
   category: ContactEnquiry["category"];
   message: string;
 }): Promise<ContactEnquiry> {
+  if (isSupabaseConfigured()) return sb.sbCreateContactEnquiry(input);
   return mutateLocalStore((store) => {
     const record: ContactEnquiry = {
       id: crypto.randomUUID(),
@@ -1237,6 +1235,7 @@ export async function createContactEnquiry(input: {
 }
 
 export async function listContactEnquiriesAdmin(): Promise<ContactEnquiry[]> {
+  if (isSupabaseConfigured()) return sb.sbListContactEnquiriesAdmin();
   return readLocalStore().contactEnquiries;
 }
 
@@ -1246,6 +1245,7 @@ export async function updateContactEnquiryStatus(
   status: ContactEnquiry["status"],
   adminNotes?: string
 ): Promise<ContactEnquiry | null> {
+  if (isSupabaseConfigured()) return sb.sbUpdateContactEnquiryStatus(actor, id, status, adminNotes);
   return mutateLocalStore((store) => {
     const item = store.contactEnquiries.find((e) => e.id === id);
     if (!item) return null;
@@ -1270,6 +1270,7 @@ export async function updateContactEnquiryStatus(
 // Media Assets & Uploads
 // ----------------------------------------------------------------------------
 export async function listMediaAssetsAdmin(): Promise<MediaAsset[]> {
+  if (isSupabaseConfigured()) return sb.sbListMediaAssetsAdmin();
   return readLocalStore().mediaAssets;
 }
 
@@ -1283,6 +1284,7 @@ export async function saveUploadedMediaAsset(
     isPrivate?: boolean;
   }
 ): Promise<MediaAsset> {
+  if (isSupabaseConfigured()) return sb.sbSaveUploadedMediaAsset(actor, params);
   const { storagePath } = saveLocalUpload(params.fileName, params.buffer);
   const bucket = params.isPrivate ? "publications-private" : "public-media";
 
@@ -1320,6 +1322,7 @@ export async function saveUploadedMediaAsset(
 // Users, Permissions, Audit Logs, Analytics & Search
 // ----------------------------------------------------------------------------
 export async function listUsersAdmin(): Promise<UserProfile[]> {
+  if (isSupabaseConfigured()) return sb.sbListUsersAdmin();
   return readLocalStore().users.map(({ passwordHash: _omit, ...rest }) => {
     void _omit;
     return rest;
@@ -1338,6 +1341,7 @@ export async function createOrUpdateStaffUser(
     password?: string;
   }
 ): Promise<UserProfile> {
+  if (isSupabaseConfigured()) return sb.sbCreateOrUpdateStaffUser(actor, input);
   return mutateLocalStore((store) => {
     const cleanEmail = input.email.trim().toLowerCase();
     const existing = input.id
@@ -1396,10 +1400,12 @@ export async function createOrUpdateStaffUser(
 }
 
 export async function listAuditLogsAdmin(limit = 100): Promise<AuditLog[]> {
+  if (isSupabaseConfigured()) return sb.sbListAuditLogsAdmin(limit);
   return readLocalStore().auditLogs.slice(0, limit);
 }
 
 export async function getAdminOverviewMetrics(user: UserProfile) {
+  if (isSupabaseConfigured()) return sb.sbGetAdminOverviewMetrics(user);
   const store = readLocalStore();
   const articles = hasMinimumRole(user.roleSlug, "editor")
     ? store.articles
@@ -1430,10 +1436,12 @@ export async function getAdminOverviewMetrics(user: UserProfile) {
 }
 
 export async function getAnalyticsSummaryAdmin(): Promise<AnalyticsSummary> {
+  if (isSupabaseConfigured()) return sb.sbGetAnalyticsSummaryAdmin();
   return buildAnalyticsSummary(readLocalStore().analyticsEvents);
 }
 
 export async function recordPageView(path: string, topicSlug?: string): Promise<void> {
+  if (isSupabaseConfigured()) return sb.sbRecordPageView(path, topicSlug);
   mutateLocalStore((store) => {
     store.analyticsEvents.push({
       id: crypto.randomUUID(),
@@ -1471,6 +1479,7 @@ export async function globalSearch(params: {
   dateFrom?: string;
   sort?: "relevance" | "date";
 }): Promise<SearchResultItem[]> {
+  if (isSupabaseConfigured()) return sb.sbGlobalSearch(params);
   const q = params.query.trim().toLowerCase();
   const store = readLocalStore();
 
@@ -1673,22 +1682,7 @@ function isDemoRecord(id: string, isDemoFlag?: boolean): boolean {
 }
 
 export async function removeDemoContent(actor: UserProfile): Promise<{ removedCounts: Record<string, number> }> {
-  if (isSupabaseConfigured()) {
-    const admin = createSupabaseAdminClient();
-    if (admin) {
-      await Promise.all([
-        admin.from("articles").delete().like("id", "70000000-0000-4000-8000-%"),
-        admin.from("publications").delete().like("id", "80000000-0000-4000-8000-%"),
-        admin.from("country_profiles").delete().eq("is_demonstration", true),
-        admin.from("contributors").delete().eq("is_demonstration", true),
-        admin.from("events").delete().eq("is_demonstration", true),
-        admin.from("intelligence_entries").delete().like("id", "a0000000-0000-4000-8000-%"),
-        admin.from("datasets").delete().like("id", "b0000000-0000-4000-8000-%"),
-        admin.from("timelines").delete().like("id", "c0000000-0000-4000-8000-%"),
-        admin.from("site_settings").update({ demo_content_removed: true }).eq("setting_key", "global"),
-      ]);
-    }
-  }
+  if (isSupabaseConfigured()) return sb.sbRemoveDemoContent(actor);
 
   const removedCounts = mutateLocalStore((store) => {
     const before = {
@@ -1746,6 +1740,7 @@ export async function removeDemoContent(actor: UserProfile): Promise<{ removedCo
 }
 
 export async function restoreDemoContent(actor: UserProfile): Promise<void> {
+  if (isSupabaseConfigured()) return sb.sbRestoreDemoContent(actor);
   const seed = createInitialSeedData(true);
 
   mutateLocalStore((store) => {

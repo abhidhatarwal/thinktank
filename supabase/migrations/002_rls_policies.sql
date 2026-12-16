@@ -254,5 +254,6 @@ ON CONFLICT (id) DO NOTHING;
 
 CREATE POLICY "Public read public-media" ON storage.objects FOR SELECT USING (bucket_id IN ('public-media', 'publications-public'));
 CREATE POLICY "Staff upload media" ON storage.objects FOR INSERT WITH CHECK (bucket_id IN ('public-media', 'publications-public', 'publications-private') AND public.is_staff());
+CREATE POLICY "Staff update media" ON storage.objects FOR UPDATE USING (bucket_id IN ('public-media', 'publications-public', 'publications-private') AND public.is_staff());
 CREATE POLICY "Staff read private publications" ON storage.objects FOR SELECT USING (bucket_id = 'publications-private' AND public.is_staff());
 CREATE POLICY "Admin delete storage objects" ON storage.objects FOR DELETE USING (public.is_admin_or_above());

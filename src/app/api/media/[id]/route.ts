@@ -3,6 +3,8 @@ import { readLocalUpload } from "@/lib/data/local-store";
 import { hasMinimumRole } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
 import { listMediaAssetsAdmin } from "@/lib/services/repository";
+import { sbDownloadStorageFile } from "@/lib/services/supabase-repository";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
@@ -19,7 +21,9 @@ export async function GET(_req: Request, context: { params: Promise<{ id: string
     }
   }
 
-  const buffer = readLocalUpload(asset.storagePath);
+  const buffer = isSupabaseConfigured()
+    ? await sbDownloadStorageFile(asset.storageBucket, asset.storagePath)
+    : readLocalUpload(asset.storagePath);
   if (!buffer) {
     return NextResponse.json({ error: "Stored file missing." }, { status: 404 });
   }

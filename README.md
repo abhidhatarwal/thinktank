@@ -20,19 +20,19 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-### Verification & Testing Accounts by Role (Local / Unconnected Mode)
+### Verification & Testing Accounts by Role
 
-When running locally or on a preview deployment prior to connecting Supabase Auth, initial verification accounts are seeded for all five RBAC roles so every workflow and permission boundary can be tested at `/auth/login`:
+In **Production / Supabase Mode**, initial confirmed accounts for all five RBAC roles are seeded in Supabase Auth (`auth.users` & `public.profiles`) on `nuexzzesbyxkiwuzdthq`:
 
-| Role | Email | Password | Portal / Access Scope |
-| --- | --- | --- | --- |
-| **Super Admin** (`super_admin`) | `admin@tdd-research.local` *(or `LOCAL_ADMIN_EMAIL`)* | `TDD-Admin-Local-2026!` *(or `LOCAL_ADMIN_PASSWORD`)* | `/admin` — Full platform governance, user/role management, audit logs, all CMS & settings |
-| **Administrator** (`admin`) | `administrator@tdd-research.local` | `TDD-Administrator-2026!` | `/admin` — Content, publications, contributors, events, registrations, newsletter, enquiries, settings |
-| **Editor** (`editor`) | `editor@tdd-research.local` | `TDD-Editor-Local-2026!` | `/admin` — Review submissions, approve/schedule/publish articles, taxonomy, intelligence desk, SEO |
-| **Researcher / Author** (`researcher`) | `researcher@tdd-research.local` | `TDD-Researcher-Local-2026!` | `/admin` — Create/edit own drafts, submit for review (blocked from direct publishing) |
-| **Subscriber** (`subscriber`) | `subscriber@tdd-research.local` | `TDD-Subscriber-2026!` | `/account` — Bookmark articles and manage reader preferences (blocked from `/admin`) |
+| Role | Production Email (Supabase) | Local Fallback Email | Password | Portal / Access Scope |
+| --- | --- | --- | --- | --- |
+| **Super Admin** (`super_admin`) | `admin@thetdd.online` | `admin@tdd-research.local` *(or `LOCAL_ADMIN_EMAIL`)* | `TDD-Admin-Local-2026!` *(or `LOCAL_ADMIN_PASSWORD`)* | `/admin` — Full platform governance, user/role management, audit logs, all CMS & settings |
+| **Administrator** (`admin`) | `administrator@thetdd.online` | `administrator@tdd-research.local` | `TDD-Administrator-2026!` | `/admin` — Content, publications, contributors, events, registrations, newsletter, enquiries, settings |
+| **Editor** (`editor`) | `editor@thetdd.online` | `editor@tdd-research.local` | `TDD-Editor-Local-2026!` | `/admin` — Review submissions, approve/schedule/publish articles, taxonomy, intelligence desk, SEO |
+| **Researcher / Author** (`researcher`) | `researcher@thetdd.online` | `researcher@tdd-research.local` | `TDD-Researcher-Local-2026!` | `/admin` — Create/edit own drafts, submit for review (blocked from direct publishing) |
+| **Subscriber** (`subscriber`) | `subscriber@thetdd.online` | `subscriber@tdd-research.local` | `TDD-Subscriber-2026!` | `/account` — Bookmark articles and manage reader preferences (blocked from `/admin`) |
 
-> **Important Security Note**: On Vercel without Supabase configured, the fallback store writes to ephemeral `/tmp/tdd-data` per serverless instance. Before production public launch, connect Supabase PostgreSQL + Auth + Storage using the setup steps below and disable or change all default credentials.
+> **Important Security Note**: Change these default verification passwords in Supabase Dashboard (`Authentication -> Users`) and `/auth/reset-password` prior to opening staff accounts externally.
 
 ## 3. Environment Variables
 
