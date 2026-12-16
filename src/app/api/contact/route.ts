@@ -55,7 +55,7 @@ export async function POST(req: Request) {
     }),
     sendInstitutionalEmail({
       kind: "contact_admin_notification",
-      to: process.env.CONTACT_NOTIFICATION_EMAIL || "editorial@tdd-research.org",
+      to: process.env.CONTACT_NOTIFICATION_EMAIL || "editorial@thetdd.online",
       subject: `[TDD Contact] ${enquiry.category}: ${enquiry.subject}`,
       previewText: `New contact enquiry from ${enquiry.fullName}.`,
       heading: "New Contact Enquiry Received",

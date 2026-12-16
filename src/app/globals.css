@@ -35,9 +35,9 @@ body {
 }
 
 .admin-ui {
-  font-family: var(--font-ibm-plex), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-typewriter), "Courier New", Courier, monospace;
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .font-serif-display,

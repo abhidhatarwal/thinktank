@@ -45,7 +45,7 @@ export async function sendInstitutionalEmail(payload: SendEmailPayload): Promise
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const from = process.env.RESEND_FROM_EMAIL || "TDD Research Desk <notifications@tdd-research.org>";
+    const from = process.env.RESEND_FROM_EMAIL || "TDD Research Desk <notifications@thetdd.online>";
     const { data, error } = await resend.emails.send({
       from,
       to: payload.to,

@@ -36,7 +36,7 @@ describe("Security, RBAC & Editorial Workflow", () => {
   it("signs and verifies HMAC session tokens and rejects tampering", () => {
     const token = signSessionToken({
       userId: "u-1",
-      email: "editor@tdd-research.local",
+      email: "editor@thetdd.online",
       roleSlug: "editor",
     });
     const decoded = verifySessionToken(token);

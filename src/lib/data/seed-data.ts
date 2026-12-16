@@ -90,7 +90,7 @@ export function createInitialSeedData(includeDemoContent = false): LocalStoreDat
   const daysAhead = (d: number) => new Date(now.getTime() + d * 86400_000).toISOString();
 
   const adminPass = process.env.LOCAL_ADMIN_PASSWORD || "TDD-Admin-Local-2026!";
-  const adminEmail = process.env.LOCAL_ADMIN_EMAIL || "admin@tdd-research.local";
+  const adminEmail = process.env.LOCAL_ADMIN_EMAIL || "superadmin@thetdd.online";
 
   const users: LocalUserRecord[] = [
     {
@@ -106,7 +106,7 @@ export function createInitialSeedData(includeDemoContent = false): LocalStoreDat
     },
     {
       id: "00000000-0000-4000-8000-000000000004",
-      email: "administrator@tdd-research.local",
+      email: "admin@thetdd.online",
       fullName: "TDD Institutional Administrator",
       roleSlug: "admin",
       title: "Operations & Repository Administration",
@@ -117,7 +117,7 @@ export function createInitialSeedData(includeDemoContent = false): LocalStoreDat
     },
     {
       id: "00000000-0000-4000-8000-000000000002",
-      email: "editor@tdd-research.local",
+      email: "editor@thetdd.online",
       fullName: "Senior Editorial Reviewer",
       roleSlug: "editor",
       title: "Editorial Review Board",
@@ -128,7 +128,7 @@ export function createInitialSeedData(includeDemoContent = false): LocalStoreDat
     },
     {
       id: "00000000-0000-4000-8000-000000000003",
-      email: "researcher@tdd-research.local",
+      email: "researcher@thetdd.online",
       fullName: "Research Fellow (Author Role)",
       roleSlug: "researcher",
       title: "Strategic Affairs Fellow",
@@ -139,7 +139,7 @@ export function createInitialSeedData(includeDemoContent = false): LocalStoreDat
     },
     {
       id: "00000000-0000-4000-8000-000000000005",
-      email: "subscriber@tdd-research.local",
+      email: "subscriber@thetdd.online",
       fullName: "Subscribed Reader",
       roleSlug: "subscriber",
       title: "Public Reader Account",
@@ -1537,8 +1537,8 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
       "The Thuggee and Dacoity Department (TDD) is an independent intellectual institution dedicated to geopolitical analysis, strategic affairs, security studies, economic developments, technology, history, and contemporary global affairs. TDD operates independently and does not represent any government, political party, intelligence agency, or law-enforcement organisation.",
     footerDescription:
       "An independent research and strategic analysis institution dedicated to evidence-based inquiry across geopolitics, international relations, economics, history, and global affairs.",
-    contactEmail: "contact@tdd-research.org",
-    pressEmail: "media@tdd-research.org",
+    contactEmail: "contact@thetdd.online",
+    pressEmail: "media@thetdd.online",
     locationLabel: "Independent International Research Desk",
     logoLightUrl: "/logo-light.svg",
     logoDarkUrl: "/logo-dark.svg",

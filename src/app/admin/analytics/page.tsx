@@ -20,50 +20,50 @@ export default async function AdminAnalyticsPage() {
   const topPubs = [...publications].sort((a, b) => b.downloadCount - a.downloadCount).slice(0, 5);
 
   return (
-    <div className="space-y-8">
-      <div className="border-b border-[#DFD8CA] pb-4">
-        <h1 className="font-serif-display text-2xl font-bold text-[#101A2C]">Privacy-Conscious Analytics</h1>
-        <p className="text-xs text-[#747D89]">Aggregated traffic, publication downloads, and topic interest without PII tracking.</p>
+    <div className="space-y-8 text-[#111111]">
+      <div className="border-b border-[#2C1E12] pb-4">
+        <h1 className="text-2xl font-bold tracking-wider text-[#111111] uppercase">Privacy-Conscious Analytics</h1>
+        <p className="text-xs text-[#4A3522]">Aggregated traffic, publication downloads, and topic interest without PII tracking.</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-4">
-        <div className="border border-[#DFD8CA] bg-white p-5">
-          <p className="text-[11px] uppercase text-[#747D89]">Page Views</p>
-          <p className="font-serif-display mt-1 text-3xl font-bold text-[#101A2C]">{summary.totalPageViews}</p>
+      <div className="grid border border-[#4A3522] bg-[#ECE2CC] sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
+        <div className="p-5">
+          <p className="text-[11px] font-bold uppercase text-[#4A3522]">Page Views</p>
+          <p className="mt-1 text-2xl font-bold text-[#111111]">{summary.totalPageViews}</p>
         </div>
-        <div className="border border-[#DFD8CA] bg-white p-5">
-          <p className="text-[11px] uppercase text-[#747D89]">Article Reads</p>
-          <p className="font-serif-display mt-1 text-3xl font-bold text-[#101A2C]">{summary.totalArticleViews}</p>
+        <div className="p-5">
+          <p className="text-[11px] font-bold uppercase text-[#4A3522]">Article Reads</p>
+          <p className="mt-1 text-2xl font-bold text-[#111111]">{summary.totalArticleViews}</p>
         </div>
-        <div className="border border-[#DFD8CA] bg-white p-5">
-          <p className="text-[11px] uppercase text-[#747D89]">PDF Downloads</p>
-          <p className="font-serif-display mt-1 text-3xl font-bold text-[#101A2C]">{summary.totalPublicationDownloads}</p>
+        <div className="p-5">
+          <p className="text-[11px] font-bold uppercase text-[#4A3522]">PDF Downloads</p>
+          <p className="mt-1 text-2xl font-bold text-[#111111]">{summary.totalPublicationDownloads}</p>
         </div>
-        <div className="border border-[#DFD8CA] bg-white p-5">
-          <p className="text-[11px] uppercase text-[#747D89]">Search Queries</p>
-          <p className="font-serif-display mt-1 text-3xl font-bold text-[#101A2C]">{summary.totalSearches}</p>
+        <div className="p-5">
+          <p className="text-[11px] font-bold uppercase text-[#4A3522]">Search Queries</p>
+          <p className="mt-1 text-2xl font-bold text-[#111111]">{summary.totalSearches}</p>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="border border-[#DFD8CA] bg-white p-6">
-          <h2 className="font-serif-display text-lg font-bold text-[#101A2C]">Most-Read Analysis</h2>
-          <ul className="mt-3 divide-y divide-[#ECE7DC] text-xs">
+        <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+          <h2 className="border-b border-[#2C1E12] pb-2 text-base font-bold tracking-wider text-[#111111] uppercase">Most-Read Analysis</h2>
+          <ul className="mt-3 divide-y divide-[#4A3522]/25 text-xs">
             {topArticles.map((a) => (
               <li key={a.id} className="flex justify-between py-2.5">
-                <span className="font-medium text-[#101A2C]">{a.title}</span>
-                <span className="font-semibold text-[#B69A62]">{a.viewCount} views</span>
+                <span className="font-bold text-[#111111]">{a.title}</span>
+                <span className="font-bold text-[#4A3522]">{a.viewCount} views</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="border border-[#DFD8CA] bg-white p-6">
-          <h2 className="font-serif-display text-lg font-bold text-[#101A2C]">Most-Downloaded Publications</h2>
-          <ul className="mt-3 divide-y divide-[#ECE7DC] text-xs">
+        <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+          <h2 className="border-b border-[#2C1E12] pb-2 text-base font-bold tracking-wider text-[#111111] uppercase">Most-Downloaded Publications</h2>
+          <ul className="mt-3 divide-y divide-[#4A3522]/25 text-xs">
             {topPubs.map((p) => (
               <li key={p.id} className="flex justify-between py-2.5">
-                <span className="font-medium text-[#101A2C]">{p.title}</span>
-                <span className="font-semibold text-[#B69A62]">{p.downloadCount} downloads</span>
+                <span className="font-bold text-[#111111]">{p.title}</span>
+                <span className="font-bold text-[#4A3522]">{p.downloadCount} downloads</span>
               </li>
             ))}
           </ul>

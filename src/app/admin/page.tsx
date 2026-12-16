@@ -33,17 +33,19 @@ export default async function AdminOverviewPage() {
   ];
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFD8CA] pb-4">
+    <div className="space-y-8 text-[#111111]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C1E12] pb-4">
         <div>
-          <h1 className="font-serif-display text-3xl font-bold text-[#101A2C]">Institutional Overview</h1>
-          <p className="mt-1 text-xs text-[#747D89]">
-            Editorial workflow summary, repository metrics, and integration readiness.
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-wider text-[#111111] uppercase">
+            Institutional Overview
+          </h1>
+          <p className="mt-1 text-xs text-[#4A3522]">
+            Signed in as {session.user.fullName} ({session.user.roleSlug.replace("_", " ").toUpperCase()})
           </p>
         </div>
         <Link
           href="/admin/articles/new"
-          className="bg-[#101A2C] px-4 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#1E2E4A]"
+          className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2.5 text-xs font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
         >
           + New Article Draft
         </Link>
@@ -57,53 +59,57 @@ export default async function AdminOverviewPage() {
         />
       )}
 
-      {/* KPI Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Archival Ledger Metrics Grid */}
+      <div className="grid border border-[#4A3522] bg-[#ECE2CC] sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
         {cards.map((c) => (
           <Link
             key={c.label}
             href={c.href}
-            className="border border-[#DFD8CA] bg-white p-5 hover:border-[#B69A62] transition-colors"
+            className="border-b border-[#4A3522]/35 p-5 hover:bg-[#E5D9BF] transition-colors"
           >
-            <p className="font-label-meta text-[11px] font-semibold tracking-wider text-[#747D89] uppercase">
+            <p className="text-[11px] font-bold tracking-wider text-[#4A3522] uppercase">
               {c.label}
             </p>
-            <p className="font-serif-display mt-2 text-3xl font-bold text-[#101A2C]">{c.value}</p>
+            <p className="mt-2 text-2xl font-bold text-[#111111]">{c.value}</p>
           </Link>
         ))}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Recent Articles */}
-        <div className="lg:col-span-7 border border-[#DFD8CA] bg-white p-6">
-          <div className="flex items-center justify-between border-b border-[#ECE7DC] pb-3">
-            <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">Recent Manuscripts</h2>
-            <Link href="/admin/articles" className="text-xs font-semibold text-[#101A2C] hover:text-[#B69A62]">
+        {/* Recent Manuscripts */}
+        <div className="lg:col-span-7 border border-[#4A3522] bg-[#ECE2CC] p-6">
+          <div className="flex items-center justify-between border-b border-[#2C1E12] pb-3">
+            <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">Recent Manuscripts</h2>
+            <Link href="/admin/articles" className="text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
               Manage All →
             </Link>
           </div>
-          <div className="mt-4 divide-y divide-[#ECE7DC]">
-            {metrics.recentArticles.map((a) => (
-              <div key={a.id} className="flex items-center justify-between gap-3 py-3 text-xs">
-                <div>
-                  <Link href={`/admin/articles/${a.id}`} className="font-semibold text-[#101A2C] hover:text-[#B69A62]">
-                    {a.title}
-                  </Link>
-                  <p className="text-[#747D89]">{a.categoryName} · Updated {formatInstitutionalDate(a.updatedAt)}</p>
+          {metrics.recentArticles.length === 0 ? (
+            <p className="mt-4 text-xs text-[#4A3522]">No manuscripts recorded yet.</p>
+          ) : (
+            <div className="mt-3 divide-y divide-[#4A3522]/25">
+              {metrics.recentArticles.map((a) => (
+                <div key={a.id} className="flex items-center justify-between gap-3 py-3 text-xs">
+                  <div>
+                    <Link href={`/admin/articles/${a.id}`} className="font-bold text-[#111111] hover:underline">
+                      {a.title}
+                    </Link>
+                    <p className="text-[#4A3522]">{a.categoryName} · Updated {formatInstitutionalDate(a.updatedAt)}</p>
+                  </div>
+                  <span className="shrink-0 border border-[#4A3522] bg-[#F6F1E3] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
+                    {a.status.replace(/_/g, " ")}
+                  </span>
                 </div>
-                <span className="shrink-0 border border-[#D8D1C5] bg-[#FAF8F3] px-2 py-0.5 text-[10px] font-semibold uppercase">
-                  {a.status.replace(/_/g, " ")}
-                </span>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* System & Integration Readiness + Activity */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="border border-[#DFD8CA] bg-white p-6">
-            <h2 className="font-serif-display text-xl font-bold text-[#101A2C] border-b border-[#ECE7DC] pb-3">
-              External Integration Status
+          <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+            <h2 className="border-b border-[#2C1E12] pb-3 text-base font-bold tracking-wider text-[#111111] uppercase">
+              System Connections
             </h2>
             <ul className="mt-4 space-y-2.5 text-xs">
               {[
@@ -112,13 +118,9 @@ export default async function AdminOverviewPage() {
                 { name: "Resend Transactional Email", ready: integrations.resend },
                 { name: "Optional AI Research Key", ready: integrations.aiAssistant },
               ].map((item) => (
-                <li key={item.name} className="flex items-center justify-between">
-                  <span className="text-[#17191D]">{item.name}</span>
-                  <span
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 font-semibold ${
-                      item.ready ? "bg-emerald-50 text-emerald-800" : "bg-[#F4F0E7] text-[#747D89]"
-                    }`}
-                  >
+                <li key={item.name} className="flex items-center justify-between gap-2">
+                  <span className="text-[#111111]">{item.name}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 border border-[#4A3522] bg-[#F6F1E3] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
                     {item.ready ? <CheckCircle2 className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
                     {item.ready ? "Connected" : "Awaiting Credentials"}
                   </span>
@@ -127,29 +129,29 @@ export default async function AdminOverviewPage() {
             </ul>
           </div>
 
-          <div className="border border-[#DFD8CA] bg-white p-6">
-            <div className="flex items-center justify-between border-b border-[#ECE7DC] pb-3">
-              <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">Activity Summary</h2>
-              <Link href="/admin/analytics" className="inline-flex items-center gap-1 text-xs font-semibold text-[#101A2C]">
+          <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+            <div className="flex items-center justify-between border-b border-[#2C1E12] pb-3">
+              <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">Activity Summary</h2>
+              <Link href="/admin/analytics" className="inline-flex items-center gap-1 text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
                 Analytics <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-[#FAF8F3] p-3">
-                <p className="text-[#747D89]">Page Views</p>
-                <p className="mt-1 text-lg font-bold text-[#101A2C]">{analytics.totalPageViews}</p>
+              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+                <p className="text-[#4A3522]">Page Views</p>
+                <p className="mt-1 text-lg font-bold text-[#111111]">{analytics.totalPageViews}</p>
               </div>
-              <div className="bg-[#FAF8F3] p-3">
-                <p className="text-[#747D89]">Article Reads</p>
-                <p className="mt-1 text-lg font-bold text-[#101A2C]">{analytics.totalArticleViews}</p>
+              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+                <p className="text-[#4A3522]">Article Reads</p>
+                <p className="mt-1 text-lg font-bold text-[#111111]">{analytics.totalArticleViews}</p>
               </div>
-              <div className="bg-[#FAF8F3] p-3">
-                <p className="text-[#747D89]">Search Queries</p>
-                <p className="mt-1 text-lg font-bold text-[#101A2C]">{analytics.totalSearches}</p>
+              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+                <p className="text-[#4A3522]">Search Queries</p>
+                <p className="mt-1 text-lg font-bold text-[#111111]">{analytics.totalSearches}</p>
               </div>
-              <div className="bg-[#FAF8F3] p-3">
-                <p className="text-[#747D89]">Open Enquiries</p>
-                <p className="mt-1 text-lg font-bold text-[#101A2C]">{metrics.openEnquiries}</p>
+              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+                <p className="text-[#4A3522]">Open Enquiries</p>
+                <p className="mt-1 text-lg font-bold text-[#111111]">{metrics.openEnquiries}</p>
               </div>
             </div>
           </div>

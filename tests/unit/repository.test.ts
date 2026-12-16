@@ -12,7 +12,7 @@ import {
 
 const superAdmin = {
   id: "00000000-0000-4000-8000-000000000001",
-  email: "admin@tdd-research.local",
+  email: "superadmin@thetdd.online",
   fullName: "TDD Super Administrator",
   roleSlug: "super_admin" as const,
   isActive: true,

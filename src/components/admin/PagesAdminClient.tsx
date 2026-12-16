@@ -44,9 +44,9 @@ export function PagesAdminClient({ pages }: { pages: WebsitePage[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#DFD8CA] pb-4">
-        <h1 className="font-serif-display text-2xl font-bold text-[#101A2C]">Website Pages</h1>
-        <p className="text-xs text-[#747D89]">Manage institutional and legal policy pages.</p>
+      <div className="border-b border-[#4A3522] pb-4">
+        <h1 className="font-serif-display text-2xl font-bold text-[#111111]">Website Pages</h1>
+        <p className="text-xs text-[#4A3522]">Manage institutional and legal policy pages.</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -56,7 +56,7 @@ export function PagesAdminClient({ pages }: { pages: WebsitePage[] }) {
             type="button"
             onClick={() => choose(p)}
             className={`border px-3 py-1.5 text-xs font-semibold ${
-              selected?.id === p.id ? "border-[#101A2C] bg-[#101A2C] text-white" : "border-[#D8D1C5] bg-white"
+              selected?.id === p.id ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3]" : "border-[#4A3522] bg-[#ECE2CC]"
             }`}
           >
             {p.title}
@@ -65,11 +65,11 @@ export function PagesAdminClient({ pages }: { pages: WebsitePage[] }) {
       </div>
 
       {selected && (
-        <form onSubmit={handleSave} className="border border-[#DFD8CA] bg-white p-6 space-y-4">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full border border-[#C9C1B2] px-3 py-2 text-sm font-semibold" />
-          <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="w-full border border-[#C9C1B2] px-3 py-2 text-xs" />
-          <textarea rows={10} value={contentMarkdown} onChange={(e) => setContentMarkdown(e.target.value)} className="w-full border border-[#C9C1B2] p-3 font-mono text-xs" />
-          <button type="submit" className="bg-[#101A2C] px-5 py-2.5 text-xs font-semibold text-white uppercase">Save Page</button>
+        <form onSubmit={handleSave} className="border border-[#4A3522] bg-[#ECE2CC] p-6 space-y-4">
+          <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-sm font-semibold" />
+          <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
+          <textarea rows={10} value={contentMarkdown} onChange={(e) => setContentMarkdown(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] p-3 font-mono text-xs" />
+          <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#F6F1E3] uppercase">Save Page</button>
           {msg && <p className="text-xs font-semibold">{msg}</p>}
         </form>
       )}

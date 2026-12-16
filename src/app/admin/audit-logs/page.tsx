@@ -14,15 +14,15 @@ export default async function AdminAuditLogsPage() {
   const logs = await listAuditLogsAdmin(100);
 
   return (
-    <div className="space-y-6">
-      <div className="border-b border-[#DFD8CA] pb-4">
-        <h1 className="font-serif-display text-2xl font-bold text-[#101A2C]">Security &amp; Editorial Audit Logs</h1>
-        <p className="text-xs text-[#747D89]">Immutable log of administrative mutations, logins, and workflow decisions.</p>
+    <div className="space-y-6 text-[#111111]">
+      <div className="border-b border-[#2C1E12] pb-4">
+        <h1 className="text-2xl font-bold tracking-wider text-[#111111] uppercase">Security &amp; Editorial Audit Logs</h1>
+        <p className="text-xs text-[#4A3522]">Immutable log of administrative mutations, logins, and workflow decisions.</p>
       </div>
 
-      <div className="overflow-x-auto border border-[#DFD8CA] bg-white">
+      <div className="overflow-x-auto border border-[#4A3522] bg-[#F6F1E3]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#101A2C] text-white uppercase">
+          <thead className="bg-[#2C1E12] text-[#F6F1E3] uppercase tracking-wider">
             <tr>
               <th className="px-4 py-3">Action</th>
               <th className="px-4 py-3">Actor</th>
@@ -31,14 +31,14 @@ export default async function AdminAuditLogsPage() {
               <th className="px-4 py-3">Timestamp</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#ECE7DC]">
+          <tbody className="divide-y divide-[#4A3522]/25">
             {logs.map((log) => (
-              <tr key={log.id}>
-                <td className="px-4 py-3 font-mono font-semibold text-[#101A2C]">{log.action}</td>
+              <tr key={log.id} className="hover:bg-[#ECE2CC]">
+                <td className="px-4 py-3 font-bold text-[#111111]">{log.action}</td>
                 <td className="px-4 py-3">{log.actorEmail || "System"}</td>
-                <td className="px-4 py-3 uppercase text-[#B69A62]">{log.actorRole || "—"}</td>
-                <td className="px-4 py-3 text-[#4A515B]">{log.resourceType}</td>
-                <td className="px-4 py-3 text-[#747D89]">{formatInstitutionalDate(log.createdAt)}</td>
+                <td className="px-4 py-3 uppercase text-[#4A3522]">{log.actorRole || "—"}</td>
+                <td className="px-4 py-3 text-[#2C1E12]">{log.resourceType}</td>
+                <td className="px-4 py-3 text-[#4A3522]">{formatInstitutionalDate(log.createdAt)}</td>
               </tr>
             ))}
           </tbody>

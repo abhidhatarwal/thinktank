@@ -46,20 +46,20 @@ function LoginFormInner() {
 
   return (
     <div className="bg-[#F6F1E3] py-16">
-      <div className="mx-auto max-w-md border border-[#8A7359] bg-white p-8">
-        <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#4A3522] uppercase">
+      <div className="mx-auto max-w-md border border-[#2C1E12] bg-[#ECE2CC] p-8">
+        <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#4A3522] uppercase">
           <Lock className="h-4 w-4" /> Institutional Access
         </div>
-        <h1 className="font-serif-display mt-2 text-2xl font-bold text-[#2C1E12]">
+        <h1 className="mt-2 text-2xl font-bold text-[#111111] uppercase tracking-wider">
           Sign In to TDD
         </h1>
-        <p className="mt-1.5 text-xs text-[#3B2E22]">
+        <p className="mt-1.5 text-xs text-[#2C1E12]">
           Access editorial workflows, administrative tools, or your saved reader archive.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
+            <label htmlFor="login-email" className="block text-xs font-bold uppercase tracking-wider text-[#111111]">
               Email Address
             </label>
             <input
@@ -68,11 +68,11 @@ function LoginFormInner() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2.5 text-sm"
+              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
+            <label htmlFor="login-password" className="block text-xs font-bold uppercase tracking-wider text-[#111111]">
               Password
             </label>
             <input
@@ -81,12 +81,12 @@ function LoginFormInner() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2.5 text-sm"
+              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
 
           {error && (
-            <div role="alert" className="border border-red-300 bg-red-50 p-3 text-xs text-red-900">
+            <div role="alert" className="border border-[#7A1F1F] bg-[#F2DFDB] p-3 text-xs text-[#4A1212]">
               {error}
             </div>
           )}
@@ -94,17 +94,17 @@ function LoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2C1E12] py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111] disabled:opacity-60"
+            className="w-full border border-[#2C1E12] bg-[#2C1E12] py-3 text-xs font-bold tracking-widest text-[#F6F1E3] uppercase hover:bg-[#111111] disabled:opacity-60"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 
-        <div className="mt-6 flex items-center justify-between border-t border-[#8A7359] pt-4 text-xs text-[#3B2E22]">
-          <Link href="/auth/forgot-password" className="hover:text-[#2C1E12] underline">
+        <div className="mt-6 flex items-center justify-between border-t border-[#4A3522]/45 pt-4 text-xs text-[#2C1E12]">
+          <Link href="/auth/forgot-password" className="hover:text-[#111111] underline">
             Forgot Password?
           </Link>
-          <Link href="/auth/register" className="font-semibold text-[#2C1E12] hover:text-[#4A3522]">
+          <Link href="/auth/register" className="font-bold text-[#111111] underline">
             Create Reader Account
           </Link>
         </div>

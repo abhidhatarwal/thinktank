@@ -34,17 +34,17 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="bg-[#F6F1E3] py-16">
-      <div className="mx-auto max-w-md border border-[#8A7359] bg-white p-8">
-        <p className="text-xs font-semibold tracking-widest text-[#4A3522] uppercase">Reader Membership</p>
-        <h1 className="font-serif-display mt-2 text-2xl font-bold text-[#2C1E12]">Create Reader Account</h1>
-        <p className="mt-1.5 text-xs text-[#3B2E22]">
+    <div className="bg-[#F6F1E3] py-16 text-[#111111]">
+      <div className="mx-auto max-w-md border border-[#2C1E12] bg-[#ECE2CC] p-8">
+        <p className="text-xs font-bold tracking-widest text-[#4A3522] uppercase">Reader Membership</p>
+        <h1 className="mt-2 text-2xl font-bold text-[#111111] uppercase tracking-wider">Create Reader Account</h1>
+        <p className="mt-1.5 text-xs text-[#2C1E12]">
           Bookmark research papers and articles for ongoing study.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="reg-name" className="block text-xs font-semibold uppercase text-[#2C1E12]">
+            <label htmlFor="reg-name" className="block text-xs font-bold uppercase text-[#111111]">
               Full Name
             </label>
             <input
@@ -53,11 +53,11 @@ export default function RegisterPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2.5 text-sm"
+              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="reg-email" className="block text-xs font-semibold uppercase text-[#2C1E12]">
+            <label htmlFor="reg-email" className="block text-xs font-bold uppercase text-[#111111]">
               Email Address
             </label>
             <input
@@ -66,11 +66,11 @@ export default function RegisterPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2.5 text-sm"
+              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="reg-pass" className="block text-xs font-semibold uppercase text-[#2C1E12]">
+            <label htmlFor="reg-pass" className="block text-xs font-bold uppercase text-[#111111]">
               Password (10+ chars, uppercase &amp; number)
             </label>
             <input
@@ -80,24 +80,24 @@ export default function RegisterPage() {
               minLength={10}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2.5 text-sm"
+              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
 
-          {error && <div className="border border-red-300 bg-red-50 p-3 text-xs text-red-900">{error}</div>}
+          {error && <div className="border border-[#7A1F1F] bg-[#F2DFDB] p-3 text-xs text-[#4A1212]">{error}</div>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2C1E12] py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111]"
+            className="w-full border border-[#2C1E12] bg-[#2C1E12] py-3 text-xs font-bold tracking-widest text-[#F6F1E3] uppercase hover:bg-[#111111]"
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-[#3B2E22]">
+        <p className="mt-5 text-center text-xs text-[#2C1E12]">
           Already registered?{" "}
-          <Link href="/auth/login" className="font-semibold text-[#2C1E12] underline">
+          <Link href="/auth/login" className="font-bold text-[#111111] underline">
             Sign In
           </Link>
         </p>

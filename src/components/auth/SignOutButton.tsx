@@ -13,10 +13,10 @@ export function SignOutButton({ dark = false }: { dark?: boolean }) {
     <button
       type="button"
       onClick={handleLogout}
-      className={`inline-flex items-center gap-1.5 border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+      className={`inline-flex items-center gap-1.5 border px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
         dark
-          ? "border-[#2D3E5E] text-[#ECE2CC] hover:border-[#4A3522]"
-          : "border-[#8A7359] text-[#2C1E12] hover:border-[#2C1E12]"
+          ? "border-[#4A3522] bg-[#ECE2CC] text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+          : "border-[#4A3522] bg-[#ECE2CC] text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
       }`}
     >
       <LogOut className="h-3.5 w-3.5" /> Sign Out

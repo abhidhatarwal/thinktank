@@ -12,25 +12,25 @@ export default async function AdminArticlesPage() {
   const articles = await listArticlesForStaff(session.user);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFD8CA] pb-4">
+    <div className="space-y-6 text-[#111111]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C1E12] pb-4">
         <div>
-          <h1 className="font-serif-display text-2xl font-bold text-[#101A2C]">Articles &amp; Manuscripts</h1>
-          <p className="text-xs text-[#747D89]">
+          <h1 className="text-2xl font-bold tracking-wider text-[#111111] uppercase">Articles &amp; Manuscripts</h1>
+          <p className="text-xs text-[#4A3522]">
             Create drafts, submit manuscripts for review, and manage published analyses.
           </p>
         </div>
         <Link
           href="/admin/articles/new"
-          className="bg-[#101A2C] px-4 py-2.5 text-xs font-semibold tracking-wider text-white uppercase"
+          className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2.5 text-xs font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
         >
           + New Article
         </Link>
       </div>
 
-      <div className="overflow-x-auto border border-[#DFD8CA] bg-white">
+      <div className="overflow-x-auto border border-[#4A3522] bg-[#F6F1E3]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#101A2C] text-white uppercase tracking-wider">
+          <thead className="bg-[#2C1E12] text-[#F6F1E3] uppercase tracking-wider">
             <tr>
               <th className="px-4 py-3">Headline</th>
               <th className="px-4 py-3">Category</th>
@@ -40,24 +40,24 @@ export default async function AdminArticlesPage() {
               <th className="px-4 py-3">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#ECE7DC]">
+          <tbody className="divide-y divide-[#4A3522]/25">
             {articles.map((a) => (
-              <tr key={a.id} className="hover:bg-[#FAF8F3]">
-                <td className="px-4 py-3 font-semibold text-[#101A2C]">{a.title}</td>
-                <td className="px-4 py-3 text-[#4A515B]">{a.categoryName}</td>
-                <td className="px-4 py-3 text-[#4A515B]">{a.authorName}</td>
+              <tr key={a.id} className="hover:bg-[#ECE2CC]">
+                <td className="px-4 py-3 font-bold text-[#111111]">{a.title}</td>
+                <td className="px-4 py-3 text-[#2C1E12]">{a.categoryName}</td>
+                <td className="px-4 py-3 text-[#2C1E12]">{a.authorName}</td>
                 <td className="px-4 py-3">
-                  <span className="border border-[#D8D1C5] bg-[#FAF8F3] px-2 py-0.5 text-[10px] font-semibold uppercase">
+                  <span className="border border-[#4A3522] bg-[#ECE2CC] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
                     {a.status.replace(/_/g, " ")}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-[#747D89]">{formatInstitutionalDate(a.updatedAt)}</td>
+                <td className="px-4 py-3 text-[#4A3522]">{formatInstitutionalDate(a.updatedAt)}</td>
                 <td className="px-4 py-3 space-x-3">
-                  <Link href={`/admin/articles/${a.id}`} className="font-semibold text-[#101A2C] underline decoration-[#B69A62]">
+                  <Link href={`/admin/articles/${a.id}`} className="font-bold text-[#111111] underline">
                     Edit
                   </Link>
                   {a.status === "published" && (
-                    <Link href={`/research/${a.slug}`} className="text-[#747D89] hover:text-[#101A2C]">
+                    <Link href={`/research/${a.slug}`} className="text-[#4A3522] underline hover:text-[#111111]">
                       View
                     </Link>
                   )}

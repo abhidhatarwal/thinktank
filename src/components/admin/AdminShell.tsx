@@ -80,25 +80,25 @@ export function AdminShell({
   const visibleNav = ADMIN_NAV.filter((item) => hasMinimumRole(user.roleSlug, item.minRole));
 
   return (
-    <div className="admin-ui min-h-screen flex bg-[#FAF8F3]">
+    <div className="admin-ui min-h-screen flex bg-[#F6F1E3] text-[#111111]">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 flex-col bg-[#101A2C] text-white border-r border-[#23324D] transition-transform lg:static lg:flex lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 flex-col bg-[#ECE2CC] text-[#111111] border-r border-[#2C1E12] transition-transform lg:static lg:flex lg:translate-x-0 ${
           sidebarOpen ? "flex translate-x-0" : "hidden -translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[#23324D] px-4 py-4">
+        <div className="flex items-center justify-between border-b border-[#4A3522]/45 px-4 py-4">
           <Link href="/admin">
             <TddLogo variant="dark" compact />
           </Link>
-          <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden text-[#B69A62]">
+          <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden text-[#2C1E12]">
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-b border-[#23324D] px-4 py-3 text-xs">
+        <div className="border-b border-[#4A3522]/45 px-4 py-3 text-xs">
           <p className="font-semibold text-white truncate">{user.fullName}</p>
-          <p className="font-label-meta mt-0.5 text-[10px] tracking-widest text-[#B69A62] uppercase">
+          <p className="font-label-meta mt-0.5 text-[10px] font-bold tracking-widest text-[#4A3522] uppercase">
             {user.roleSlug.replace("_", " ")}
           </p>
         </div>
@@ -112,10 +112,10 @@ export function AdminShell({
                 key={item.href}
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 text-xs font-medium transition-colors ${
+                className={`flex items-center gap-2.5 border-b border-[#4A3522]/20 px-3 py-2 text-xs transition-colors ${
                   active
-                    ? "bg-[#B69A62] text-[#101A2C] font-semibold"
-                    : "text-[#D8D3C8] hover:bg-[#192740] hover:text-white"
+                    ? "bg-[#2C1E12] text-[#F6F1E3] font-bold"
+                    : "text-[#2C1E12] font-medium hover:bg-[#E5D9BF] hover:text-[#111111]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -125,42 +125,36 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="border-t border-[#23324D] p-3 space-y-2">
+        <div className="border-t border-[#4A3522]/45 p-3 space-y-2">
           <Link
             href="/"
-            className="flex items-center justify-center gap-1.5 border border-[#2D3E5E] px-3 py-2 text-xs text-[#F4F0E7] hover:border-[#B69A62]"
+            className="flex items-center justify-center gap-1.5 border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
           >
             View Public Site <ExternalLink className="h-3 w-3" />
           </Link>
           <div className="flex justify-center">
-            <SignOutButton dark />
+            <SignOutButton />
           </div>
         </div>
       </aside>
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CA] bg-white px-4 py-3 sm:px-6">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2C1E12] bg-[#F6F1E3] px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin menu"
-              className="shrink-0 border border-[#D8D1C5] p-1.5 text-[#101A2C] lg:hidden"
+              className="shrink-0 border border-[#4A3522] bg-[#ECE2CC] p-1.5 text-[#111111] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="font-label-meta truncate text-xs font-semibold tracking-wider text-[#101A2C] uppercase">
-              TDD CMS &amp; Governance
+            <span className="font-label-meta truncate text-xs font-bold tracking-wider text-[#111111] uppercase">
+              TDD Archive &amp; Governance
             </span>
           </div>
-          <span
-            className={`shrink-0 px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider ${
-              mode === "supabase"
-                ? "bg-emerald-50 text-emerald-900 border border-emerald-300"
-                : "bg-[#F4F0E7] text-[#101A2C] border border-[#B69A62]"
-            }`}
-          >
+          <span className="shrink-0 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#2C1E12]">
             {mode === "supabase" ? "Supabase Connected" : "Local Mode"}
           </span>
         </header>

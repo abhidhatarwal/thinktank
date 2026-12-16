@@ -176,13 +176,13 @@ export function ArticleEditorClient({
   return (
     <div className="space-y-6">
       {/* Toolbar Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFD8CA] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#4A3522] pb-4">
         <div>
-          <h1 className="font-serif-display text-2xl font-bold text-[#101A2C]">
+          <h1 className="font-serif-display text-2xl font-bold text-[#111111]">
             {article ? "Edit Manuscript" : "New Research Manuscript"}
           </h1>
-          <p className="text-xs text-[#747D89]">
-            Current status: <strong className="uppercase text-[#101A2C]">{status.replace(/_/g, " ")}</strong>
+          <p className="text-xs text-[#4A3522]">
+            Current status: <strong className="uppercase text-[#111111]">{status.replace(/_/g, " ")}</strong>
             {autosaveStatus && ` · ${autosaveStatus}`}
           </p>
         </div>
@@ -191,7 +191,7 @@ export function ArticleEditorClient({
           <button
             type="button"
             onClick={() => setPreviewMode((v) => !v)}
-            className="inline-flex items-center gap-1.5 border border-[#D8D1C5] bg-white px-3.5 py-2 text-xs font-semibold text-[#101A2C]"
+            className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2 text-xs font-semibold text-[#111111]"
           >
             <Eye className="h-3.5 w-3.5" />
             {previewMode ? "Edit Mode" : "Preview"}
@@ -201,7 +201,7 @@ export function ArticleEditorClient({
             type="button"
             disabled={saving}
             onClick={() => saveArticle("draft")}
-            className="inline-flex items-center gap-1.5 border border-[#101A2C] bg-white px-4 py-2 text-xs font-semibold text-[#101A2C] uppercase"
+            className="inline-flex items-center gap-1.5 border border-[#2C1E12] bg-[#ECE2CC] px-4 py-2 text-xs font-semibold text-[#111111] uppercase"
           >
             <Save className="h-3.5 w-3.5" /> Save Draft
           </button>
@@ -210,7 +210,7 @@ export function ArticleEditorClient({
             type="button"
             disabled={saving}
             onClick={() => saveArticle("submitted_for_review")}
-            className="inline-flex items-center gap-1.5 bg-[#B69A62] px-4 py-2 text-xs font-semibold text-[#101A2C] uppercase"
+            className="inline-flex items-center gap-1.5 border border-[#2C1E12] bg-[#4A3522] px-4 py-2 text-xs font-bold text-[#F6F1E3] uppercase hover:bg-[#2C1E12]"
           >
             <Send className="h-3.5 w-3.5" /> Submit for Review
           </button>
@@ -220,9 +220,9 @@ export function ArticleEditorClient({
               type="button"
               disabled={saving}
               onClick={() => saveArticle("published")}
-              className="inline-flex items-center gap-1.5 bg-[#101A2C] px-4 py-2 text-xs font-semibold text-white uppercase"
+              className="inline-flex items-center gap-1.5 bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#F6F1E3] uppercase"
             >
-              <FilePlus className="h-3.5 w-3.5 text-[#B69A62]" /> Publish
+              <FilePlus className="h-3.5 w-3.5 text-[#4A3522]" /> Publish
             </button>
           )}
         </div>
@@ -232,7 +232,7 @@ export function ArticleEditorClient({
         <div
           role="status"
           className={`border p-3 text-xs ${
-            feedback.ok ? "border-[#B69A62] bg-[#F4F0E7] text-[#101A2C]" : "border-red-300 bg-red-50 text-red-900"
+            feedback.ok ? "border-[#4A3522] bg-[#ECE2CC] text-[#111111]" : "border-[#7A1F1F] bg-[#F2DFDB] text-[#4A1212]"
           }`}
         >
           {feedback.msg}
@@ -241,9 +241,9 @@ export function ArticleEditorClient({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Main Editor Pane */}
-        <div className="lg:col-span-8 space-y-4 bg-white border border-[#DFD8CA] p-6">
+        <div className="lg:col-span-8 space-y-4 bg-[#ECE2CC] border border-[#4A3522] p-6">
           <div>
-            <label htmlFor="art-title" className="block text-xs font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="art-title" className="block text-xs font-semibold uppercase text-[#111111]">
               Article Headline *
             </label>
             <input
@@ -254,13 +254,13 @@ export function ArticleEditorClient({
                 setTitle(e.target.value);
                 if (!article) setSlug(slugifyText(e.target.value));
               }}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2.5 text-base font-semibold"
+              className="mt-1 w-full border border-[#4A3522] px-3.5 py-2.5 text-base font-semibold"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="art-slug" className="block text-xs font-semibold uppercase text-[#101A2C]">
+              <label htmlFor="art-slug" className="block text-xs font-semibold uppercase text-[#111111]">
                 URL Slug *
               </label>
               <input
@@ -268,11 +268,11 @@ export function ArticleEditorClient({
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(slugifyText(e.target.value))}
-                className="mt-1 w-full border border-[#C9C1B2] px-3 py-2 text-xs font-mono"
+                className="mt-1 w-full border border-[#4A3522] px-3 py-2 text-xs font-mono"
               />
             </div>
             <div>
-              <label htmlFor="art-subtitle" className="block text-xs font-semibold uppercase text-[#101A2C]">
+              <label htmlFor="art-subtitle" className="block text-xs font-semibold uppercase text-[#111111]">
                 Subtitle
               </label>
               <input
@@ -280,20 +280,20 @@ export function ArticleEditorClient({
                 type="text"
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
-                className="mt-1 w-full border border-[#C9C1B2] px-3 py-2 text-xs"
+                className="mt-1 w-full border border-[#4A3522] px-3 py-2 text-xs"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label htmlFor="art-abstract" className="block text-xs font-semibold uppercase text-[#101A2C]">
+              <label htmlFor="art-abstract" className="block text-xs font-semibold uppercase text-[#111111]">
                 Abstract / Executive Summary *
               </label>
               <button
                 type="button"
                 onClick={handleAiSummary}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B69A62] hover:text-[#101A2C]"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4A3522] hover:text-[#111111]"
               >
                 <Sparkles className="h-3 w-3" /> Generate Draft Summary
               </button>
@@ -303,37 +303,37 @@ export function ArticleEditorClient({
               rows={3}
               value={abstract}
               onChange={(e) => setAbstract(e.target.value)}
-              className="mt-1 w-full border border-[#C9C1B2] px-3.5 py-2 text-sm"
+              className="mt-1 w-full border border-[#4A3522] px-3.5 py-2 text-sm"
             />
           </div>
 
           {/* Formatting Toolbar */}
-          <div className="flex flex-wrap items-center gap-1.5 border border-[#DFD8CA] bg-[#FAF8F3] p-2 text-xs">
-            <button type="button" onClick={() => insertSnippet("## Section Heading")} className="border bg-white px-2 py-1 hover:border-[#B69A62]">H2</button>
-            <button type="button" onClick={() => insertSnippet("### Subsection")} className="border bg-white px-2 py-1 hover:border-[#B69A62]">H3</button>
-            <button type="button" onClick={() => insertSnippet("**Key Point**")} className="border bg-white px-2 py-1 hover:border-[#B69A62]">Bold</button>
-            <button type="button" onClick={() => insertSnippet('> "Analytical quotation here."')} className="border bg-white px-2 py-1 hover:border-[#B69A62]">Blockquote</button>
-            <button type="button" onClick={() => insertSnippet("| Indicator | Assessment |\n| --- | --- |\n| Metric | Value |")} className="border bg-white px-2 py-1 hover:border-[#B69A62]">Table</button>
-            <button type="button" onClick={() => insertSnippet("[Source Reference](https://example.org)")} className="border bg-white px-2 py-1 hover:border-[#B69A62]">Link / Citation</button>
-            <label className="inline-flex cursor-pointer items-center gap-1 border bg-white px-2 py-1 hover:border-[#B69A62]">
+          <div className="flex flex-wrap items-center gap-1.5 border border-[#4A3522] bg-[#F6F1E3] p-2 text-xs">
+            <button type="button" onClick={() => insertSnippet("## Section Heading")} className="border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">H2</button>
+            <button type="button" onClick={() => insertSnippet("### Subsection")} className="border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">H3</button>
+            <button type="button" onClick={() => insertSnippet("**Key Point**")} className="border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">Bold</button>
+            <button type="button" onClick={() => insertSnippet('> "Analytical quotation here."')} className="border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">Blockquote</button>
+            <button type="button" onClick={() => insertSnippet("| Indicator | Assessment |\n| --- | --- |\n| Metric | Value |")} className="border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">Table</button>
+            <button type="button" onClick={() => insertSnippet("[Source Reference](https://example.org)")} className="border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">Link / Citation</button>
+            <label className="inline-flex cursor-pointer items-center gap-1 border bg-[#ECE2CC] px-2 py-1 hover:border-[#4A3522]">
               <Upload className="h-3 w-3" /> Upload Image
               <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
             </label>
           </div>
 
           {previewMode ? (
-            <div className="border border-[#E5DFD3] bg-[#FAF8F3] p-6">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#B69A62]">Manuscript Preview</p>
-              <h2 className="font-serif-display mt-2 text-2xl font-bold text-[#101A2C]">{title || "Untitled"}</h2>
-              {subtitle && <p className="mt-1 text-sm text-[#4A515B]">{subtitle}</p>}
-              <p className="mt-4 border-l-2 border-[#B69A62] pl-3 text-xs italic text-[#17191D]">{abstract}</p>
-              <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#17191D]">
+            <div className="border border-[#4A3522]/35 bg-[#F6F1E3] p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4A3522]">Manuscript Preview</p>
+              <h2 className="font-serif-display mt-2 text-2xl font-bold text-[#111111]">{title || "Untitled"}</h2>
+              {subtitle && <p className="mt-1 text-sm text-[#2C1E12]">{subtitle}</p>}
+              <p className="mt-4 border-l-2 border-[#4A3522] pl-3 text-xs italic text-[#111111]">{abstract}</p>
+              <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#111111]">
                 {bodyMarkdown}
               </pre>
             </div>
           ) : (
             <div>
-              <label htmlFor="art-body" className="block text-xs font-semibold uppercase text-[#101A2C]">
+              <label htmlFor="art-body" className="block text-xs font-semibold uppercase text-[#111111]">
                 Article Body (Markdown &amp; Structured Citations) *
               </label>
               <textarea
@@ -341,7 +341,7 @@ export function ArticleEditorClient({
                 rows={18}
                 value={bodyMarkdown}
                 onChange={(e) => setBodyMarkdown(e.target.value)}
-                className="mt-1 w-full border border-[#C9C1B2] p-3.5 font-mono text-xs leading-relaxed"
+                className="mt-1 w-full border border-[#4A3522] p-3.5 font-mono text-xs leading-relaxed"
               />
             </div>
           )}
@@ -349,29 +349,29 @@ export function ArticleEditorClient({
 
         {/* Metadata & Workflow Sidebar */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="border border-[#DFD8CA] bg-white p-5 space-y-3">
-            <h2 className="font-serif-display text-lg font-bold text-[#101A2C]">Classification &amp; Attribution</h2>
+          <div className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-3">
+            <h2 className="font-serif-display text-lg font-bold text-[#111111]">Classification &amp; Attribution</h2>
             <div>
-              <label className="block text-[11px] font-semibold uppercase text-[#747D89]">Category</label>
-              <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="mt-1 w-full border border-[#C9C1B2] px-3 py-2 text-xs">
+              <label className="block text-[11px] font-semibold uppercase text-[#4A3522]">Category</label>
+              <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase text-[#747D89]">Research Programme</label>
-              <select value={researchAreaId} onChange={(e) => setResearchAreaId(e.target.value)} className="mt-1 w-full border border-[#C9C1B2] px-3 py-2 text-xs">
+              <label className="block text-[11px] font-semibold uppercase text-[#4A3522]">Research Programme</label>
+              <select value={researchAreaId} onChange={(e) => setResearchAreaId(e.target.value)} className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
                 {researchAreas.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase text-[#747D89]">Contributor</label>
-              <select value={contributorId} onChange={(e) => setContributorId(e.target.value)} className="mt-1 w-full border border-[#C9C1B2] px-3 py-2 text-xs">
+              <label className="block text-[11px] font-semibold uppercase text-[#4A3522]">Contributor</label>
+              <select value={contributorId} onChange={(e) => setContributorId(e.target.value)} className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
                 {contributors.map((c) => <option key={c.id} value={c.id}>{c.fullName}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase text-[#747D89]">Article Format</label>
-              <select value={articleType} onChange={(e) => setArticleType(e.target.value as Article["articleType"])} className="mt-1 w-full border border-[#C9C1B2] px-3 py-2 text-xs">
+              <label className="block text-[11px] font-semibold uppercase text-[#4A3522]">Article Format</label>
+              <select value={articleType} onChange={(e) => setArticleType(e.target.value as Article["articleType"])} className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
                 <option value="analysis">Analysis</option>
                 <option value="perspective">TDD Perspective</option>
                 <option value="briefing">Briefing</option>
@@ -379,31 +379,31 @@ export function ArticleEditorClient({
                 <option value="commentary">Commentary</option>
               </select>
             </div>
-            <label className="flex items-center gap-2 text-xs text-[#17191D]">
+            <label className="flex items-center gap-2 text-xs text-[#111111]">
               <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} />
               Feature on Homepage
             </label>
-            <label className="flex items-center gap-2 text-xs text-[#17191D]">
+            <label className="flex items-center gap-2 text-xs text-[#111111]">
               <input type="checkbox" checked={isTddPerspective} onChange={(e) => setIsTddPerspective(e.target.checked)} />
               Include in TDD Perspective
             </label>
           </div>
 
           {isEditorPlus && (
-            <div className="border border-[#DFD8CA] bg-white p-5 space-y-3">
-              <h2 className="font-serif-display text-lg font-bold text-[#101A2C]">Schedule &amp; Status</h2>
-              <label className="block text-[11px] font-semibold uppercase text-[#747D89]">Scheduled Publication</label>
+            <div className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-3">
+              <h2 className="font-serif-display text-lg font-bold text-[#111111]">Schedule &amp; Status</h2>
+              <label className="block text-[11px] font-semibold uppercase text-[#4A3522]">Scheduled Publication</label>
               <input
                 type="datetime-local"
                 value={scheduledFor}
                 onChange={(e) => setScheduledFor(e.target.value)}
-                className="w-full border border-[#C9C1B2] px-3 py-2 text-xs"
+                className="w-full border border-[#4A3522] px-3 py-2 text-xs"
               />
               {scheduledFor && (
                 <button
                   type="button"
                   onClick={() => saveArticle("scheduled")}
-                  className="w-full border border-[#101A2C] py-2 text-xs font-semibold uppercase text-[#101A2C]"
+                  className="w-full border border-[#2C1E12] py-2 text-xs font-semibold uppercase text-[#111111]"
                 >
                   Schedule Publication
                 </button>
@@ -411,21 +411,21 @@ export function ArticleEditorClient({
             </div>
           )}
 
-          <div className="border border-[#DFD8CA] bg-white p-5 space-y-3">
-            <h2 className="font-serif-display text-lg font-bold text-[#101A2C]">SEO Metadata</h2>
+          <div className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-3">
+            <h2 className="font-serif-display text-lg font-bold text-[#111111]">SEO Metadata</h2>
             <input
               type="text"
               placeholder="Custom SEO Title"
               value={seoTitle}
               onChange={(e) => setSeoTitle(e.target.value)}
-              className="w-full border border-[#C9C1B2] px-3 py-2 text-xs"
+              className="w-full border border-[#4A3522] px-3 py-2 text-xs"
             />
             <textarea
               rows={2}
               placeholder="Custom Meta Description"
               value={seoDescription}
               onChange={(e) => setSeoDescription(e.target.value)}
-              className="w-full border border-[#C9C1B2] px-3 py-2 text-xs"
+              className="w-full border border-[#4A3522] px-3 py-2 text-xs"
             />
             <label className="flex items-center gap-2 text-xs">
               <input type="checkbox" checked={isIndexable} onChange={(e) => setIsIndexable(e.target.checked)} />
@@ -433,19 +433,19 @@ export function ArticleEditorClient({
             </label>
           </div>
 
-          <div className="border border-[#DFD8CA] bg-white p-5 space-y-2">
-            <label className="block text-[11px] font-semibold uppercase text-[#747D89]">Revision Note</label>
+          <div className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-2">
+            <label className="block text-[11px] font-semibold uppercase text-[#4A3522]">Revision Note</label>
             <input
               type="text"
               placeholder="Summary of edits..."
               value={changeSummary}
               onChange={(e) => setChangeSummary(e.target.value)}
-              className="w-full border border-[#C9C1B2] px-3 py-2 text-xs"
+              className="w-full border border-[#4A3522] px-3 py-2 text-xs"
             />
             {versions.length > 0 && (
-              <div className="pt-3 border-t border-[#ECE7DC]">
-                <p className="text-[11px] font-semibold uppercase text-[#101A2C]">Version History ({versions.length})</p>
-                <ul className="mt-2 space-y-1.5 max-h-36 overflow-y-auto text-[11px] text-[#747D89]">
+              <div className="pt-3 border-t border-[#4A3522]/30">
+                <p className="text-[11px] font-semibold uppercase text-[#111111]">Version History ({versions.length})</p>
+                <ul className="mt-2 space-y-1.5 max-h-36 overflow-y-auto text-[11px] text-[#4A3522]">
                   {versions.map((v) => (
                     <li key={v.id}>
                       v{v.versionNumber} · {v.status} — {v.changeSummary}

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function signInAsSuperAdmin(page: Page) {
   await page.goto("/auth/login");
-  await page.getByLabel("Email Address").fill("admin@tdd-research.local");
+  await page.getByLabel("Email Address").fill("superadmin@thetdd.online");
   await page.getByLabel("Password").fill("TDD-Admin-Local-2026!");
   await page.getByRole("button", { name: "Sign In" }).click();
   await expect(page).toHaveURL(/\/admin/);
@@ -125,7 +125,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     const unauthSettings = await request.patch("/api/admin/settings", { data: { siteTitle: "Hacked" } });
     expect(unauthSettings.status()).toBe(401);
 
-    await page.getByLabel("Email Address").fill("researcher@tdd-research.local");
+    await page.getByLabel("Email Address").fill("researcher@thetdd.online");
     await page.getByLabel("Password").fill("TDD-Researcher-Local-2026!");
     await page.getByRole("button", { name: "Sign In" }).click();
     await expect(page).toHaveURL(/\/admin/);
@@ -211,6 +211,41 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
         clientWidth: document.documentElement.clientWidth,
       }));
       expect(overflow.scrollWidth, `Desktop overflow on ${route}`).toBeLessThanOrEqual(overflow.clientWidth);
+    }
+  });
+
+  test("All 4 institutional staff roles access /admin with unified vintage theme and typography", async ({ page }) => {
+    const staffAccounts = [
+      { email: "superadmin@thetdd.online", pass: "TDD-Admin-Local-2026!", expectedLabel: "SUPER ADMIN", expectedName: "TDD Super Administrator" },
+      { email: "admin@thetdd.online", pass: "TDD-Administrator-2026!", expectedLabel: "ADMIN", expectedName: "TDD Institutional Administrator" },
+      { email: "editor@thetdd.online", pass: "TDD-Editor-Local-2026!", expectedLabel: "EDITOR", expectedName: "Senior Editorial Reviewer" },
+      { email: "researcher@thetdd.online", pass: "TDD-Researcher-Local-2026!", expectedLabel: "RESEARCHER", expectedName: "Research Fellow (Author Role)" },
+    ];
+
+    for (const acc of staffAccounts) {
+      await page.context().clearCookies();
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto("/auth/login");
+      await page.getByLabel("Email Address").fill(acc.email);
+      await page.getByLabel("Password").fill(acc.pass);
+      await page.getByRole("button", { name: "Sign In" }).click();
+      await expect(page).toHaveURL(/\/admin/);
+      await expect(page.getByRole("heading", { name: "Institutional Overview" })).toBeVisible();
+      await expect(page.getByText(`Signed in as ${acc.expectedName} (${acc.expectedLabel})`)).toBeVisible();
+
+      const theme = await page.evaluate(() => {
+        const container = document.querySelector(".admin-ui");
+        if (!container) return { bg: "", font: "", overflow: 999 };
+        const style = getComputedStyle(container);
+        return {
+          bg: style.backgroundColor,
+          font: style.fontFamily,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(theme.bg).toBe("rgb(246, 241, 227)");
+      expect(theme.font.toLowerCase()).toContain("courier");
+      expect(theme.overflow).toBeLessThanOrEqual(0);
     }
   });
 });

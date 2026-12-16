@@ -29,7 +29,7 @@ export async function POST(req: Request, context: { params: Promise<{ id: string
     if (parsed.data.toStatus === "submitted_for_review") {
       await sendInstitutionalEmail({
         kind: "article_submission",
-        to: process.env.CONTACT_NOTIFICATION_EMAIL || "editorial@tdd-research.org",
+        to: process.env.CONTACT_NOTIFICATION_EMAIL || "editorial@thetdd.online",
         subject: `Editorial Submission: ${result.article.title}`,
         previewText: `New manuscript submitted for review by ${session.user.fullName}.`,
         heading: "New Article Submitted for Review",
