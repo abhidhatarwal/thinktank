@@ -17,7 +17,7 @@ export default async function ContributorsPage() {
   const contributors = await listContributors(false);
 
   return (
-    <div className="bg-[#FCFBF7] text-[#1C1915]">
+    <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="Research Directory"
         title="Contributors & Researchers"
@@ -34,20 +34,20 @@ export default async function ContributorsPage() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {contributors.map((c) => (
-              <article key={c.id} className="flex flex-col justify-between border border-[#DFD8CA] bg-[#FAF8F3] p-6">
+              <article key={c.id} className="flex flex-col justify-between border border-[#8A7359] bg-[#F6F1E3] p-6">
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-label-meta font-semibold tracking-wider text-[#B69A62] uppercase">
+                    <span className="font-label-meta font-semibold tracking-wider text-[#4A3522] uppercase">
                       {c.roleTitle}
                     </span>
                     {c.isDemonstration && (
-                      <span className="border border-[#D8D1C5] bg-white px-2 py-0.5 text-[10px] text-[#747D89]">
+                      <span className="border border-[#8A7359] bg-white px-2 py-0.5 text-[10px] text-[#3B2E22]">
                         Demonstration
                       </span>
                     )}
                   </div>
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#101A2C] text-sm font-bold text-[#B69A62]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#2C1E12] text-sm font-bold text-[#F6F1E3]">
                       {c.fullName
                         .split(" ")
                         .slice(0, 2)
@@ -56,18 +56,18 @@ export default async function ContributorsPage() {
                     </div>
                     <div className="min-w-0">
                       <Link href={`/contributors/${c.slug}`}>
-                        <h2 className="font-serif-display text-lg font-bold text-[#101A2C] hover:text-[#B69A62]">
+                        <h2 className="font-serif-display text-lg font-bold text-[#2C1E12] hover:text-[#4A3522]">
                           {c.fullName}
                         </h2>
                       </Link>
-                      <p className="text-xs text-[#747D89]">{c.positionSummary}</p>
+                      <p className="text-xs text-[#3B2E22]">{c.positionSummary}</p>
                     </div>
                   </div>
-                  <p className="mt-4 line-clamp-3 text-xs leading-relaxed text-[#4A515B]">{c.biography}</p>
+                  <p className="mt-4 line-clamp-3 text-xs leading-relaxed text-[#3B2E22]">{c.biography}</p>
                   {c.researchInterests.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {c.researchInterests.slice(0, 3).map((interest) => (
-                        <span key={interest} className="border border-[#E4DFD4] bg-white px-2 py-0.5 text-[11px] text-[#101A2C]">
+                        <span key={interest} className="border border-[#8A7359] bg-white px-2 py-0.5 text-[11px] text-[#2C1E12]">
                           {interest}
                         </span>
                       ))}
@@ -75,13 +75,13 @@ export default async function ContributorsPage() {
                   )}
                 </div>
 
-                <div className="mt-6 border-t border-[#E5DFD3] pt-3 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[#747D89]">
-                    <UserCheck className="h-3.5 w-3.5 text-[#B69A62]" /> Active Contributor
+                <div className="mt-6 border-t border-[#8A7359] pt-3 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[#3B2E22]">
+                    <UserCheck className="h-3.5 w-3.5 text-[#4A3522]" /> Active Contributor
                   </span>
                   <Link
                     href={`/contributors/${c.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#101A2C] hover:text-[#B69A62]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#2C1E12] hover:text-[#4A3522]"
                   >
                     Profile <ArrowRight className="h-3.5 w-3.5" />
                   </Link>

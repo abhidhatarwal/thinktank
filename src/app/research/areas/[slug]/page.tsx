@@ -32,7 +32,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
   ]);
 
   return (
-    <div className="bg-[#FCFBF7] text-[#1C1915]">
+    <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="TDD Research Programme"
         title={area.name}
@@ -41,11 +41,11 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
         backLabel="Back to Research Archive"
       >
         {area.keyQuestions.length > 0 && (
-          <div className="border-t border-[#E4DFD4] pt-4">
-            <p className="text-[11px] font-semibold tracking-widest text-[#B69A62] uppercase">
+          <div className="border-t border-[#8A7359] pt-4">
+            <p className="text-[11px] font-semibold tracking-widest text-[#4A3522] uppercase">
               Core Analytical Questions
             </p>
-            <ul className="mt-2 space-y-1.5 text-sm text-[#4A515B]">
+            <ul className="mt-2 space-y-1.5 text-sm text-[#3B2E22]">
               {area.keyQuestions.map((q, idx) => (
                 <li key={idx}>• {q}</li>
               ))}
@@ -58,7 +58,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-8 space-y-10">
             <div>
-              <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] border-b border-[#101A2C] pb-2">
+              <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12] border-b border-[#2C1E12] pb-2">
                 Published Analysis
               </h2>
               {articlesRes.items.length === 0 ? (
@@ -71,17 +71,17 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
                   />
                 </div>
               ) : (
-                <div className="mt-4 divide-y divide-[#E5DFD3]">
+                <div className="mt-4 divide-y divide-[#8A7359]">
                   {articlesRes.items.map((a) => (
                     <article key={a.id} className="py-5">
-                      <span className="text-[11px] font-semibold text-[#B69A62] uppercase">{a.categoryName}</span>
+                      <span className="text-[11px] font-semibold text-[#4A3522] uppercase">{a.categoryName}</span>
                       <Link href={`/research/${a.slug}`} className="block mt-1">
-                        <h3 className="font-serif-display text-xl font-bold text-[#101A2C] hover:text-[#B69A62]">
+                        <h3 className="font-serif-display text-xl font-bold text-[#2C1E12] hover:text-[#4A3522]">
                           {a.title}
                         </h3>
                       </Link>
-                      <p className="mt-2 text-sm text-[#4A515B]">{a.abstract}</p>
-                      <p className="mt-2 text-xs text-[#747D89]">
+                      <p className="mt-2 text-sm text-[#3B2E22]">{a.abstract}</p>
+                      <p className="mt-2 text-xs text-[#3B2E22]">
                         {a.authorName} · {formatInstitutionalDate(a.publishedAt || a.createdAt)}
                       </p>
                     </article>
@@ -92,21 +92,21 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
 
             {publications.length > 0 && (
               <div>
-                <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] border-b border-[#101A2C] pb-2">
+                <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12] border-b border-[#2C1E12] pb-2">
                   Related Publications
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   {publications.map((p) => (
-                    <div key={p.id} className="border border-[#DFD8CA] bg-[#FAF8F3] p-5">
-                      <span className="text-[11px] font-semibold text-[#B69A62] uppercase">{p.categoryName}</span>
+                    <div key={p.id} className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+                      <span className="text-[11px] font-semibold text-[#4A3522] uppercase">{p.categoryName}</span>
                       <Link href={`/publications/${p.slug}`} className="block mt-1">
-                        <h3 className="font-serif-display text-base font-bold text-[#101A2C] hover:text-[#B69A62]">
+                        <h3 className="font-serif-display text-base font-bold text-[#2C1E12] hover:text-[#4A3522]">
                           {p.title}
                         </h3>
                       </Link>
                       <Link
                         href={`/publications/${p.slug}`}
-                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#101A2C]"
+                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2C1E12]"
                       >
                         View Paper <ArrowRight className="h-3 w-3" />
                       </Link>
@@ -118,15 +118,15 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="border border-[#DFD8CA] bg-[#FAF8F3] p-5">
-              <h2 className="font-serif-display text-lg font-bold text-[#101A2C]">All Programmes</h2>
+            <div className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+              <h2 className="font-serif-display text-lg font-bold text-[#2C1E12]">All Programmes</h2>
               <ul className="mt-3 space-y-2 text-xs">
                 {allAreas.map((other) => (
                   <li key={other.id}>
                     <Link
                       href={`/research/areas/${other.slug}`}
                       className={`block py-1 ${
-                        other.slug === area.slug ? "font-bold text-[#B69A62]" : "text-[#101A2C] hover:text-[#B69A62]"
+                        other.slug === area.slug ? "font-bold text-[#4A3522]" : "text-[#2C1E12] hover:text-[#4A3522]"
                       }`}
                     >
                       {other.name}

@@ -66,16 +66,16 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
     }
   };
 
-  const labelCls = dark ? "text-[#E7E2D8]" : "text-[#17191D]";
+  const labelCls = dark ? "text-[#F6F1E3]" : "text-[#111111]";
   const inputCls = dark
-    ? "border-[#2D3E5E] bg-[#17191D] text-white placeholder-[#747D89]"
-    : "border-[#C9C1B2] bg-white text-[#17191D] placeholder-[#747D89]";
+    ? "border-[#6E5A46] bg-[#21160D] text-[#F6F1E3] placeholder-[#B8A78D]"
+    : "border-[#4A3522] bg-[#F6F1E3] text-[#111111] placeholder-[#6E5A46]";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="nl-name" className={`block text-xs font-medium tracking-wider uppercase ${labelCls}`}>
+          <label htmlFor="nl-name" className={`block text-xs font-bold tracking-wider uppercase ${labelCls}`}>
             Name (Optional)
           </label>
           <input
@@ -84,11 +84,11 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className={`mt-1.5 w-full border px-3.5 py-2.5 text-sm focus:border-[#B69A62] focus:outline-none ${inputCls}`}
+            className={`mt-1.5 w-full border px-3 py-2 text-sm focus:border-[#111111] focus:outline-none ${inputCls}`}
           />
         </div>
         <div>
-          <label htmlFor="nl-email" className={`block text-xs font-medium tracking-wider uppercase ${labelCls}`}>
+          <label htmlFor="nl-email" className={`block text-xs font-bold tracking-wider uppercase ${labelCls}`}>
             Email Address *
           </label>
           <input
@@ -98,13 +98,13 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@institution.org"
-            className={`mt-1.5 w-full border px-3.5 py-2.5 text-sm focus:border-[#B69A62] focus:outline-none ${inputCls}`}
+            className={`mt-1.5 w-full border px-3 py-2 text-sm focus:border-[#111111] focus:outline-none ${inputCls}`}
           />
         </div>
       </div>
 
       <div>
-        <span className={`block text-xs font-medium tracking-wider uppercase ${labelCls}`}>
+        <span className={`block text-xs font-bold tracking-wider uppercase ${labelCls}`}>
           Research Interests (Optional)
         </span>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -117,10 +117,10 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
                 onClick={() => toggleInterest(topic)}
                 className={`border px-2.5 py-1 text-xs transition-colors ${
                   active
-                    ? "border-[#B69A62] bg-[#B69A62] text-[#101A2C] font-semibold"
+                    ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3] font-bold"
                     : dark
-                    ? "border-[#2D3E5E] text-[#D8D3C8] hover:border-[#B69A62]"
-                    : "border-[#D8D1C5] bg-white text-[#17191D] hover:border-[#B69A62]"
+                    ? "border-[#6E5A46] text-[#E5D9BF] hover:border-[#F6F1E3]"
+                    : "border-[#4A3522] bg-[#F6F1E3] text-[#111111] hover:bg-[#E5D9BF]"
                 }`}
               >
                 {topic}
@@ -135,10 +135,10 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
           type="checkbox"
           checked={consentGiven}
           onChange={(e) => setConsentGiven(e.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-[#B69A62]"
+          className="mt-0.5 h-4 w-4 accent-[#2C1E12]"
         />
         <span>
-          I consent to receive research briefings from the Thuggee and Dacoity Department (TDD) and acknowledge the Privacy Policy.
+          I consent to receive archival briefings from the Thuggee and Dacoity Department (TDD) and acknowledge the Privacy Policy.
         </span>
       </label>
 
@@ -147,15 +147,15 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
           role="status"
           className={`flex items-start gap-2 border p-3 text-xs ${
             feedback.type === "success"
-              ? "border-[#B69A62] bg-[#F4F0E7] text-[#101A2C]"
-              : "border-red-400 bg-red-50 text-red-900"
+              ? "border-[#2C1E12] bg-[#F6F1E3] text-[#111111]"
+              : "border-red-700 bg-red-50 text-red-900"
           }`}
         >
-          {feedback.type === "success" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B69A62]" />}
+          {feedback.type === "success" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2C1E12]" />}
           <div>
             <p>{feedback.message}</p>
             {feedback.verifyUrl && (
-              <a href={feedback.verifyUrl} className="mt-1 inline-block font-semibold underline">
+              <a href={feedback.verifyUrl} className="mt-1 inline-block font-bold underline">
                 Complete Local Verification Link →
               </a>
             )}
@@ -166,7 +166,7 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-2 bg-[#B69A62] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#101A2C] uppercase hover:bg-[#C8AE76] disabled:opacity-60 transition-colors"
+        className="inline-flex items-center gap-2 border border-[#2C1E12] bg-[#2C1E12] px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-[#F6F1E3] uppercase hover:bg-[#111111] disabled:opacity-60 transition-colors"
       >
         <Mail className="h-4 w-4" />
         {submitting ? "Subscribing..." : "Subscribe"}

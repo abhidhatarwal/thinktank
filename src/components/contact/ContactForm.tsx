@@ -74,7 +74,7 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-name" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+          <label htmlFor="c-name" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
             Full Name *
           </label>
           <input
@@ -87,7 +87,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="c-email" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+          <label htmlFor="c-email" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
             Email Address *
           </label>
           <input
@@ -103,7 +103,7 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-org" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+          <label htmlFor="c-org" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
             Organisation (Optional)
           </label>
           <input
@@ -115,7 +115,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="c-cat" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+          <label htmlFor="c-cat" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
             Enquiry Category *
           </label>
           <select
@@ -132,7 +132,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="c-subject" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+        <label htmlFor="c-subject" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
           Subject *
         </label>
         <input
@@ -146,7 +146,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="c-msg" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+        <label htmlFor="c-msg" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
           Message * (minimum 20 characters)
         </label>
         <textarea
@@ -165,11 +165,11 @@ export function ContactForm() {
           role="status"
           className={`flex items-start gap-2 border p-3.5 text-xs ${
             feedback.type === "success"
-              ? "border-[#B69A62] bg-[#F4F0E7] text-[#101A2C]"
+              ? "border-[#4A3522] bg-[#ECE2CC] text-[#2C1E12]"
               : "border-red-400 bg-red-50 text-red-900"
           }`}
         >
-          {feedback.type === "success" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B69A62]" />}
+          {feedback.type === "success" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4A3522]" />}
           <span>{feedback.message}</span>
         </div>
       )}
@@ -177,9 +177,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-2 bg-[#101A2C] px-6 py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#1E2E4A] disabled:opacity-60"
+        className="inline-flex items-center gap-2 bg-[#2C1E12] px-6 py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111] disabled:opacity-60"
       >
-        <Send className="h-3.5 w-3.5 text-[#B69A62]" />
+        <Send className="h-3.5 w-3.5 text-[#4A3522]" />
         {submitting ? "Submitting..." : "Submit Enquiry"}
       </button>
     </form>

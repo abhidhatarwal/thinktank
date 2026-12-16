@@ -28,7 +28,7 @@ ChartJS.register(
   Legend
 );
 
-const PALETTE = ["#101A2C", "#B69A62", "#747D89", "#17191D"];
+const PALETTE = ["#2C1E12", "#4A3522", "#3B2E22", "#111111"];
 
 export function DatasetChart({ dataset }: { dataset: Dataset }) {
   const chartData = {
@@ -50,7 +50,7 @@ export function DatasetChart({ dataset }: { dataset: Dataset }) {
       legend: {
         position: "bottom" as const,
         labels: {
-          color: "#17191D",
+          color: "#111111",
           font: { size: 11 },
         },
       },

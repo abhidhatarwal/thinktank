@@ -38,16 +38,16 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
   return (
     <div>
       {/* Filter Toolbar */}
-      <div className="grid gap-3 border border-[#DFD8CA] bg-[#FAF8F3] p-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 border border-[#4A3522] bg-[#ECE2CC] p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label htmlFor="pub-cat" className="block text-[11px] font-semibold tracking-wider text-[#101A2C] uppercase">
+          <label htmlFor="pub-cat" className="block text-[11px] font-bold tracking-wider text-[#111111] uppercase">
             Category
           </label>
           <select
             id="pub-cat"
             value={categorySlug}
             onChange={(e) => setCategorySlug(e.target.value)}
-            className="mt-1.5 w-full border border-[#D8D1C5] bg-white px-3 py-2 text-xs text-[#17191D]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -57,14 +57,14 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
         </div>
 
         <div>
-          <label htmlFor="pub-subject" className="block text-[11px] font-semibold tracking-wider text-[#101A2C] uppercase">
+          <label htmlFor="pub-subject" className="block text-[11px] font-bold tracking-wider text-[#111111] uppercase">
             Research Subject
           </label>
           <select
             id="pub-subject"
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
-            className="mt-1.5 w-full border border-[#D8D1C5] bg-white px-3 py-2 text-xs text-[#17191D]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
           >
             <option value="all">All Subjects</option>
             {researchAreas.map((a) => (
@@ -74,14 +74,14 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
         </div>
 
         <div>
-          <label htmlFor="pub-year" className="block text-[11px] font-semibold tracking-wider text-[#101A2C] uppercase">
+          <label htmlFor="pub-year" className="block text-[11px] font-bold tracking-wider text-[#111111] uppercase">
             Year
           </label>
           <select
             id="pub-year"
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
-            className="mt-1.5 w-full border border-[#D8D1C5] bg-white px-3 py-2 text-xs text-[#17191D]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
           >
             <option value="all">All Years</option>
             {years.map((y) => (
@@ -91,7 +91,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
         </div>
 
         <div>
-          <label htmlFor="pub-author" className="block text-[11px] font-semibold tracking-wider text-[#101A2C] uppercase">
+          <label htmlFor="pub-author" className="block text-[11px] font-bold tracking-wider text-[#111111] uppercase">
             Author
           </label>
           <input
@@ -100,7 +100,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
             value={authorQuery}
             onChange={(e) => setAuthorQuery(e.target.value)}
             placeholder="Filter by author..."
-            className="mt-1.5 w-full border border-[#D8D1C5] bg-white px-3 py-2 text-xs text-[#17191D]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
           />
         </div>
       </div>
@@ -116,47 +116,47 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
             />
           </div>
         ) : filtered.length === 0 ? (
-          <p className="col-span-2 py-8 text-sm text-[#747D89]">
+          <p className="col-span-2 py-8 text-sm text-[#3B2E22]">
             No publications matched your selected filters.
           </p>
         ) : (
           filtered.map((pub) => (
-            <article key={pub.id} className="flex flex-col justify-between border border-[#DFD8CA] bg-white p-6">
+            <article key={pub.id} className="flex flex-col justify-between border border-[#8A7359] bg-white p-6">
               <div>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-label-meta font-semibold tracking-wider text-[#B69A62] uppercase">
+                  <span className="font-label-meta font-semibold tracking-wider text-[#4A3522] uppercase">
                     {pub.categoryName}
                   </span>
-                  <span className="text-[#747D89]">
+                  <span className="text-[#3B2E22]">
                     {pub.publicationYear} {pub.pageCount ? `· ${pub.pageCount} pp.` : ""}
                   </span>
                 </div>
                 <Link href={`/publications/${pub.slug}`} className="mt-2 block">
-                  <h2 className="font-serif-display text-xl font-bold text-[#101A2C] hover:text-[#B69A62]">
+                  <h2 className="font-serif-display text-xl font-bold text-[#2C1E12] hover:text-[#4A3522]">
                     {pub.title}
                   </h2>
                 </Link>
-                {pub.subtitle && <p className="mt-1 text-xs font-medium text-[#747D89]">{pub.subtitle}</p>}
-                <p className="mt-3 text-sm leading-relaxed text-[#4A515B]">{pub.abstract}</p>
+                {pub.subtitle && <p className="mt-1 text-xs font-medium text-[#3B2E22]">{pub.subtitle}</p>}
+                <p className="mt-3 text-sm leading-relaxed text-[#3B2E22]">{pub.abstract}</p>
               </div>
 
-              <div className="mt-6 border-t border-[#ECE7DC] pt-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-6 border-t border-[#8A7359] pt-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-xs">
-                  <p className="font-semibold text-[#101A2C]">{pub.authorName}</p>
-                  <p className="text-[#747D89]">{pub.downloadCount} recorded downloads</p>
+                  <p className="font-semibold text-[#2C1E12]">{pub.authorName}</p>
+                  <p className="text-[#3B2E22]">{pub.downloadCount} recorded downloads</p>
                 </div>
                 <div className="flex gap-2">
                   <Link
                     href={`/publications/${pub.slug}`}
-                    className="inline-flex items-center gap-1 border border-[#D8D1C5] px-3 py-2 text-xs font-semibold text-[#101A2C] hover:border-[#B69A62]"
+                    className="inline-flex items-center gap-1 border border-[#8A7359] px-3 py-2 text-xs font-semibold text-[#2C1E12] hover:border-[#4A3522]"
                   >
                     <FileText className="h-3.5 w-3.5" /> Record
                   </Link>
                   <a
                     href={`/api/publications/${pub.id}/download`}
-                    className="inline-flex items-center gap-1 bg-[#101A2C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1E2E4A]"
+                    className="inline-flex items-center gap-1 bg-[#2C1E12] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#111111]"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#B69A62]" /> Download PDF
+                    <Download className="h-3.5 w-3.5 text-[#4A3522]" /> Download PDF
                   </a>
                 </div>
               </div>

@@ -22,7 +22,7 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#FCFBF7] text-[#1C1915]">
+    <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="About the Institution"
         title="Thuggee and Dacoity Department"
@@ -33,10 +33,10 @@ export default function AboutPage() {
         {/* Our Identity */}
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-typewriter text-[10.5px] font-bold tracking-[0.18em] text-[#8E7342] uppercase">
+            <p className="font-typewriter text-[10.5px] font-bold tracking-[0.18em] text-[#4A3522] uppercase">
               Section I
             </p>
-            <h2 className="font-serif-display mt-1 text-2xl font-semibold text-[#101A2C]">Our Identity</h2>
+            <h2 className="font-serif-display mt-1 text-2xl font-semibold text-[#2C1E12]">Our Identity</h2>
           </div>
           <div className="lg:col-span-8 space-y-4 text-lg leading-relaxed text-[#24201B]">
             <p>
@@ -49,20 +49,20 @@ export default function AboutPage() {
         </div>
 
         {/* Vision & Mission */}
-        <div className="grid gap-6 border-y border-[#E5DFD3] py-10 md:grid-cols-2">
-          <div className="border border-[#DFD8CA] bg-[#F4F0E7] p-7">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
+        <div className="grid gap-6 border-y border-[#8A7359] py-10 md:grid-cols-2">
+          <div className="border border-[#8A7359] bg-[#ECE2CC] p-7">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#4A3522] uppercase">
               <Eye className="h-4 w-4" /> Our Vision
             </div>
-            <p className="font-serif-display mt-3 text-xl font-semibold leading-snug text-[#101A2C]">
+            <p className="font-serif-display mt-3 text-xl font-semibold leading-snug text-[#2C1E12]">
               &ldquo;To develop an informed understanding of the forces shaping societies, states and the international order.&rdquo;
             </p>
           </div>
-          <div className="border border-[#DFD8CA] bg-[#101A2C] p-7 text-white">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
+          <div className="border border-[#8A7359] bg-[#2C1E12] p-7 text-white">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#CFC0A3] uppercase">
               <Compass className="h-4 w-4" /> Our Mission
             </div>
-            <p className="font-serif-display mt-3 text-xl font-semibold leading-snug text-[#F4F0E7]">
+            <p className="font-serif-display mt-3 text-xl font-semibold leading-snug text-[#ECE2CC]">
               &ldquo;To produce independent research, challenge conventional assumptions and make complex global developments understandable through evidence-based analysis.&rdquo;
             </p>
           </div>
@@ -71,42 +71,42 @@ export default function AboutPage() {
         {/* Our Principles */}
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="font-serif-display text-2xl font-bold text-[#101A2C]">Our Principles</h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#747D89]">
+            <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12]">Our Principles</h2>
+            <p className="mt-2 text-xs leading-relaxed text-[#3B2E22]">
               Eight foundational commitments governing every manuscript, dataset, and briefing published by TDD.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
             {PRINCIPLES.map((principle) => (
-              <div key={principle} className="flex items-center gap-3 border border-[#E5DFD3] bg-[#FAF8F3] px-4 py-3">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B69A62]" />
-                <span className="text-sm font-medium text-[#101A2C]">{principle}</span>
+              <div key={principle} className="flex items-center gap-3 border border-[#8A7359] bg-[#F6F1E3] px-4 py-3">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4A3522]" />
+                <span className="text-sm font-medium text-[#2C1E12]">{principle}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Our Approach */}
-        <div className="grid gap-8 border-t border-[#E5DFD3] pt-10 lg:grid-cols-12">
+        <div className="grid gap-8 border-t border-[#8A7359] pt-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="font-serif-display text-2xl font-bold text-[#101A2C]">Our Approach</h2>
+            <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12]">Our Approach</h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-            <div className="border border-[#E5DFD3] p-5">
-              <BookOpen className="h-5 w-5 text-[#B69A62]" />
-              <h3 className="font-serif-display mt-3 text-base font-bold text-[#101A2C]">
+            <div className="border border-[#8A7359] p-5">
+              <BookOpen className="h-5 w-5 text-[#4A3522]" />
+              <h3 className="font-serif-display mt-3 text-base font-bold text-[#2C1E12]">
                 Evidence &amp; Corroboration
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A515B]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#3B2E22]">
                 Analysis draws strictly on lawful, publicly verifiable documentation, archival sources, and transparent empirical datasets—never unverified claims presented as fact.
               </p>
             </div>
-            <div className="border border-[#E5DFD3] p-5">
-              <Scale className="h-5 w-5 text-[#B69A62]" />
-              <h3 className="font-serif-display mt-3 text-base font-bold text-[#101A2C]">
+            <div className="border border-[#8A7359] p-5">
+              <Scale className="h-5 w-5 text-[#4A3522]" />
+              <h3 className="font-serif-display mt-3 text-base font-bold text-[#2C1E12]">
                 Structured Editorial Review
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A515B]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#3B2E22]">
                 Submissions undergo multi-stage editorial review separating corroborated evidence from analytical inference and explicitly documenting methodological limits.
               </p>
             </div>
@@ -114,21 +114,21 @@ export default function AboutPage() {
         </div>
 
         {/* Institutional Independence */}
-        <div className="border-2 border-[#101A2C] bg-[#F4F0E7] p-8">
+        <div className="border-2 border-[#2C1E12] bg-[#ECE2CC] p-8">
           <div className="flex items-start gap-4">
-            <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-[#101A2C]" />
+            <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-[#2C1E12]" />
             <div>
-              <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">
+              <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">
                 Institutional Independence
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#17191D]">
+              <p className="mt-2 text-sm leading-relaxed text-[#111111]">
                 The Thuggee and Dacoity Department (TDD) is an independent, non-governmental research institution. TDD does not represent any government, political party, intelligence agency, military organisation, or law-enforcement body. All research opinions remain strictly those of their respective authors and editorial programmes.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/editorial-policy" className="bg-[#101A2C] px-4 py-2 text-xs font-semibold text-white uppercase tracking-wider">
+                <Link href="/editorial-policy" className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-white uppercase tracking-wider">
                   Editorial Policy
                 </Link>
-                <Link href="/contact" className="border border-[#101A2C] px-4 py-2 text-xs font-semibold text-[#101A2C] uppercase tracking-wider">
+                <Link href="/contact" className="border border-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#2C1E12] uppercase tracking-wider">
                   Contact TDD
                 </Link>
               </div>

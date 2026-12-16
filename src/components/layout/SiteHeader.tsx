@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Menu, Search, ShieldCheck, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import type { NavigationItem, ResearchArea, UserProfile } from "@/lib/types";
 import { TddLogo } from "../ui/TddLogo";
 
@@ -13,13 +13,12 @@ interface SiteHeaderProps {
   currentUser: UserProfile | null;
 }
 
-export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderProps) {
+export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInput, setSearchInput] = useState("");
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   if (pathname?.startsWith("/admin")) {
     return null;
@@ -36,34 +35,33 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
   const isStaff = currentUser && currentUser.roleSlug !== "subscriber";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#C9BFA9] bg-[#FAF7EE]/95 backdrop-blur-sm">
-      {/* Institutional utility bar */}
-      <div className="border-b border-[#253147] bg-[#101A2C] text-[#F4EFE4]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[10.5px] sm:text-[11px] tracking-[0.16em] uppercase sm:px-6 lg:px-8">
-          <span className="font-typewriter min-w-0 truncate text-[#F4EFE4]/85">
-            <span className="sm:hidden">TDD · Research Library</span>
-            <span className="hidden sm:inline">Records &amp; Independent Strategic Library · Est. Archival Tradition</span>
+    <header className="sticky top-0 z-40 border-b border-[#2C1E12] bg-[#F6F1E3]">
+      {/* Dark brown archival utility bar */}
+      <div className="bg-[#2C1E12] text-[#F6F1E3]">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-1.5 text-[10.5px] tracking-wider uppercase sm:px-6">
+          <span className="min-w-0 truncate text-[#E5D9BF]">
+            <span className="sm:hidden">TDD · ARCHIVAL LIBRARY</span>
+            <span className="hidden sm:inline">THUGGEE AND DACOITY · FACTUAL ARCHIVE &amp; LIBRARY</span>
           </span>
           <div className="flex shrink-0 items-center">
             {isStaff ? (
               <Link
                 href="/admin"
-                className="font-typewriter inline-flex items-center gap-1.5 whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F4EFE4] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+                className="whitespace-nowrap border border-[#8A7359] px-2 py-0.5 text-[10px] font-bold text-[#F6F1E3] hover:bg-[#F6F1E3] hover:text-[#111111]"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#B69A62]" />
                 Admin Console
               </Link>
             ) : currentUser ? (
               <Link
                 href="/account"
-                className="font-typewriter whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F4EFE4] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+                className="whitespace-nowrap border border-[#8A7359] px-2 py-0.5 text-[10px] font-bold text-[#F6F1E3] hover:bg-[#F6F1E3] hover:text-[#111111]"
               >
-                Reader Account
+                Account
               </Link>
             ) : (
               <Link
                 href="/auth/login"
-                className="font-typewriter whitespace-nowrap border border-[#B69A62]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#F4EFE4] hover:bg-[#B69A62] hover:text-[#101A2C] transition-colors"
+                className="whitespace-nowrap border border-[#8A7359] px-2 py-0.5 text-[10px] font-bold text-[#F6F1E3] hover:bg-[#F6F1E3] hover:text-[#111111]"
               >
                 Sign In
               </Link>
@@ -72,26 +70,26 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
         </div>
       </div>
 
-      {/* Main brand & action row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
+      {/* Main nameplate row */}
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link href="/" className="min-w-0 shrink focus:outline-none" aria-label="TDD Home">
           <TddLogo variant="light" />
         </Link>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Open global search"
-            className="font-typewriter inline-flex items-center gap-2 border border-[#B9AE97] bg-[#FCFBF7] px-2.5 py-2 text-xs font-bold text-[#1C1915] hover:border-[#101A2C] hover:bg-[#F0EAD9] transition-colors sm:px-3"
+            className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
           >
-            <Search className="h-4 w-4 text-[#101A2C]" />
+            <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Search</span>
           </button>
 
           <Link
             href="/newsletter"
-            className="font-typewriter whitespace-nowrap bg-[#101A2C] px-3 py-2 text-[11px] font-bold tracking-[0.14em] text-[#FAF7EE] uppercase border border-[#101A2C] hover:bg-[#1A2A44] transition-colors sm:px-4 sm:text-xs"
+            className="whitespace-nowrap border border-[#2C1E12] bg-[#2C1E12] px-2.5 py-1.5 text-[11px] font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111] sm:px-3"
           >
             Subscribe
           </Link>
@@ -101,96 +99,34 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center border border-[#B9AE97] bg-[#FCFBF7] p-2 text-[#101A2C] lg:hidden"
+            className="inline-flex items-center justify-center border border-[#4A3522] bg-[#ECE2CC] p-1.5 text-[#111111] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Desktop 10-item primary navigation */}
+      {/* Simple vintage library navigation ledger */}
       <nav
         aria-label="Primary Institutional Navigation"
-        className="hidden border-t border-[#D8CEBA] bg-[#F3EDE0] lg:block"
+        className="hidden border-t border-[#4A3522]/40 bg-[#ECE2CC] lg:block"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <ul className="flex flex-wrap items-center gap-x-0.5 xl:gap-x-1">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <ul className="flex flex-wrap items-center gap-x-4 py-2">
             {navItems.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
-              const isResearch = item.href === "/research";
-              const isIntel = item.href === "/intelligence";
-              const hasMenu = isResearch || isIntel;
-
               return (
-                <li
-                  key={item.id}
-                  className="relative"
-                  onMouseEnter={() => hasMenu && setOpenDropdown(item.id)}
-                  onMouseLeave={() => hasMenu && setOpenDropdown(null)}
-                >
+                <li key={item.id}>
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-[13.5px] xl:px-2.5 xl:text-[14px] font-medium tracking-wide transition-colors border-b-2 ${
+                    className={`whitespace-nowrap text-[12px] tracking-wide transition-colors ${
                       active
-                        ? "border-[#101A2C] text-[#101A2C] font-semibold"
-                        : "border-transparent text-[#2B2620]/85 hover:text-[#101A2C] hover:border-[#8E7342]/70"
+                        ? "font-bold text-[#111111] underline decoration-[#2C1E12] underline-offset-4"
+                        : "text-[#3B2E22] hover:text-[#111111] hover:underline"
                     }`}
                   >
                     {item.label}
-                    {hasMenu && <ChevronDown className="h-3.5 w-3.5 text-[#6C655B]" />}
                   </Link>
-
-                  {isResearch && openDropdown === item.id && (
-                    <div className="absolute left-0 top-full z-50 w-80 border border-[#DFD8CA] bg-white p-3 shadow-lg">
-                      <p className="font-label-meta px-2 pb-2 text-[10px] font-semibold tracking-widest text-[#747D89] uppercase border-b border-[#ECE7DC]">
-                        Research Programmes
-                      </p>
-                      <div className="mt-2 grid gap-1">
-                        {researchAreas.slice(0, 6).map((area) => (
-                          <Link
-                            key={area.id}
-                            href={`/research/areas/${area.slug}`}
-                            onClick={() => setOpenDropdown(null)}
-                            className="block px-2 py-1.5 text-xs text-[#101A2C] hover:bg-[#F4F0E7]"
-                          >
-                            {area.name}
-                          </Link>
-                        ))}
-                        <Link
-                          href="/research"
-                          onClick={() => setOpenDropdown(null)}
-                          className="mt-1 border-t border-[#ECE7DC] px-2 pt-2 text-xs font-semibold text-[#101A2C] hover:text-[#B69A62]"
-                        >
-                          All Research &amp; Analysis →
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-
-                  {isIntel && openDropdown === item.id && (
-                    <div className="absolute left-0 top-full z-50 w-72 border border-[#DFD8CA] bg-white p-3 shadow-lg">
-                      <p className="font-label-meta px-2 pb-2 text-[10px] font-semibold tracking-widest text-[#747D89] uppercase border-b border-[#ECE7DC]">
-                        TDD Intelligence Desk
-                      </p>
-                      <div className="mt-2 grid gap-1">
-                        <Link href="/intelligence" onClick={() => setOpenDropdown(null)} className="block px-2 py-1.5 text-xs text-[#101A2C] hover:bg-[#F4F0E7]">
-                          Global Situation Monitor
-                        </Link>
-                        <Link href="/intelligence#countries" onClick={() => setOpenDropdown(null)} className="block px-2 py-1.5 text-xs text-[#101A2C] hover:bg-[#F4F0E7]">
-                          Country Profiles
-                        </Link>
-                        <Link href="/intelligence#regions" onClick={() => setOpenDropdown(null)} className="block px-2 py-1.5 text-xs text-[#101A2C] hover:bg-[#F4F0E7]">
-                          Regional Analysis Hubs
-                        </Link>
-                        <Link href="/intelligence#datasets" onClick={() => setOpenDropdown(null)} className="block px-2 py-1.5 text-xs text-[#101A2C] hover:bg-[#F4F0E7]">
-                          Data Visualisations &amp; Datasets
-                        </Link>
-                        <Link href="/intelligence#osint" onClick={() => setOpenDropdown(null)} className="block px-2 py-1.5 text-xs text-[#101A2C] hover:bg-[#F4F0E7]">
-                          OSINT Research &amp; Methodology
-                        </Link>
-                      </div>
-                    </div>
-                  )}
                 </li>
               );
             })}
@@ -200,10 +136,10 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
 
       {/* Expandable Search Bar */}
       {searchOpen && (
-        <div className="border-t border-[#E4DFD4] bg-[#F4F0E7] px-4 py-4 sm:px-6 lg:px-8">
-          <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="border-t border-[#4A3522] bg-[#ECE2CC] px-4 py-3 sm:px-6">
+          <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center">
             <label htmlFor="global-search-input" className="sr-only">
-              Search TDD research, publications, countries, contributors, and events
+              Search TDD archives, monographs, countries, and events
             </label>
             <input
               id="global-search-input"
@@ -211,20 +147,20 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
               autoFocus
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search articles, research papers, countries, topics..."
-              className="w-full border border-[#C9C1B2] bg-white px-4 py-2.5 text-sm text-[#17191D] focus:border-[#101A2C] focus:outline-none"
+              placeholder="Search archive catalogue..."
+              className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-sm text-[#111111] placeholder-[#6E5A46] focus:outline-none"
             />
             <div className="flex gap-2 shrink-0">
               <button
                 type="submit"
-                className="flex-1 sm:flex-none bg-[#101A2C] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#1A2A44]"
+                className="flex-1 sm:flex-none border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
               >
                 Search
               </button>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="border border-[#C9C1B2] bg-white px-3 py-2.5 text-xs text-[#17191D]"
+                className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs font-bold text-[#111111]"
               >
                 Close
               </button>
@@ -235,26 +171,26 @@ export function SiteHeader({ navItems, researchAreas, currentUser }: SiteHeaderP
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E4DFD4] bg-white px-4 py-4 lg:hidden">
-          <form onSubmit={handleSearchSubmit} className="mb-4 flex gap-2">
+        <div className="border-t border-[#4A3522] bg-[#F6F1E3] px-4 py-4 lg:hidden">
+          <form onSubmit={handleSearchSubmit} className="mb-3 flex gap-2">
             <input
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search TDD..."
-              className="w-full border border-[#D8D1C5] px-3 py-2 text-sm"
+              placeholder="Search archive..."
+              className="w-full border border-[#4A3522] bg-[#FAF5E8] px-3 py-2 text-sm text-[#111111]"
             />
-            <button type="submit" className="bg-[#101A2C] px-4 py-2 text-xs font-semibold text-white">
+            <button type="submit" className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold text-[#F6F1E3]">
               Go
             </button>
           </form>
-          <ul className="grid gap-1">
+          <ul className="divide-y divide-[#4A3522]/25">
             {navItems.map((item) => (
               <li key={item.id}>
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block border-b border-[#F1EDE4] py-2.5 text-sm font-medium text-[#101A2C]"
+                  className="block py-2 text-sm font-bold text-[#111111]"
                 >
                   {item.label}
                 </Link>

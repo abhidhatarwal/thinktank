@@ -70,22 +70,22 @@ export function SearchClient({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="border border-[#DFD8CA] bg-[#FAF8F3] p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="border border-[#8A7359] bg-[#F6F1E3] p-6 space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#747D89]" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#3B2E22]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles, publications, countries, topics, contributors, events..."
-              className="w-full border border-[#C9C1B2] bg-white py-2.5 pl-10 pr-4 text-sm focus:border-[#101A2C] focus:outline-none"
+              className="w-full border border-[#C9C1B2] bg-white py-2.5 pl-10 pr-4 text-sm focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#101A2C] px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#1E2E4A]"
+            className="bg-[#2C1E12] px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111]"
           >
             {loading ? "Searching..." : "Search"}
           </button>
@@ -93,7 +93,7 @@ export function SearchClient({
 
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor="s-kind" className="block text-[11px] font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="s-kind" className="block text-[11px] font-semibold uppercase text-[#2C1E12]">
               Content Type
             </label>
             <select
@@ -111,7 +111,7 @@ export function SearchClient({
             </select>
           </div>
           <div>
-            <label htmlFor="s-author" className="block text-[11px] font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="s-author" className="block text-[11px] font-semibold uppercase text-[#2C1E12]">
               Author Filter
             </label>
             <input
@@ -124,7 +124,7 @@ export function SearchClient({
             />
           </div>
           <div>
-            <label htmlFor="s-sort" className="block text-[11px] font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="s-sort" className="block text-[11px] font-semibold uppercase text-[#2C1E12]">
               Sort Order
             </label>
             <select
@@ -145,7 +145,7 @@ export function SearchClient({
 
         {recentSearches.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#747D89]">Recent:</span>
+            <span className="text-[#3B2E22]">Recent:</span>
             {recentSearches.map((term) => (
               <button
                 key={term}
@@ -154,7 +154,7 @@ export function SearchClient({
                   setQuery(term);
                   void runSearch(term);
                 }}
-                className="border border-[#D8D1C5] bg-white px-2.5 py-0.5 text-[#101A2C] hover:border-[#B69A62]"
+                className="border border-[#8A7359] bg-white px-2.5 py-0.5 text-[#2C1E12] hover:border-[#4A3522]"
               >
                 {term}
               </button>
@@ -164,25 +164,25 @@ export function SearchClient({
       </form>
 
       <div className="mt-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#747D89]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#3B2E22]">
           {results.length} matching records
         </p>
-        <div className="mt-4 divide-y divide-[#E5DFD3]">
+        <div className="mt-4 divide-y divide-[#8A7359]">
           {results.map((r) => (
             <article key={`${r.kind}-${r.id}`} className="py-5">
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="bg-[#101A2C] px-2 py-0.5 font-semibold text-white uppercase">
+                <span className="bg-[#2C1E12] px-2 py-0.5 font-semibold text-white uppercase">
                   {r.kind}
                 </span>
-                {r.category && <span className="text-[#B69A62] font-semibold uppercase">{r.category}</span>}
-                {r.date && <span className="text-[#747D89]">· {formatInstitutionalDate(r.date)}</span>}
+                {r.category && <span className="text-[#4A3522] font-semibold uppercase">{r.category}</span>}
+                {r.date && <span className="text-[#3B2E22]">· {formatInstitutionalDate(r.date)}</span>}
               </div>
               <Link href={r.href} className="mt-1.5 block">
-                <h2 className="font-serif-display text-xl font-bold text-[#101A2C] hover:text-[#B69A62]">
+                <h2 className="font-serif-display text-xl font-bold text-[#2C1E12] hover:text-[#4A3522]">
                   {r.title}
                 </h2>
               </Link>
-              <p className="mt-1.5 text-sm text-[#4A515B]">{r.subtitle}</p>
+              <p className="mt-1.5 text-sm text-[#3B2E22]">{r.subtitle}</p>
             </article>
           ))}
         </div>

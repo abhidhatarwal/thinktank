@@ -9,31 +9,24 @@ interface TddLogoProps {
 export function TddLogo({ variant = "light", compact = false, className = "" }: TddLogoProps) {
   const isDarkBg = variant === "dark";
   const isMono = variant === "monochrome";
-  const strokePrimary = isMono ? "currentColor" : isDarkBg ? "#F4F0E7" : "#101A2C";
-  const strokeAccent = isMono ? "currentColor" : "#B69A62";
-  const textPrimary = isMono ? "currentColor" : isDarkBg ? "#FFFFFF" : "#101A2C";
-  const textTagline = isMono ? "currentColor" : isDarkBg ? "#B69A62" : "#747D89";
+  const borderInk = isMono ? "currentColor" : isDarkBg ? "#D8C9AD" : "#2C1E12";
+  const textPrimary = isMono ? "currentColor" : isDarkBg ? "#F6F1E3" : "#111111";
+  const textTagline = isMono ? "currentColor" : isDarkBg ? "#CFC0A3" : "#4A3522";
 
   return (
-    <span className={`inline-flex min-w-0 items-center gap-2 sm:gap-3 ${className}`}>
-      <svg
-        viewBox="0 0 64 64"
-        fill="none"
-        className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+    <span className={`font-typewriter inline-flex min-w-0 items-center gap-2.5 sm:gap-3 ${className}`}>
+      <span
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center border text-xs font-bold tracking-wider sm:h-9 sm:w-9"
+        style={{ borderColor: borderInk, color: textPrimary }}
         aria-hidden="true"
       >
-        <circle cx="32" cy="32" r="26" stroke={strokePrimary} strokeWidth="1.75" />
-        <ellipse cx="32" cy="32" rx="13" ry="26" stroke={strokeAccent} strokeWidth="1.4" />
-        <line x1="6" y1="32" x2="58" y2="32" stroke={strokePrimary} strokeWidth="1.15" strokeOpacity="0.6" />
-        <path d="M16 18 C25 28, 39 28, 48 18" stroke={strokePrimary} strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M16 46 C25 36, 39 36, 48 46" stroke={strokePrimary} strokeWidth="1.5" strokeLinecap="round" />
-        <circle cx="32" cy="32" r="3.4" fill={strokeAccent} />
-      </svg>
+        TDD
+      </span>
 
-      <span className="flex min-w-0 flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-tight">
         <span className="flex items-center gap-2">
           <span
-            className="font-serif-display text-base font-bold tracking-[0.18em] sm:text-lg sm:tracking-[0.2em]"
+            className="text-sm font-bold tracking-[0.14em] uppercase sm:text-base"
             style={{ color: textPrimary }}
           >
             TDD
@@ -41,12 +34,12 @@ export function TddLogo({ variant = "light", compact = false, className = "" }: 
           {!compact && (
             <>
               <span
-                className="hidden h-3.5 w-px md:inline-block"
-                style={{ backgroundColor: strokeAccent }}
+                className="hidden h-3 w-px md:inline-block"
+                style={{ backgroundColor: borderInk }}
                 aria-hidden="true"
               />
               <span
-                className="hidden font-serif-display text-[11px] font-semibold tracking-[0.14em] uppercase md:inline-block"
+                className="hidden text-xs font-bold tracking-[0.12em] uppercase md:inline-block"
                 style={{ color: textPrimary }}
               >
                 Thuggee and Dacoity Department
@@ -55,7 +48,7 @@ export function TddLogo({ variant = "light", compact = false, className = "" }: 
           )}
         </span>
         <span
-          className="font-label-meta mt-1 truncate text-[9px] italic tracking-[0.14em] sm:text-[10px] sm:tracking-[0.18em]"
+          className="mt-0.5 truncate text-[10px] tracking-[0.12em]"
           style={{ color: textTagline }}
         >
           Insight Unveiled.

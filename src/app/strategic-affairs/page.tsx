@@ -23,7 +23,7 @@ export default async function StrategicAffairsPage() {
   const combined = [...saRes.items, ...secRes.items, ...defRes.items];
 
   return (
-    <div className="bg-[#FCFBF7] text-[#1C1915]">
+    <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="Security, Defence & Strategy"
         title="Strategic Affairs"
@@ -38,19 +38,19 @@ export default async function StrategicAffairsPage() {
             description="Strategic affairs papers, defence policy briefings, and deterrence analyses are forthcoming."
           />
         ) : (
-          <div className="divide-y divide-[#E5DFD3]">
+          <div className="divide-y divide-[#8A7359]">
             {combined.map((article) => (
               <article key={article.id} className="py-6 first:pt-0">
-                <span className="text-[11px] font-semibold tracking-wider text-[#B69A62] uppercase">
+                <span className="text-[11px] font-semibold tracking-wider text-[#4A3522] uppercase">
                   {article.categoryName}
                 </span>
                 <Link href={`/research/${article.slug}`} className="block mt-1">
-                  <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] hover:text-[#B69A62]">
+                  <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12] hover:text-[#4A3522]">
                     {article.title}
                   </h2>
                 </Link>
-                <p className="mt-2 text-sm leading-relaxed text-[#4A515B]">{article.abstract}</p>
-                <p className="mt-2 text-xs text-[#747D89]">
+                <p className="mt-2 text-sm leading-relaxed text-[#3B2E22]">{article.abstract}</p>
+                <p className="mt-2 text-xs text-[#3B2E22]">
                   {article.authorName} · {formatInstitutionalDate(article.publishedAt || article.createdAt)}
                 </p>
               </article>

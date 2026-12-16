@@ -24,7 +24,7 @@ export default async function GeopoliticsPage() {
   const combined = [...geoRes.items, ...irRes.items];
 
   return (
-    <div className="bg-[#FCFBF7] text-[#1C1915]">
+    <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="Geopolitics & International Order"
         title="Geopolitics"
@@ -40,19 +40,19 @@ export default async function GeopoliticsPage() {
               description="Geopolitical briefs and international order analyses are currently under editorial preparation."
             />
           ) : (
-            <div className="divide-y divide-[#E5DFD3]">
+            <div className="divide-y divide-[#8A7359]">
               {combined.map((article) => (
                 <article key={article.id} className="py-6 first:pt-0">
-                  <span className="text-[11px] font-semibold tracking-wider text-[#B69A62] uppercase">
+                  <span className="text-[11px] font-semibold tracking-wider text-[#4A3522] uppercase">
                     {article.categoryName}
                   </span>
                   <Link href={`/research/${article.slug}`} className="block mt-1">
-                    <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] hover:text-[#B69A62]">
+                    <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12] hover:text-[#4A3522]">
                       {article.title}
                     </h2>
                   </Link>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4A515B]">{article.abstract}</p>
-                  <p className="mt-2 text-xs text-[#747D89]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3B2E22]">{article.abstract}</p>
+                  <p className="mt-2 text-xs text-[#3B2E22]">
                     {article.authorName} · {formatInstitutionalDate(article.publishedAt || article.createdAt)}
                   </p>
                 </article>
@@ -62,14 +62,14 @@ export default async function GeopoliticsPage() {
         </div>
 
         <aside className="min-w-0 lg:col-span-4 space-y-4">
-          <div className="border-t-2 border-[#101A2C] border-x border-b border-x-[#DFD8CA] border-b-[#DFD8CA] bg-[#FAF8F3] p-6">
-            <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">Regional Hubs</h2>
+          <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#F6F1E3] p-6">
+            <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">Regional Hubs</h2>
             <div className="mt-4 space-y-2">
               {regions.map((r) => (
                 <Link
                   key={r.id}
                   href={`/intelligence/regions/${r.slug}`}
-                  className="flex items-center justify-between border-b border-[#ECE7DC] py-2 text-xs font-medium text-[#101A2C] hover:text-[#B69A62]"
+                  className="flex items-center justify-between border-b border-[#8A7359] py-2 text-xs font-medium text-[#2C1E12] hover:text-[#4A3522]"
                 >
                   {r.name}
                   <ArrowRight className="h-3.5 w-3.5" />

@@ -25,10 +25,10 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="bg-[#FAF8F3] py-16">
-      <div className="mx-auto max-w-md border border-[#DFD8CA] bg-white p-8">
-        <h1 className="font-serif-display text-2xl font-bold text-[#101A2C]">Reset Password</h1>
-        <p className="mt-1.5 text-xs text-[#747D89]">
+    <div className="bg-[#F6F1E3] py-16">
+      <div className="mx-auto max-w-md border border-[#8A7359] bg-white p-8">
+        <h1 className="font-serif-display text-2xl font-bold text-[#2C1E12]">Reset Password</h1>
+        <p className="mt-1.5 text-xs text-[#3B2E22]">
           Enter your registered email address to receive password recovery instructions.
         </p>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -40,17 +40,17 @@ export default function ForgotPasswordPage() {
             placeholder="name@institution.org"
             className="w-full border border-[#C9C1B2] px-3.5 py-2.5 text-sm"
           />
-          {message && <div className="border border-[#B69A62] bg-[#F4F0E7] p-3 text-xs text-[#101A2C]">{message}</div>}
+          {message && <div className="border border-[#4A3522] bg-[#ECE2CC] p-3 text-xs text-[#2C1E12]">{message}</div>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#101A2C] py-3 text-xs font-semibold tracking-widest text-white uppercase"
+            className="w-full bg-[#2C1E12] py-3 text-xs font-semibold tracking-widest text-white uppercase"
           >
             {loading ? "Sending..." : "Request Password Reset"}
           </button>
         </form>
         <p className="mt-5 text-center text-xs">
-          <Link href="/auth/login" className="text-[#101A2C] underline">Back to Sign In</Link>
+          <Link href="/auth/login" className="text-[#2C1E12] underline">Back to Sign In</Link>
         </p>
       </div>
     </div>

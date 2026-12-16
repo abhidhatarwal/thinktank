@@ -20,7 +20,7 @@ export default async function ResearchIndexPage() {
   ]);
 
   return (
-    <div className="bg-[#FCFBF7] text-[#1C1915]">
+    <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="Research & Analysis"
         title="Strategic Research Archive"
@@ -37,8 +37,8 @@ export default async function ResearchIndexPage() {
             />
           </div>
           <aside className="min-w-0 lg:col-span-4 space-y-6">
-            <div className="border-t-2 border-[#101A2C] border-x border-b border-x-[#DFD8CA] border-b-[#DFD8CA] bg-[#FAF8F3] p-6">
-              <h2 className="font-serif-display text-xl font-bold text-[#101A2C]">
+            <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#F6F1E3] p-6">
+              <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">
                 Research Programmes
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -46,7 +46,7 @@ export default async function ResearchIndexPage() {
                   <li key={area.id}>
                     <Link
                       href={`/research/areas/${area.slug}`}
-                      className="block border-b border-[#ECE7DC] pb-2 text-[#101A2C] hover:text-[#B69A62]"
+                      className="block border-b border-[#8A7359] pb-2 text-[#2C1E12] hover:text-[#4A3522]"
                     >
                       {area.name}
                     </Link>

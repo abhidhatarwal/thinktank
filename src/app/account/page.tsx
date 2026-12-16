@@ -22,23 +22,23 @@ export default async function AccountPage() {
   return (
     <div className="bg-white py-12">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DFD3] pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#8A7359] pb-6">
           <div>
-            <p className="text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
+            <p className="text-xs font-semibold tracking-widest text-[#4A3522] uppercase">
               Account · {session.user.roleSlug.replace("_", " ")}
             </p>
-            <h1 className="font-serif-display mt-1 text-3xl font-bold text-[#101A2C]">
+            <h1 className="font-serif-display mt-1 text-3xl font-bold text-[#2C1E12]">
               {session.user.fullName}
             </h1>
-            <p className="text-xs text-[#747D89]">{session.user.email}</p>
+            <p className="text-xs text-[#3B2E22]">{session.user.email}</p>
           </div>
           <div className="flex items-center gap-3">
             {session.user.roleSlug !== "subscriber" && (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 bg-[#101A2C] px-4 py-2 text-xs font-semibold text-white uppercase"
+                className="inline-flex items-center gap-1.5 bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-white uppercase"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#B69A62]" /> Admin Dashboard
+                <ShieldCheck className="h-3.5 w-3.5 text-[#4A3522]" /> Admin Dashboard
               </Link>
             )}
             <SignOutButton />
@@ -46,21 +46,21 @@ export default async function AccountPage() {
         </div>
 
         <section>
-          <h2 className="font-serif-display flex items-center gap-2 text-2xl font-bold text-[#101A2C]">
-            <Bookmark className="h-5 w-5 text-[#B69A62]" /> Saved Research Articles
+          <h2 className="font-serif-display flex items-center gap-2 text-2xl font-bold text-[#2C1E12]">
+            <Bookmark className="h-5 w-5 text-[#4A3522]" /> Saved Research Articles
           </h2>
           {savedArticles.length === 0 ? (
-            <p className="mt-3 text-sm text-[#747D89]">
-              You have not bookmarked any articles yet. Browse <Link href="/research" className="underline text-[#101A2C]">TDD Research</Link> to save readings.
+            <p className="mt-3 text-sm text-[#3B2E22]">
+              You have not bookmarked any articles yet. Browse <Link href="/research" className="underline text-[#2C1E12]">TDD Research</Link> to save readings.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-[#E5DFD3] border border-[#E5DFD3]">
+            <div className="mt-4 divide-y divide-[#8A7359] border border-[#8A7359]">
               {savedArticles.map((a) => (
                 <div key={a.id} className="p-4">
-                  <Link href={`/research/${a.slug}`} className="font-serif-display text-lg font-bold text-[#101A2C] hover:text-[#B69A62]">
+                  <Link href={`/research/${a.slug}`} className="font-serif-display text-lg font-bold text-[#2C1E12] hover:text-[#4A3522]">
                     {a.title}
                   </Link>
-                  <p className="mt-1 text-xs text-[#747D89]">{a.categoryName} · {a.authorName}</p>
+                  <p className="mt-1 text-xs text-[#3B2E22]">{a.categoryName} · {a.authorName}</p>
                 </div>
               ))}
             </div>

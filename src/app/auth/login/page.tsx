@@ -45,21 +45,21 @@ function LoginFormInner() {
   };
 
   return (
-    <div className="bg-[#FAF8F3] py-16">
-      <div className="mx-auto max-w-md border border-[#DFD8CA] bg-white p-8">
-        <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#B69A62] uppercase">
+    <div className="bg-[#F6F1E3] py-16">
+      <div className="mx-auto max-w-md border border-[#8A7359] bg-white p-8">
+        <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#4A3522] uppercase">
           <Lock className="h-4 w-4" /> Institutional Access
         </div>
-        <h1 className="font-serif-display mt-2 text-2xl font-bold text-[#101A2C]">
+        <h1 className="font-serif-display mt-2 text-2xl font-bold text-[#2C1E12]">
           Sign In to TDD
         </h1>
-        <p className="mt-1.5 text-xs text-[#747D89]">
+        <p className="mt-1.5 text-xs text-[#3B2E22]">
           Access editorial workflows, administrative tools, or your saved reader archive.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+            <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
               Email Address
             </label>
             <input
@@ -72,7 +72,7 @@ function LoginFormInner() {
             />
           </div>
           <div>
-            <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+            <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
               Password
             </label>
             <input
@@ -94,17 +94,17 @@ function LoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#101A2C] py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#1E2E4A] disabled:opacity-60"
+            className="w-full bg-[#2C1E12] py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111] disabled:opacity-60"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 
-        <div className="mt-6 flex items-center justify-between border-t border-[#ECE7DC] pt-4 text-xs text-[#747D89]">
-          <Link href="/auth/forgot-password" className="hover:text-[#101A2C] underline">
+        <div className="mt-6 flex items-center justify-between border-t border-[#8A7359] pt-4 text-xs text-[#3B2E22]">
+          <Link href="/auth/forgot-password" className="hover:text-[#2C1E12] underline">
             Forgot Password?
           </Link>
-          <Link href="/auth/register" className="font-semibold text-[#101A2C] hover:text-[#B69A62]">
+          <Link href="/auth/register" className="font-semibold text-[#2C1E12] hover:text-[#4A3522]">
             Create Reader Account
           </Link>
         </div>
@@ -115,7 +115,7 @@ function LoginFormInner() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="py-16 text-center text-sm text-[#747D89]">Loading sign-in...</div>}>
+    <Suspense fallback={<div className="py-16 text-center text-sm text-[#3B2E22]">Loading sign-in...</div>}>
       <LoginFormInner />
     </Suspense>
   );

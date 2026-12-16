@@ -73,10 +73,10 @@ export function ArticleInteractiveTools({
         <button
           type="button"
           onClick={handleBookmark}
-          className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+          className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-bold transition-colors ${
             saved
-              ? "border-[#B69A62] bg-[#B69A62] text-[#101A2C]"
-              : "border-[#D8D1C5] bg-white text-[#101A2C] hover:border-[#B69A62]"
+              ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3]"
+              : "border-[#4A3522] bg-[#ECE2CC] text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
           }`}
         >
           <Bookmark className="h-3.5 w-3.5" />
@@ -86,29 +86,29 @@ export function ArticleInteractiveTools({
         <button
           type="button"
           onClick={handleShare}
-          className="inline-flex items-center gap-1.5 border border-[#D8D1C5] bg-white px-3 py-1.5 text-xs font-medium text-[#101A2C] hover:border-[#B69A62]"
+          className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
         >
-          {copiedLink ? <Check className="h-3.5 w-3.5 text-[#B69A62]" /> : <Share2 className="h-3.5 w-3.5" />}
+          {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
           {copiedLink ? "Link Copied" : "Share"}
         </button>
 
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 border border-[#D8D1C5] bg-white px-3 py-1.5 text-xs font-medium text-[#101A2C] hover:border-[#B69A62]"
+          className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
         >
           <Printer className="h-3.5 w-3.5" />
           Print
         </button>
       </div>
 
-      {bookmarkMsg && <p className="text-xs text-[#747D89]">{bookmarkMsg}</p>}
+      {bookmarkMsg && <p className="text-xs text-[#4A3522]">{bookmarkMsg}</p>}
 
       {/* Citation export box */}
-      <div className="border border-[#E4DFD4] bg-[#FAF8F3] p-4">
+      <div className="border border-[#4A3522] bg-[#ECE2CC] p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-label-meta text-[11px] font-semibold tracking-wider text-[#101A2C] uppercase">
-            Cite This Analysis
+          <span className="text-[11px] font-bold tracking-wider text-[#111111] uppercase">
+            Cite This Record
           </span>
           <div className="flex gap-1">
             {(["APA", "Chicago", "MLA"] as const).map((fmt) => (
@@ -116,10 +116,10 @@ export function ArticleInteractiveTools({
                 key={fmt}
                 type="button"
                 onClick={() => setCitationFormat(fmt)}
-                className={`px-2 py-0.5 text-[11px] font-medium border ${
+                className={`px-2 py-0.5 text-[11px] font-bold border ${
                   citationFormat === fmt
-                    ? "border-[#101A2C] bg-[#101A2C] text-white"
-                    : "border-[#D8D1C5] bg-white text-[#17191D]"
+                    ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3]"
+                    : "border-[#4A3522] bg-[#F6F1E3] text-[#111111]"
                 }`}
               >
                 {fmt}
@@ -127,11 +127,11 @@ export function ArticleInteractiveTools({
             ))}
           </div>
         </div>
-        <p className="mt-2.5 text-xs leading-relaxed text-[#4A515B]">{citationMap[citationFormat]}</p>
+        <p className="mt-2.5 text-xs leading-relaxed text-[#2C1E12]">{citationMap[citationFormat]}</p>
         <button
           type="button"
           onClick={handleCopyCitation}
-          className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#101A2C] hover:text-[#B69A62]"
+          className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#111111] underline hover:text-[#4A3522]"
         >
           <Copy className="h-3 w-3" />
           {copiedCitation ? "Copied Citation" : `Copy ${citationFormat} Citation`}

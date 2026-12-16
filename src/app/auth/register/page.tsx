@@ -34,17 +34,17 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="bg-[#FAF8F3] py-16">
-      <div className="mx-auto max-w-md border border-[#DFD8CA] bg-white p-8">
-        <p className="text-xs font-semibold tracking-widest text-[#B69A62] uppercase">Reader Membership</p>
-        <h1 className="font-serif-display mt-2 text-2xl font-bold text-[#101A2C]">Create Reader Account</h1>
-        <p className="mt-1.5 text-xs text-[#747D89]">
+    <div className="bg-[#F6F1E3] py-16">
+      <div className="mx-auto max-w-md border border-[#8A7359] bg-white p-8">
+        <p className="text-xs font-semibold tracking-widest text-[#4A3522] uppercase">Reader Membership</p>
+        <h1 className="font-serif-display mt-2 text-2xl font-bold text-[#2C1E12]">Create Reader Account</h1>
+        <p className="mt-1.5 text-xs text-[#3B2E22]">
           Bookmark research papers and articles for ongoing study.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="reg-name" className="block text-xs font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="reg-name" className="block text-xs font-semibold uppercase text-[#2C1E12]">
               Full Name
             </label>
             <input
@@ -57,7 +57,7 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label htmlFor="reg-email" className="block text-xs font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="reg-email" className="block text-xs font-semibold uppercase text-[#2C1E12]">
               Email Address
             </label>
             <input
@@ -70,7 +70,7 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label htmlFor="reg-pass" className="block text-xs font-semibold uppercase text-[#101A2C]">
+            <label htmlFor="reg-pass" className="block text-xs font-semibold uppercase text-[#2C1E12]">
               Password (10+ chars, uppercase &amp; number)
             </label>
             <input
@@ -89,15 +89,15 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#101A2C] py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#1E2E4A]"
+            className="w-full bg-[#2C1E12] py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111]"
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-[#747D89]">
+        <p className="mt-5 text-center text-xs text-[#3B2E22]">
           Already registered?{" "}
-          <Link href="/auth/login" className="font-semibold text-[#101A2C] underline">
+          <Link href="/auth/login" className="font-semibold text-[#2C1E12] underline">
             Sign In
           </Link>
         </p>

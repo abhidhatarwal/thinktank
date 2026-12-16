@@ -43,7 +43,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="ev-name" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+        <label htmlFor="ev-name" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
           Full Name *
         </label>
         <input
@@ -57,7 +57,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
         />
       </div>
       <div>
-        <label htmlFor="ev-email" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+        <label htmlFor="ev-email" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
           Email Address *
         </label>
         <input
@@ -72,7 +72,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label htmlFor="ev-org" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+          <label htmlFor="ev-org" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
             Organisation
           </label>
           <input
@@ -85,7 +85,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
           />
         </div>
         <div>
-          <label htmlFor="ev-role" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+          <label htmlFor="ev-role" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
             Position / Role
           </label>
           <input
@@ -99,7 +99,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
         </div>
       </div>
       <div>
-        <label htmlFor="ev-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]">
+        <label htmlFor="ev-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#2C1E12]">
           Brief Research Interest (Optional)
         </label>
         <textarea
@@ -117,11 +117,11 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
           role="status"
           className={`flex items-start gap-2 border p-3 text-xs ${
             feedback.type === "success"
-              ? "border-[#B69A62] bg-white text-[#101A2C]"
+              ? "border-[#4A3522] bg-white text-[#2C1E12]"
               : "border-red-400 bg-red-50 text-red-900"
           }`}
         >
-          {feedback.type === "success" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B69A62]" />}
+          {feedback.type === "success" && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4A3522]" />}
           <span>{feedback.message}</span>
         </div>
       )}
@@ -129,9 +129,9 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
       <button
         type="submit"
         disabled={disabled || submitting}
-        className="inline-flex w-full items-center justify-center gap-2 bg-[#101A2C] px-5 py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#1E2E4A] disabled:opacity-50"
+        className="inline-flex w-full items-center justify-center gap-2 bg-[#2C1E12] px-5 py-3 text-xs font-semibold tracking-widest text-white uppercase hover:bg-[#111111] disabled:opacity-50"
       >
-        <CalendarCheck className="h-4 w-4 text-[#B69A62]" />
+        <CalendarCheck className="h-4 w-4 text-[#4A3522]" />
         {disabled ? "Registration Unavailable" : submitting ? "Submitting..." : "Submit Registration"}
       </button>
     </form>
