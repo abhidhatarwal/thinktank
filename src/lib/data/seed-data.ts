@@ -1559,6 +1559,7 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     maintenanceMode: false,
     maintenanceMessage: "The TDD platform is currently undergoing scheduled editorial maintenance.",
     newsletterDoubleOptIn: true,
+    demoContentRemoved: false,
   };
 
   const mediaAssets: MediaAsset[] = [

@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ComingSoonNotice } from "@/components/ui/ComingSoonNotice";
+import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 import { listPublishedArticles } from "@/lib/services/repository";
 import { formatInstitutionalDate } from "@/lib/utils";
 
@@ -22,35 +24,39 @@ export default async function StrategicAffairsPage() {
 
   return (
     <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="font-label-meta text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            Security, Defence &amp; Strategy
-          </p>
-          <h1 className="font-serif-display mt-2 text-4xl font-bold">Strategic Affairs</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E7E2D8]">
-            Examining grand strategy, deterrence credibility, defence industrial readiness, and lawful open-source verification standards.
-          </p>
-        </div>
-      </section>
+      <EditorialPageHeader
+        kicker="Security, Defence & Strategy"
+        title="Strategic Affairs"
+        description="Examining grand strategy, deterrence credibility, defence industrial readiness, and lawful open-source verification standards."
+      />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 divide-y divide-[#E5DFD3]">
-        {combined.map((article) => (
-          <article key={article.id} className="py-6 first:pt-0">
-            <span className="text-[11px] font-semibold tracking-wider text-[#B69A62] uppercase">
-              {article.categoryName}
-            </span>
-            <Link href={`/research/${article.slug}`} className="block mt-1">
-              <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] hover:text-[#B69A62]">
-                {article.title}
-              </h2>
-            </Link>
-            <p className="mt-2 text-sm leading-relaxed text-[#4A515B]">{article.abstract}</p>
-            <p className="mt-2 text-xs text-[#747D89]">
-              {article.authorName} · {formatInstitutionalDate(article.publishedAt || article.createdAt)}
-            </p>
-          </article>
-        ))}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        {combined.length === 0 ? (
+          <ComingSoonNotice
+            section="Strategic Affairs Desk"
+            heading="Coming Soon"
+            description="Strategic affairs papers, defence policy briefings, and deterrence analyses are forthcoming."
+          />
+        ) : (
+          <div className="divide-y divide-[#E5DFD3]">
+            {combined.map((article) => (
+              <article key={article.id} className="py-6 first:pt-0">
+                <span className="text-[11px] font-semibold tracking-wider text-[#B69A62] uppercase">
+                  {article.categoryName}
+                </span>
+                <Link href={`/research/${article.slug}`} className="block mt-1">
+                  <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] hover:text-[#B69A62]">
+                    {article.title}
+                  </h2>
+                </Link>
+                <p className="mt-2 text-sm leading-relaxed text-[#4A515B]">{article.abstract}</p>
+                <p className="mt-2 text-xs text-[#747D89]">
+                  {article.authorName} · {formatInstitutionalDate(article.publishedAt || article.createdAt)}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

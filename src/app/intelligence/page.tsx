@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Database, Eye, Globe2, ShieldAlert } from "lucide-react";
 import { DatasetChart } from "@/components/intelligence/DatasetChart";
 import { ResearchAssistantWidget } from "@/components/intelligence/ResearchAssistantWidget";
+import { ComingSoonNotice } from "@/components/ui/ComingSoonNotice";
+import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 import {
   listCountryProfiles,
   listDatasets,
@@ -46,40 +48,32 @@ export default async function IntelligenceDeskPage() {
 
   return (
     <div className="bg-white">
-      {/* Header */}
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-label-meta text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            Data &amp; Open-Source Analysis
-          </p>
-          <h1 className="font-serif-display mt-2 text-4xl font-bold sm:text-5xl">
-            TDD Intelligence Desk
-          </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#E7E2D8]">
-            Presenting lawful, publicly documented developments, regional dossiers, open-source corroboration, and empirical datasets with transparent methodology and confidence ratings. Unverified claims are never presented as confirmed intelligence.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs">
-            <a href="#monitor" className="border border-[#B69A62] px-3 py-1.5 text-[#F4F0E7] hover:bg-[#B69A62] hover:text-[#101A2C]">
-              Situation Monitor
-            </a>
-            <a href="#countries" className="border border-[#2A3A58] px-3 py-1.5 text-[#F4F0E7] hover:border-[#B69A62]">
-              Country Profiles
-            </a>
-            <a href="#regions" className="border border-[#2A3A58] px-3 py-1.5 text-[#F4F0E7] hover:border-[#B69A62]">
-              Regional Hubs
-            </a>
-            <a href="#timelines" className="border border-[#2A3A58] px-3 py-1.5 text-[#F4F0E7] hover:border-[#B69A62]">
-              Timelines
-            </a>
-            <a href="#datasets" className="border border-[#2A3A58] px-3 py-1.5 text-[#F4F0E7] hover:border-[#B69A62]">
-              Data Visualisations
-            </a>
-            <a href="#osint" className="border border-[#2A3A58] px-3 py-1.5 text-[#F4F0E7] hover:border-[#B69A62]">
-              OSINT Research
-            </a>
-          </div>
+      <EditorialPageHeader
+        kicker="Data & Open-Source Analysis"
+        title="TDD Intelligence Desk"
+        description="Presenting lawful, publicly documented developments, regional dossiers, open-source corroboration, and empirical datasets with transparent methodology and confidence ratings. Unverified claims are never presented as confirmed intelligence."
+      >
+        <div className="flex flex-wrap gap-2 text-xs">
+          <a href="#monitor" className="border border-[#101A2C] bg-[#101A2C] px-3 py-1.5 text-white">
+            Situation Monitor
+          </a>
+          <a href="#countries" className="border border-[#D8D1C5] bg-white px-3 py-1.5 text-[#101A2C] hover:border-[#B69A62]">
+            Country Profiles
+          </a>
+          <a href="#regions" className="border border-[#D8D1C5] bg-white px-3 py-1.5 text-[#101A2C] hover:border-[#B69A62]">
+            Regional Hubs
+          </a>
+          <a href="#timelines" className="border border-[#D8D1C5] bg-white px-3 py-1.5 text-[#101A2C] hover:border-[#B69A62]">
+            Timelines
+          </a>
+          <a href="#datasets" className="border border-[#D8D1C5] bg-white px-3 py-1.5 text-[#101A2C] hover:border-[#B69A62]">
+            Data Visualisations
+          </a>
+          <a href="#osint" className="border border-[#D8D1C5] bg-white px-3 py-1.5 text-[#101A2C] hover:border-[#B69A62]">
+            OSINT Research
+          </a>
         </div>
-      </section>
+      </EditorialPageHeader>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-16">
         {/* Research Archive Assistant */}
@@ -96,7 +90,11 @@ export default async function IntelligenceDeskPage() {
             </h2>
           </div>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {situationEntries.map((entry) => {
+            {situationEntries.length === 0 ? (
+              <div className="md:col-span-2">
+                <ComingSoonNotice section="Global Situation Monitor" heading="Coming Soon" description="Monitored international dispatches and public-record briefs are forthcoming." showSubscribeCta={false} />
+              </div>
+            ) : situationEntries.map((entry) => {
               const badge = verificationBadge(entry.verificationStatus);
               return (
                 <article key={entry.id} className="border border-[#DFD8CA] bg-[#FAF8F3] p-6">
@@ -137,7 +135,11 @@ export default async function IntelligenceDeskPage() {
             </h2>
           </div>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {countries.map((country) => (
+            {countries.length === 0 ? (
+              <div className="sm:col-span-2 lg:col-span-3">
+                <ComingSoonNotice section="Country Profiles" heading="Coming Soon" description="Country strategic dossiers are under editorial preparation." showSubscribeCta={false} />
+              </div>
+            ) : countries.map((country) => (
               <Link
                 key={country.id}
                 href={`/intelligence/countries/${country.slug}`}
@@ -201,7 +203,9 @@ export default async function IntelligenceDeskPage() {
             </h2>
           </div>
           <div className="mt-6 space-y-6">
-            {timelines.map((tl) => (
+            {timelines.length === 0 ? (
+              <ComingSoonNotice section="Chronological Timelines" heading="Coming Soon" description="Structured historical and contemporary timelines are forthcoming." showSubscribeCta={false} />
+            ) : timelines.map((tl) => (
               <div key={tl.id} className="border border-[#DFD8CA] bg-[#FAF8F3] p-6">
                 <h3 className="font-serif-display text-xl font-bold text-[#101A2C]">{tl.title}</h3>
                 <p className="mt-1 text-xs text-[#4A515B]">{tl.description}</p>
@@ -233,7 +237,11 @@ export default async function IntelligenceDeskPage() {
             </h2>
           </div>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
-            {datasets.map((ds) => (
+            {datasets.length === 0 ? (
+              <div className="lg:col-span-2">
+                <ComingSoonNotice section="Empirical Datasets" heading="Coming Soon" description="Verified public datasets and comparative visualisations are forthcoming." showSubscribeCta={false} />
+              </div>
+            ) : datasets.map((ds) => (
               <div key={ds.id} className="min-w-0 border border-[#DFD8CA] bg-white p-6">
                 <div className="flex items-center justify-between text-xs text-[#747D89]">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#B69A62] uppercase">
@@ -283,7 +291,11 @@ export default async function IntelligenceDeskPage() {
           </div>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {osintEntries.map((entry) => (
+            {osintEntries.length === 0 ? (
+              <div className="md:col-span-2">
+                <ComingSoonNotice section="OSINT Research" heading="Coming Soon" description="Lawful open-source verification briefs are forthcoming." showSubscribeCta={false} />
+              </div>
+            ) : osintEntries.map((entry) => (
               <article key={entry.id} className="border border-[#DFD8CA] bg-white p-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#101A2C]">

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Download, FileText } from "lucide-react";
 import type { Publication, PublicationCategory, ResearchArea } from "@/lib/types";
+import { ComingSoonNotice } from "../ui/ComingSoonNotice";
 
 interface Props {
   initialPublications: Publication[];
@@ -106,7 +107,15 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
 
       {/* Results */}
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {filtered.length === 0 ? (
+        {initialPublications.length === 0 ? (
+          <div className="md:col-span-2">
+            <ComingSoonNotice
+              section="Institutional Publications"
+              heading="Coming Soon"
+              description="Our inaugural monographs, research papers, and policy briefs are currently undergoing editorial review."
+            />
+          </div>
+        ) : filtered.length === 0 ? (
           <p className="col-span-2 py-8 text-sm text-[#747D89]">
             No publications matched your selected filters.
           </p>

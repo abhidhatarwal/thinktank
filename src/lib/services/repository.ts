@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { mutateLocalStore, readLocalStore, saveLocalUpload } from "../data/local-store";
-import { buildAnalyticsSummary } from "../data/seed-data";
+import { buildAnalyticsSummary, createInitialSeedData } from "../data/seed-data";
 import {
   buildCitations,
   canTransitionArticleStatus,
@@ -115,6 +115,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           maintenanceMode: Boolean(data.maintenance_mode),
           maintenanceMessage: data.maintenance_message ?? "",
           newsletterDoubleOptIn: Boolean(data.newsletter_double_opt_in),
+          demoContentRemoved: Boolean(data.demo_content_removed),
         };
       }
     }
@@ -1652,4 +1653,132 @@ export async function globalSearch(params: {
   }
 
   return filtered;
+}
+
+const DEMO_ID_PREFIXES = [
+  "60000000-0000-4000-8000-",
+  "70000000-0000-4000-8000-",
+  "80000000-0000-4000-8000-",
+  "90000000-0000-4000-8000-",
+  "a0000000-0000-4000-8000-",
+  "b0000000-0000-4000-8000-",
+  "c0000000-0000-4000-8000-",
+  "d0000000-0000-4000-8000-",
+];
+
+function isDemoRecord(id: string, isDemoFlag?: boolean): boolean {
+  if (isDemoFlag) return true;
+  if (id === "er-1") return true;
+  return DEMO_ID_PREFIXES.some((prefix) => id.startsWith(prefix));
+}
+
+export async function removeDemoContent(actor: UserProfile): Promise<{ removedCounts: Record<string, number> }> {
+  if (isSupabaseConfigured()) {
+    const admin = createSupabaseAdminClient();
+    if (admin) {
+      await Promise.all([
+        admin.from("articles").delete().like("id", "70000000-0000-4000-8000-%"),
+        admin.from("publications").delete().like("id", "80000000-0000-4000-8000-%"),
+        admin.from("country_profiles").delete().eq("is_demonstration", true),
+        admin.from("contributors").delete().eq("is_demonstration", true),
+        admin.from("events").delete().eq("is_demonstration", true),
+        admin.from("intelligence_entries").delete().like("id", "a0000000-0000-4000-8000-%"),
+        admin.from("datasets").delete().like("id", "b0000000-0000-4000-8000-%"),
+        admin.from("timelines").delete().like("id", "c0000000-0000-4000-8000-%"),
+        admin.from("site_settings").update({ demo_content_removed: true }).eq("setting_key", "global"),
+      ]);
+    }
+  }
+
+  const removedCounts = mutateLocalStore((store) => {
+    const before = {
+      articles: store.articles.length,
+      publications: store.publications.length,
+      intelligence: store.intelligenceEntries.length,
+      countries: store.countryProfiles.length,
+      contributors: store.contributors.length,
+      events: store.events.length,
+      datasets: store.datasets.length,
+      timelines: store.timelines.length,
+    };
+
+    store.articles = store.articles.filter((a) => !isDemoRecord(a.id, a.isDemonstration));
+    store.publications = store.publications.filter((p) => !isDemoRecord(p.id, p.isDemonstration));
+    store.intelligenceEntries = store.intelligenceEntries.filter((e) => !isDemoRecord(e.id, e.isDemonstration));
+    store.countryProfiles = store.countryProfiles.filter((c) => !isDemoRecord(c.id, c.isDemonstration));
+    store.contributors = store.contributors.filter((c) => !isDemoRecord(c.id, c.isDemonstration));
+    store.events = store.events.filter((e) => !isDemoRecord(e.id, e.isDemonstration));
+    store.datasets = store.datasets.filter((d) => !isDemoRecord(d.id, d.isDemonstration));
+    store.timelines = store.timelines.filter((t) => !isDemoRecord(t.id, t.isDemonstration));
+    store.editorialReviews = store.editorialReviews.filter((r) => r.id !== "er-1" && !isDemoRecord(r.articleId));
+    store.siteSettings.demoContentRemoved = true;
+    store.siteSettings.featuredArticleIds = store.siteSettings.featuredArticleIds.filter(
+      (id) => !isDemoRecord(id)
+    );
+
+    const counts = {
+      articles: before.articles - store.articles.length,
+      publications: before.publications - store.publications.length,
+      intelligence: before.intelligence - store.intelligenceEntries.length,
+      countries: before.countries - store.countryProfiles.length,
+      contributors: before.contributors - store.contributors.length,
+      events: before.events - store.events.length,
+      datasets: before.datasets - store.datasets.length,
+      timelines: before.timelines - store.timelines.length,
+    };
+
+    store.auditLogs.unshift({
+      id: crypto.randomUUID(),
+      actorId: actor.id,
+      actorEmail: actor.email,
+      actorRole: actor.roleSlug,
+      action: "demo_content.removed",
+      resourceType: "site_settings",
+      resourceId: "global",
+      metadata: counts,
+      createdAt: new Date().toISOString(),
+    });
+
+    return counts;
+  });
+
+  return { removedCounts };
+}
+
+export async function restoreDemoContent(actor: UserProfile): Promise<void> {
+  const seed = createInitialSeedData();
+
+  mutateLocalStore((store) => {
+    const mergeById = <T extends { id: string }>(target: T[], incoming: T[]) => {
+      const existingIds = new Set(target.map((x) => x.id));
+      for (const item of incoming) {
+        if (!existingIds.has(item.id)) target.push(item);
+      }
+    };
+
+    mergeById(store.contributors, seed.contributors);
+    mergeById(store.articles, seed.articles);
+    mergeById(store.publications, seed.publications);
+    mergeById(store.countryProfiles, seed.countryProfiles);
+    mergeById(store.intelligenceEntries, seed.intelligenceEntries);
+    mergeById(store.datasets, seed.datasets);
+    mergeById(store.timelines, seed.timelines);
+    mergeById(store.events, seed.events);
+    mergeById(store.editorialReviews, seed.editorialReviews);
+
+    store.siteSettings.demoContentRemoved = false;
+    store.siteSettings.featuredArticleIds = seed.siteSettings.featuredArticleIds;
+
+    store.auditLogs.unshift({
+      id: crypto.randomUUID(),
+      actorId: actor.id,
+      actorEmail: actor.email,
+      actorRole: actor.roleSlug,
+      action: "demo_content.restored",
+      resourceType: "site_settings",
+      resourceId: "global",
+      metadata: {},
+      createdAt: new Date().toISOString(),
+    });
+  });
 }

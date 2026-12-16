@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BookOpen, CheckCircle2, Compass, Eye, Scale, ShieldCheck } from "lucide-react";
+import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 
 export const metadata: Metadata = {
   title: "About TDD",
@@ -22,22 +23,11 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      <section className="bg-[#101A2C] py-16 text-white border-b-2 border-[#B69A62]">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="font-label-meta text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            About the Institution
-          </p>
-          <h1 className="font-serif-display mt-3 text-4xl font-bold sm:text-5xl">
-            Thuggee and Dacoity Department
-          </h1>
-          <p className="font-serif-display mt-3 text-2xl italic text-[#B69A62]">
-            Insight Unveiled.
-          </p>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#E7E2D8]">
-            An independent intellectual institution dedicated to research, critical thinking, geopolitical analysis, strategic affairs, international relations, security studies, economic developments, policy research, technology, history, and contemporary global affairs.
-          </p>
-        </div>
-      </section>
+      <EditorialPageHeader
+        kicker="About the Institution"
+        title="Thuggee and Dacoity Department"
+        description="Insight Unveiled. — An independent intellectual institution dedicated to research, critical thinking, geopolitical analysis, strategic affairs, international relations, security studies, economic developments, policy research, technology, history, and contemporary global affairs."
+      />
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-14">
         {/* Our Identity */}

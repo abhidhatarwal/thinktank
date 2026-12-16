@@ -134,6 +134,7 @@ export interface Article {
   articleType: ArticleType;
   isFeatured: boolean;
   isTddPerspective: boolean;
+  isDemonstration?: boolean;
   readingTimeMinutes: number;
   footnotes: FootnoteItem[];
   citations: CitationItem[];
@@ -216,6 +217,7 @@ export interface Publication {
   citationMla?: string | null;
   isPublic: boolean;
   isFeatured: boolean;
+  isDemonstration?: boolean;
   status: "draft" | "published" | "archived";
   downloadCount: number;
   seoTitle?: string | null;
@@ -285,6 +287,7 @@ export interface IntelligenceEntry {
   verificationMethodology?: string | null;
   geolocationNote?: string | null;
   sources: IntelligenceSource[];
+  isDemonstration?: boolean;
   status: "draft" | "published" | "archived";
   createdAt: string;
 }
@@ -314,6 +317,7 @@ export interface Dataset {
   };
   tabularData: Array<Record<string, string | number>>;
   sources: DatasetSource[];
+  isDemonstration?: boolean;
   status: "draft" | "published" | "archived";
 }
 
@@ -333,6 +337,7 @@ export interface Timeline {
   description: string;
   regionId?: string | null;
   events: TimelineEvent[];
+  isDemonstration?: boolean;
   status: "draft" | "published" | "archived";
 }
 
@@ -503,6 +508,7 @@ export interface SiteSettings {
   maintenanceMode: boolean;
   maintenanceMessage: string;
   newsletterDoubleOptIn: boolean;
+  demoContentRemoved: boolean;
 }
 
 export interface AuditLog {

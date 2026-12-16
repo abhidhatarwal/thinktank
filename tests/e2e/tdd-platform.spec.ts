@@ -122,6 +122,21 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
 
     await page.getByRole("link", { name: "General Settings", exact: true }).click();
     await expect(page.getByRole("heading", { name: "General Settings" })).toBeVisible();
+
+    // Super Admin: Remove Sample Demo Content -> Coming Soon -> Restore Sample Demo Content
+    await page.getByRole("link", { name: "Overview", exact: true }).click();
+    await page.getByRole("button", { name: "Remove Sample Demo Content" }).click();
+    await expect(page.getByRole("status")).toContainText(/Coming Soon/i);
+
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Coming Soon" }).first()).toBeVisible();
+    await page.goto("/publications");
+    await expect(page.getByRole("heading", { name: "Coming Soon" }).first()).toBeVisible();
+
+    // Restore demo content for repeatable test runs
+    await page.goto("/admin");
+    await page.getByRole("button", { name: "Restore Sample Demo Content" }).click();
+    await expect(page.getByRole("status")).toContainText(/restored/i);
   });
 
   test("Mobile & desktop layout audit: top bar has no RSS Feed, no overlaps, and zero horizontal overflow across routes", async ({ page }) => {

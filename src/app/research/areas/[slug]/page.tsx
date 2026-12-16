@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { ComingSoonNotice } from "@/components/ui/ComingSoonNotice";
+import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 import { getResearchAreaBySlug, listPublicPublications, listPublishedArticles, listResearchAreas } from "@/lib/services/repository";
 import { formatInstitutionalDate } from "@/lib/utils";
 
@@ -31,39 +33,43 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
 
   return (
     <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="font-label-meta text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            TDD Research Programme
-          </p>
-          <h1 className="font-serif-display mt-2 text-3xl font-bold sm:text-4xl">{area.name}</h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#E7E2D8] sm:text-base">
-            {area.overview}
-          </p>
-          {area.keyQuestions.length > 0 && (
-            <div className="mt-6 border-t border-[#243451] pt-5">
-              <p className="text-[11px] font-semibold tracking-widest text-[#B69A62] uppercase">
-                Core Analytical Questions
-              </p>
-              <ul className="mt-2 space-y-1.5 text-sm text-[#D8D3C8]">
-                {area.keyQuestions.map((q, idx) => (
-                  <li key={idx}>• {q}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </section>
+      <EditorialPageHeader
+        kicker="TDD Research Programme"
+        title={area.name}
+        description={area.overview}
+        backHref="/research"
+        backLabel="Back to Research Archive"
+      >
+        {area.keyQuestions.length > 0 && (
+          <div className="border-t border-[#E4DFD4] pt-4">
+            <p className="text-[11px] font-semibold tracking-widest text-[#B69A62] uppercase">
+              Core Analytical Questions
+            </p>
+            <ul className="mt-2 space-y-1.5 text-sm text-[#4A515B]">
+              {area.keyQuestions.map((q, idx) => (
+                <li key={idx}>• {q}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </EditorialPageHeader>
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8 space-y-10">
+          <div className="min-w-0 lg:col-span-8 space-y-10">
             <div>
               <h2 className="font-serif-display text-2xl font-bold text-[#101A2C] border-b border-[#101A2C] pb-2">
                 Published Analysis
               </h2>
               {articlesRes.items.length === 0 ? (
-                <p className="mt-4 text-sm text-[#747D89]">No published articles assigned to this programme yet.</p>
+                <div className="mt-5">
+                  <ComingSoonNotice
+                    section={area.name}
+                    heading="Coming Soon"
+                    description="Research analyses and working papers for this programme are currently in preparation."
+                    showSubscribeCta={false}
+                  />
+                </div>
               ) : (
                 <div className="mt-4 divide-y divide-[#E5DFD3]">
                   {articlesRes.items.map((a) => (

@@ -4,6 +4,8 @@ import {
   globalSearch,
   listPublishedArticles,
   listPublicPublications,
+  removeDemoContent,
+  restoreDemoContent,
   subscribeToNewsletter,
 } from "@/lib/services/repository";
 
@@ -44,5 +46,30 @@ describe("Repository Queries & Privacy Guarantees", () => {
       consentGiven: true,
     });
     expect(second.status).toBe("duplicate");
+  });
+
+  it("allows Super Admin to remove sample demo content and restore it cleanly", async () => {
+    const superAdmin = {
+      id: "00000000-0000-4000-8000-000000000001",
+      email: "admin@tdd-research.local",
+      fullName: "TDD Super Administrator",
+      roleSlug: "super_admin" as const,
+      isActive: true,
+      emailVerified: true,
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const removed = await removeDemoContent(superAdmin);
+      expect(removed.removedCounts.articles).toBeGreaterThan(0);
+
+      const articlesAfter = await listPublishedArticles({ limit: 50 });
+      expect(articlesAfter.items).toHaveLength(0);
+    } finally {
+      await restoreDemoContent(superAdmin);
+    }
+
+    const restored = await listPublishedArticles({ limit: 50 });
+    expect(restored.items.length).toBeGreaterThanOrEqual(8);
   });
 });

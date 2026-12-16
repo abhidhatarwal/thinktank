@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { DemoContentControl } from "@/components/admin/DemoContentControl";
 import { getCurrentSession } from "@/lib/services/auth";
-import { getAdminOverviewMetrics, getAnalyticsSummaryAdmin } from "@/lib/services/repository";
+import { getAdminOverviewMetrics, getAnalyticsSummaryAdmin, getSiteSettings } from "@/lib/services/repository";
 import { getIntegrationStatus } from "@/lib/supabase/config";
 import { formatInstitutionalDate } from "@/lib/utils";
 
@@ -12,9 +13,10 @@ export default async function AdminOverviewPage() {
   const session = await getCurrentSession();
   if (!session) return null;
 
-  const [metrics, analytics] = await Promise.all([
+  const [metrics, analytics, settings] = await Promise.all([
     getAdminOverviewMetrics(session.user),
     getAnalyticsSummaryAdmin(),
+    getSiteSettings(),
   ]);
 
   const integrations = getIntegrationStatus();
@@ -46,6 +48,14 @@ export default async function AdminOverviewPage() {
           + New Article Draft
         </Link>
       </div>
+
+      {/* Super Admin Demo Content Toggle */}
+      {session.user.roleSlug === "super_admin" && (
+        <DemoContentControl
+          demoContentRemoved={settings.demoContentRemoved}
+          storageMode={integrations.mode}
+        />
+      )}
 
       {/* KPI Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

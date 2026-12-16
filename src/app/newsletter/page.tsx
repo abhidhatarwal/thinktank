@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { CheckCircle2, Info } from "lucide-react";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 
 export const metadata: Metadata = {
   title: "Subscribe to Briefings",
@@ -17,19 +18,11 @@ export default async function NewsletterPage({
 
   return (
     <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <p className="font-label-meta text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            Briefings &amp; Dispatches
-          </p>
-          <h1 className="font-serif-display mt-2 text-4xl font-bold">
-            Stay Informed. Think Independently.
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E7E2D8]">
-            Receive carefully curated research, strategic analysis and important developments shaping the world.
-          </p>
-        </div>
-      </section>
+      <EditorialPageHeader
+        kicker="Briefings & Dispatches"
+        title="Stay Informed. Think Independently."
+        description="Receive carefully curated research, strategic analysis and important developments shaping the world."
+      />
 
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-6">
         {status === "verified" && (

@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { Mail, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 import { getSiteSettings } from "@/lib/services/repository";
 
 export const metadata: Metadata = {
@@ -16,17 +17,11 @@ export default async function ContactPage() {
 
   return (
     <div className="bg-white">
-      <section className="bg-[#101A2C] py-14 text-white border-b-2 border-[#B69A62]">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="font-label-meta text-xs font-semibold tracking-[0.22em] text-[#B69A62] uppercase">
-            Institutional Desk
-          </p>
-          <h1 className="font-serif-display mt-2 text-4xl font-bold">Contact &amp; Collaboration</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E7E2D8]">
-            Direct enquiries regarding research collaboration, academic partnerships, media requests, guest manuscripts, or institutional events.
-          </p>
-        </div>
-      </section>
+      <EditorialPageHeader
+        kicker="Institutional Desk"
+        title="Contact & Collaboration"
+        description="Direct enquiries regarding research collaboration, academic partnerships, media requests, guest manuscripts, or institutional events."
+      />
 
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7 border border-[#DFD8CA] bg-[#FAF8F3] p-6 sm:p-8">
