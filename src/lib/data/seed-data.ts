@@ -1515,21 +1515,22 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
 
   const navigationItems: NavigationItem[] = [
     { id: "nav-1", label: "Home", href: "/", location: "header", displayOrder: 1, isVisible: true, openInNewTab: false },
-    { id: "nav-2", label: "About TDD", href: "/about", location: "header", displayOrder: 2, isVisible: true, openInNewTab: false },
-    { id: "nav-3", label: "Research", href: "/research", location: "header", displayOrder: 3, isVisible: true, openInNewTab: false },
-    { id: "nav-4", label: "Geopolitics", href: "/geopolitics", location: "header", displayOrder: 4, isVisible: true, openInNewTab: false },
-    { id: "nav-5", label: "Strategic Affairs", href: "/strategic-affairs", location: "header", displayOrder: 5, isVisible: true, openInNewTab: false },
-    { id: "nav-6", label: "Publications", href: "/publications", location: "header", displayOrder: 6, isVisible: true, openInNewTab: false },
-    { id: "nav-7", label: "Data & Intelligence", href: "/intelligence", location: "header", displayOrder: 7, isVisible: true, openInNewTab: false },
-    { id: "nav-8", label: "Contributors", href: "/contributors", location: "header", displayOrder: 8, isVisible: true, openInNewTab: false },
-    { id: "nav-9", label: "Events", href: "/events", location: "header", displayOrder: 9, isVisible: true, openInNewTab: false },
-    { id: "nav-10", label: "Contact", href: "/contact", location: "header", displayOrder: 10, isVisible: true, openInNewTab: false },
+    { id: "nav-2", label: "Research", href: "/research", location: "header", displayOrder: 2, isVisible: true, openInNewTab: false },
+    { id: "nav-3", label: "Geopolitics", href: "/geopolitics", location: "header", displayOrder: 3, isVisible: true, openInNewTab: false },
+    { id: "nav-4", label: "Strategic Affairs", href: "/strategic-affairs", location: "header", displayOrder: 4, isVisible: true, openInNewTab: false },
+    { id: "nav-5", label: "Publications", href: "/publications", location: "header", displayOrder: 5, isVisible: true, openInNewTab: false },
+    { id: "nav-6", label: "Data & Intelligence", href: "/intelligence", location: "header", displayOrder: 6, isVisible: true, openInNewTab: false },
+    { id: "nav-7", label: "Contributors", href: "/contributors", location: "header", displayOrder: 7, isVisible: true, openInNewTab: false },
+    { id: "nav-8", label: "Events", href: "/events", location: "header", displayOrder: 8, isVisible: true, openInNewTab: false },
+    { id: "nav-9", label: "About TDD", href: "/about", location: "header", displayOrder: 9, isVisible: true, openInNewTab: false },
+    { id: "nav-10", label: "Dispatch Registry", href: "/dispatch-registry", location: "header", displayOrder: 10, isVisible: true, openInNewTab: false },
+    { id: "nav-11", label: "Contact", href: "/contact", location: "header", displayOrder: 11, isVisible: true, openInNewTab: false },
   ];
 
   const siteSettings: SiteSettings = {
     siteTitle: "Thuggee and Dacoity Department",
     siteAbbreviation: "TDD",
-    tagline: "Insight Unveiled.",
+    tagline: "Insight Unveiled",
     heroStatement:
       "Understanding the forces, interests and ideas shaping our world through independent research, rigorous analysis and informed perspectives.",
     institutionalSummary:
@@ -1546,7 +1547,7 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     socialX: "https://x.com",
     socialInstagram: "https://www.instagram.com",
     socialYoutube: "https://www.youtube.com",
-    seoDefaultTitle: "Thuggee and Dacoity Department (TDD) — Insight Unveiled.",
+    seoDefaultTitle: "Thuggee and Dacoity Department (TDD) — Insight Unveiled",
     seoDefaultDescription:
       "An independent intellectual institution dedicated to geopolitical analysis, strategic affairs, security studies, economic developments, technology, history, and global affairs.",
     seoDefaultOgImage: "/og-default.svg",

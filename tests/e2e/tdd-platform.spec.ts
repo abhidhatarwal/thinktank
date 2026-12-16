@@ -9,13 +9,23 @@ async function signInAsSuperAdmin(page: Page) {
 }
 
 test.describe("TDD Institutional Platform — End-to-End Verification", () => {
-  test("Homepage defaults cleanly to Coming Soon, shows tagline once only, and newsletter works", async ({ page }) => {
+  test("Homepage defaults cleanly to Coming Soon, tagline has no full stop, nav order is updated, and Dispatch Registry works", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
 
     await expect(page.getByRole("heading", { name: /THUGGEE AND DACOITY DEPARTMENT/i })).toBeVisible();
-    await expect(page.getByText("Insight Unveiled.", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("Insight Unveiled", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("Insight Unveiled.", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Explore Research" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Discover TDD" })).toBeVisible();
+
+    // No top Subscribe button or homepage newsletter section
+    await expect(page.locator("header").getByRole("link", { name: "Subscribe" })).toHaveCount(0);
+    await expect(page.locator("#newsletter")).toHaveCount(0);
+
+    // Nav ends with About TDD (3rd last), Dispatch Registry (2nd last), Contact (last)
+    const navLabels = await page.locator("header nav ul li a").allInnerTexts();
+    expect(navLabels.slice(-3)).toEqual(["About TDD", "Dispatch Registry", "Contact"]);
 
     // Sections and Coming Soon default state
     await expect(page.getByRole("heading", { name: "Featured Analysis" })).toBeVisible();
@@ -23,15 +33,15 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(page.getByRole("heading", { name: "TDD Perspective" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Research Areas" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Featured Publications" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Stay Informed. Think Independently." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Coming Soon" }).first()).toBeVisible();
 
-    // Tagline is absent on secondary pages and footer
+    // Tagline is absent on secondary pages
     await page.goto("/about");
-    await expect(page.getByText("Insight Unveiled.", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Insight Unveiled", { exact: true })).toHaveCount(0);
 
-    // Newsletter subscription & duplicate check
-    await page.goto("/");
+    // Dispatch Registry page handles subscriptions cleanly
+    await page.goto("/dispatch-registry");
+    await expect(page.getByRole("heading", { name: "Dispatch Registry" })).toBeVisible();
     const nlEmail = `e2e-nl-${Date.now()}@example.org`;
     await page.getByLabel(/Email Address \*/i).fill(nlEmail);
     await page.getByRole("checkbox").check();
@@ -132,7 +142,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     expect(pubAttempt.status()).toBe(403);
   });
 
-  test("Mobile & desktop layout audit: top bar has no RSS Feed, no overlaps, and zero horizontal overflow across routes", async ({ page }) => {
+  test("Mobile & desktop layout audit: top bar has no RSS Feed or Subscribe, no overlaps, and zero horizontal overflow", async ({ page }) => {
     const routes = [
       "/",
       "/about",
@@ -143,9 +153,9 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       "/intelligence",
       "/contributors",
       "/events",
+      "/dispatch-registry",
       "/contact",
       "/search",
-      "/newsletter",
       "/auth/login",
     ];
 
@@ -154,6 +164,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
 
     const header = page.locator("header");
     await expect(header.getByRole("link", { name: "RSS Feed" })).toHaveCount(0);
+    await expect(header.getByRole("link", { name: "Subscribe" })).toHaveCount(0);
 
     const layoutMetrics = await page.evaluate(() => {
       const h = document.querySelector("header");
@@ -161,7 +172,6 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       const logo = h.querySelector('a[aria-label="TDD Home"]')?.getBoundingClientRect();
       const signIn = h.querySelector('a[href="/auth/login"]')?.getBoundingClientRect();
       const searchBtn = h.querySelector('button[aria-label="Open global search"]')?.getBoundingClientRect();
-      const subscribe = h.querySelector('a[href="/newsletter"]')?.getBoundingClientRect();
       const menuBtn = h.querySelector('button[aria-label="Toggle navigation menu"]')?.getBoundingClientRect();
 
       const overlaps = (a?: DOMRect, b?: DOMRect) => {
@@ -173,8 +183,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
         ok:
           !overlaps(logo, signIn) &&
           !overlaps(signIn, searchBtn) &&
-          !overlaps(searchBtn, subscribe) &&
-          !overlaps(subscribe, menuBtn),
+          !overlaps(searchBtn, menuBtn),
       };
     });
     expect(layoutMetrics.ok).toBe(true);
@@ -182,7 +191,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     const menuBtn = page.getByRole("button", { name: "Toggle navigation menu" });
     await expect(menuBtn).toBeVisible();
     await menuBtn.click();
-    await expect(page.getByRole("link", { name: "About TDD" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Dispatch Registry" }).first()).toBeVisible();
     await menuBtn.click();
 
     for (const route of routes) {

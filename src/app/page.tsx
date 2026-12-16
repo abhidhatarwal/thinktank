@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { HeroSection } from "@/components/home/HeroSection";
 import { LatestAnalysisFeed } from "@/components/home/LatestAnalysisFeed";
-import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import { ComingSoonNotice } from "@/components/ui/ComingSoonNotice";
 import {
   getSiteSettings,
@@ -207,16 +206,6 @@ export default async function HomePage() {
               ))}
             </ul>
           )}
-        </section>
-
-        {/* Newsletter */}
-        <section id="newsletter" className="py-9">
-          <div className="border border-[#2C1E12] bg-[#ECE2CC] p-6">
-            <h2 className="mb-4 text-lg font-bold text-[#111111] uppercase">
-              Stay Informed. Think Independently.
-            </h2>
-            <NewsletterForm />
-          </div>
         </section>
       </div>
     </div>

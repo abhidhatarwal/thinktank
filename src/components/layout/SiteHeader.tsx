@@ -76,13 +76,6 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
             <span className="hidden sm:inline">Search</span>
           </button>
 
-          <Link
-            href="/newsletter"
-            className="whitespace-nowrap border border-[#2C1E12] bg-[#2C1E12] px-2.5 py-1.5 text-[11px] font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111] sm:px-3"
-          >
-            Subscribe
-          </Link>
-
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}

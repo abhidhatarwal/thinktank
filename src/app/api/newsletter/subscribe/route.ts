@@ -50,7 +50,7 @@ export async function POST(req: Request) {
     await sendInstitutionalEmail({
       kind: "newsletter_welcome",
       to: sub.email,
-      subject: "Welcome to TDD Briefings — Insight Unveiled.",
+      subject: "Welcome to TDD Briefings — Insight Unveiled",
       previewText: "Your subscription to TDD briefings is now active.",
       heading: "Welcome to TDD Briefings",
       bodyParagraphs: [

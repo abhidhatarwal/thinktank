@@ -24,7 +24,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Thuggee and Dacoity Department (TDD) — Insight Unveiled.</title>
+    <title>Thuggee and Dacoity Department (TDD) — Insight Unveiled</title>
     <link>${baseUrl}</link>
     <description>Independent research, geopolitical analysis, strategic affairs, and global intelligence briefings.</description>
     <language>en</language>

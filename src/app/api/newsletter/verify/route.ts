@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   await sendInstitutionalEmail({
     kind: "newsletter_welcome",
     to: sub.email,
-    subject: "TDD Subscription Confirmed — Insight Unveiled.",
+    subject: "TDD Subscription Confirmed — Insight Unveiled",
     previewText: "Your email is verified and your TDD subscription is active.",
     heading: "Subscription Confirmed",
     bodyParagraphs: [

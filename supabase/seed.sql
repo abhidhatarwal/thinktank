@@ -638,7 +638,7 @@ INSERT INTO public.site_settings (
   'global',
   'Thuggee and Dacoity Department',
   'TDD',
-  'Insight Unveiled.',
+  'Insight Unveiled',
   'Understanding the forces, interests and ideas shaping our world through independent research, rigorous analysis and informed perspectives.',
   'The Thuggee and Dacoity Department (TDD) is an independent intellectual institution dedicated to geopolitical analysis, strategic affairs, security studies, economic developments, technology, history, and global affairs. TDD operates independently and does not represent any government, political party, intelligence agency, or law-enforcement organisation.',
   'An independent research and strategic analysis institution dedicated to evidence-based inquiry across geopolitics, international relations, economics, history, and emerging global affairs.',
@@ -662,13 +662,14 @@ ON CONFLICT (slug) DO NOTHING;
 -- 17. Navigation Items
 INSERT INTO public.navigation_items (label, href, location, display_order, is_visible) VALUES
   ('Home', '/', 'header', 1, TRUE),
-  ('About TDD', '/about', 'header', 2, TRUE),
-  ('Research', '/research', 'header', 3, TRUE),
-  ('Geopolitics', '/geopolitics', 'header', 4, TRUE),
-  ('Strategic Affairs', '/strategic-affairs', 'header', 5, TRUE),
-  ('Publications', '/publications', 'header', 6, TRUE),
-  ('Data & Intelligence', '/intelligence', 'header', 7, TRUE),
-  ('Contributors', '/contributors', 'header', 8, TRUE),
-  ('Events', '/events', 'header', 9, TRUE),
-  ('Contact', '/contact', 'header', 10, TRUE)
+  ('Research', '/research', 'header', 2, TRUE),
+  ('Geopolitics', '/geopolitics', 'header', 3, TRUE),
+  ('Strategic Affairs', '/strategic-affairs', 'header', 4, TRUE),
+  ('Publications', '/publications', 'header', 5, TRUE),
+  ('Data & Intelligence', '/intelligence', 'header', 6, TRUE),
+  ('Contributors', '/contributors', 'header', 7, TRUE),
+  ('Events', '/events', 'header', 8, TRUE),
+  ('About TDD', '/about', 'header', 9, TRUE),
+  ('Dispatch Registry', '/dispatch-registry', 'header', 10, TRUE),
+  ('Contact', '/contact', 'header', 11, TRUE)
 ON CONFLICT DO NOTHING;

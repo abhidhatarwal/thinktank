@@ -37,7 +37,7 @@ export function TddInstitutionalEmail({
         <Container style={{ backgroundColor: "#FFFFFF", border: "1px solid #E2DDD2", maxWidth: "600px", margin: "0 auto" }}>
           <Section style={{ backgroundColor: "#101A2C", padding: "28px 32px", borderBottom: "3px solid #B69A62" }}>
             <Text style={{ color: "#B69A62", fontSize: "11px", letterSpacing: "2.5px", margin: "0 0 6px 0", textTransform: "uppercase" }}>
-              TDD · INSIGHT UNVEILED.
+              TDD · INSIGHT UNVEILED
             </Text>
             <Heading style={{ color: "#FFFFFF", fontFamily: "Georgia, serif", fontSize: "20px", fontWeight: 700, margin: 0 }}>
               Thuggee and Dacoity Department
