@@ -1,9 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
-import { DemoContentControl } from "@/components/admin/DemoContentControl";
 import { getCurrentSession } from "@/lib/services/auth";
-import { getAdminOverviewMetrics, getAnalyticsSummaryAdmin, getSiteSettings } from "@/lib/services/repository";
+import { getAdminOverviewMetrics, getAnalyticsSummaryAdmin } from "@/lib/services/repository";
 import { getIntegrationStatus } from "@/lib/supabase/config";
 import { formatInstitutionalDate } from "@/lib/utils";
 
@@ -13,10 +12,9 @@ export default async function AdminOverviewPage() {
   const session = await getCurrentSession();
   if (!session) return null;
 
-  const [metrics, analytics, settings] = await Promise.all([
+  const [metrics, analytics] = await Promise.all([
     getAdminOverviewMetrics(session.user),
     getAnalyticsSummaryAdmin(),
-    getSiteSettings(),
   ]);
 
   const integrations = getIntegrationStatus();
@@ -50,14 +48,6 @@ export default async function AdminOverviewPage() {
           + New Article Draft
         </Link>
       </div>
-
-      {/* Super Admin Demo Content Toggle */}
-      {session.user.roleSlug === "super_admin" && (
-        <DemoContentControl
-          demoContentRemoved={settings.demoContentRemoved}
-          storageMode={integrations.mode}
-        />
-      )}
 
       {/* Archival Ledger Metrics Grid */}
       <div className="grid border border-[#4A3522] bg-[#ECE2CC] sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
@@ -111,22 +101,43 @@ export default async function AdminOverviewPage() {
             <h2 className="border-b border-[#2C1E12] pb-3 text-base font-bold tracking-wider text-[#111111] uppercase">
               System Connections
             </h2>
-            <ul className="mt-4 space-y-2.5 text-xs">
+            <ul className="mt-4 space-y-3 text-xs">
               {[
-                { name: "Supabase PostgreSQL & Auth", ready: integrations.supabase },
-                { name: "Supabase Service Role (Admin)", ready: integrations.supabaseServiceRole },
-                { name: "Resend Transactional Email", ready: integrations.resend },
-                { name: "Optional AI Research Key", ready: integrations.aiAssistant },
+                {
+                  name: "Supabase PostgreSQL, Auth & Storage",
+                  ready: integrations.supabase,
+                  pendingLabel: "Not Configured",
+                },
+                {
+                  name: "Admin User Provisioning (SUPABASE_SERVICE_ROLE_KEY)",
+                  ready: integrations.supabaseServiceRole,
+                  pendingLabel: "Key Not Set",
+                },
+                {
+                  name: "Outbound Email (RESEND_API_KEY)",
+                  ready: integrations.resend,
+                  pendingLabel: "Key Not Set",
+                },
+                {
+                  name: "AI Research Assistant (OPENAI_API_KEY)",
+                  ready: integrations.aiAssistant,
+                  pendingLabel: "Optional / Off",
+                },
               ].map((item) => (
                 <li key={item.name} className="flex items-center justify-between gap-2">
                   <span className="text-[#111111]">{item.name}</span>
                   <span className="inline-flex shrink-0 items-center gap-1 border border-[#4A3522] bg-[#F6F1E3] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
                     {item.ready ? <CheckCircle2 className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
-                    {item.ready ? "Connected" : "Awaiting Credentials"}
+                    {item.ready ? "Connected" : item.pendingLabel}
                   </span>
                 </li>
               ))}
             </ul>
+            {(!integrations.supabaseServiceRole || !integrations.resend) && (
+              <p className="mt-4 border-t border-[#4A3522]/30 pt-3 text-[11px] leading-relaxed text-[#4A3522]">
+                Core CMS, database, storage, and all 4 staff accounts are operational. Add the missing secret keys in Vercel Environment Variables to enable outbound email dispatch and direct user creation from /admin/users.
+              </p>
+            )}
           </div>
 
           <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">

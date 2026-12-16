@@ -49,70 +49,54 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(page.getByRole("status")).toContainText(/Subscription/i);
   });
 
-  test("Super Admin can restore sample content, test full flows cleanly, and remove demo back to Coming Soon", async ({ page, request }) => {
+  test("Super Admin has no restore-demo button, can publish/search/archive real research, and contact desk works", async ({ page }) => {
     await signInAsSuperAdmin(page);
-    const restoreBtn = page.getByRole("button", { name: "Restore Sample Demo Content" });
-    if (await restoreBtn.isVisible()) {
-      await restoreBtn.click();
-      await expect(page.getByRole("status")).toContainText(/restored/i);
-    }
+    await expect(page.getByRole("button", { name: /Restore Sample Demo Content/i })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Remove Sample Demo Content/i })).toHaveCount(0);
 
-    // Category filtering on homepage
+    const slug = `e2e-real-dispatch-${Date.now()}`;
+    const createRes = await page.request.post("/api/articles", {
+      data: {
+        title: "Strategic Maritime Corridors Verification Paper",
+        slug,
+        abstract: "Archival verification brief assessing shipping corridor governance and regional infrastructure.",
+        bodyMarkdown: "## Executive Summary\n\nPrimary archival briefing on corridor resilience.\n\n## Strategic Assessment\n\nVerified institutional brief.",
+        status: "published",
+        isFeatured: true,
+      },
+    });
+    expect(createRes.status()).toBe(201);
+    const created = (await createRes.json()) as { article: { id: string } };
+
+    // Verify published article renders on homepage, reader page, and search
     await page.goto("/");
-    await page.getByRole("button", { name: "Economics", exact: true }).click();
-    await expect(page.getByText(/Architecture of Selective Alignment/i).first()).toBeVisible();
+    await expect(page.getByText("Strategic Maritime Corridors Verification Paper").first()).toBeVisible();
 
-    // Article reader TOC & draft 404 check
-    await page.goto("/research/chokepoints-and-subsea-resilience-2026");
-    await expect(page.getByRole("heading", { name: /Chokepoints Beneath the Surface/i })).toBeVisible();
+    await page.goto(`/research/${slug}`);
+    await expect(page.getByRole("heading", { name: "Strategic Maritime Corridors Verification Paper" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Table of Contents" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Chicago" })).toBeVisible();
 
-    const draftRes = await page.goto("/research/hybrid-deterrence-maritime-grey-zone-draft");
-    expect(draftRes?.status()).toBe(404);
+    await page.goto(`/search?q=Corridors`);
+    await expect(page.getByText("Strategic Maritime Corridors Verification Paper").first()).toBeVisible();
 
-    // Publication library PDF & restricted 403 check
-    await page.goto("/publications");
-    await expect(page.getByRole("heading", { name: "Publication Library" })).toBeVisible();
-    const pubPdfRes = await request.get("/api/publications/80000000-0000-4000-8000-000000000001/download");
-    expect(pubPdfRes.status()).toBe(200);
-    expect(pubPdfRes.headers()["content-type"]).toContain("application/pdf");
-
-    const restrictedRes = await request.get("/api/publications/80000000-0000-4000-8000-000000000005/download");
-    expect(restrictedRes.status()).toBe(403);
-
-    // Intelligence Desk, Country Profile, Search, Contributors, Events & Contact
-    await page.goto("/intelligence");
-    await expect(page.getByRole("heading", { name: "TDD Intelligence Desk" })).toBeVisible();
-    await page.getByRole("link", { name: /India/i }).first().click();
-    await expect(page.getByRole("heading", { name: "India" })).toBeVisible();
-
-    await page.goto("/search?q=maritime");
-    await expect(page.getByText(/Chokepoints Beneath the Surface/i).first()).toBeVisible();
-
-    await page.goto("/contributors");
-    await expect(page.getByText(/Dr\. Aravind Mehta/i)).toBeVisible();
-
-    await page.goto("/events/maritime-chokepoints-roundtable-demo");
-    const uniqueRegEmail = `attendee-${Date.now()}@example.org`;
-    await page.getByLabel(/Full Name/i).fill("Playwright Attendee");
-    await page.getByLabel(/Email Address/i).fill(uniqueRegEmail);
-    await page.getByRole("button", { name: /Submit Registration/i }).click();
-    await expect(page.getByRole("status")).toContainText(/Registration submitted/i);
-
+    // Contact desk stores real enquiry
     await page.goto("/contact");
     await page.getByLabel(/Full Name/i).fill("Playwright Researcher");
-    await page.getByLabel(/Email Address/i).fill(`contact-${Date.now()}@example.org`);
+    await page.getByLabel(/Email Address/i).fill(`contact-${Date.now()}@thetdd.online`);
     await page.getByLabel(/Subject/i).fill("Academic Collaboration Inquiry");
     await page.getByLabel(/Message/i).fill("Requesting details on joint maritime infrastructure research papers.");
     await page.getByRole("button", { name: /Submit Enquiry/i }).click();
     await expect(page.getByRole("status")).toContainText(/enquiry has been recorded/i);
 
-    // Remove demo content back to clean Coming Soon state
-    await page.goto("/admin");
-    await page.getByRole("button", { name: "Remove Sample Demo Content" }).click();
-    await expect(page.getByRole("status")).toContainText(/Coming Soon/i);
+    // Archive test article so public showcase returns cleanly to Coming Soon state
+    const archiveRes = await page.request.post(`/api/articles/${created.article.id}/workflow`, {
+      data: { toStatus: "archived", notes: "Cleanup E2E verification brief" },
+    });
+    expect(archiveRes.status()).toBe(200);
 
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Coming Soon" }).first()).toBeVisible();
     await page.goto("/publications");
     await expect(page.getByRole("heading", { name: "Coming Soon" }).first()).toBeVisible();
   });

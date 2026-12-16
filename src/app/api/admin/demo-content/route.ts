@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AuthError, requireRole } from "@/lib/services/auth";
-import { removeDemoContent, restoreDemoContent } from "@/lib/services/repository";
+import { removeDemoContent } from "@/lib/services/repository";
 
 const bodySchema = z.object({
-  action: z.enum(["remove_demo", "restore_demo"]),
+  action: z.enum(["remove_demo"]),
 });
 
 export async function POST(req: Request) {
@@ -13,24 +13,15 @@ export async function POST(req: Request) {
     const body = await req.json().catch(() => null);
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid action." }, { status: 400 });
+      return NextResponse.json({ error: "Restoring sample demo content is disabled; archive remains Coming Soon until real research is published." }, { status: 400 });
     }
 
-    if (parsed.data.action === "remove_demo") {
-      const res = await removeDemoContent(session.user);
-      return NextResponse.json({
-        ok: true,
-        demoContentRemoved: true,
-        removedCounts: res.removedCounts,
-        message: "Sample demonstration articles, news, profiles, and events removed. Public pages now display Coming Soon until real content is published.",
-      });
-    }
-
-    await restoreDemoContent(session.user);
+    const res = await removeDemoContent(session.user);
     return NextResponse.json({
       ok: true,
-      demoContentRemoved: false,
-      message: "Sample demonstration content restored.",
+      demoContentRemoved: true,
+      removedCounts: res.removedCounts,
+      message: "Sample demonstration articles, news, profiles, and events removed. Public pages display Coming Soon until real content is published.",
     });
   } catch (err) {
     if (err instanceof AuthError) {
