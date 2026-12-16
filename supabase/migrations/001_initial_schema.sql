@@ -728,7 +728,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   maintenance_mode BOOLEAN NOT NULL DEFAULT FALSE,
   maintenance_message TEXT DEFAULT 'The platform is undergoing scheduled editorial and technical maintenance.',
   newsletter_double_opt_in BOOLEAN NOT NULL DEFAULT TRUE,
-  demo_content_removed BOOLEAN NOT NULL DEFAULT FALSE,
+  demo_content_removed BOOLEAN NOT NULL DEFAULT TRUE,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

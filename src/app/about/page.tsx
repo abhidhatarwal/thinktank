@@ -26,7 +26,7 @@ export default function AboutPage() {
       <EditorialPageHeader
         kicker="About the Institution"
         title="Thuggee and Dacoity Department"
-        description="Insight Unveiled. — An independent intellectual institution dedicated to archival inquiry, critical thinking, geopolitical analysis, strategic affairs, security studies, economics, technology, history, and global affairs."
+        description="An independent intellectual institution dedicated to archival inquiry, critical thinking, geopolitical analysis, strategic affairs, security studies, economics, technology, history, and global affairs."
       />
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-14">

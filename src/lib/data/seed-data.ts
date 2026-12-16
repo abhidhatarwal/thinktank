@@ -84,7 +84,7 @@ export interface LocalStoreData {
   }>;
 }
 
-export function createInitialSeedData(): LocalStoreData {
+export function createInitialSeedData(includeDemoContent = false): LocalStoreData {
   const now = new Date();
   const daysAgo = (d: number) => new Date(now.getTime() - d * 86400_000).toISOString();
   const daysAhead = (d: number) => new Date(now.getTime() + d * 86400_000).toISOString();
@@ -1550,16 +1550,18 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     seoDefaultDescription:
       "An independent intellectual institution dedicated to geopolitical analysis, strategic affairs, security studies, economic developments, technology, history, and global affairs.",
     seoDefaultOgImage: "/og-default.svg",
-    featuredArticleIds: [
-      "70000000-0000-4000-8000-000000000001",
-      "70000000-0000-4000-8000-000000000002",
-      "70000000-0000-4000-8000-000000000003",
-      "70000000-0000-4000-8000-000000000004",
-    ],
+    featuredArticleIds: includeDemoContent
+      ? [
+          "70000000-0000-4000-8000-000000000001",
+          "70000000-0000-4000-8000-000000000002",
+          "70000000-0000-4000-8000-000000000003",
+          "70000000-0000-4000-8000-000000000004",
+        ]
+      : [],
     maintenanceMode: false,
     maintenanceMessage: "The TDD platform is currently undergoing scheduled editorial maintenance.",
     newsletterDoubleOptIn: true,
-    demoContentRemoved: false,
+    demoContentRemoved: !includeDemoContent,
   };
 
   const mediaAssets: MediaAsset[] = [
@@ -1573,19 +1575,19 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     researchAreas,
     articleCategories,
     articleTags,
-    contributors,
-    articles,
+    contributors: includeDemoContent ? contributors : [],
+    articles: includeDemoContent ? articles : [],
     articleVersions: [],
-    editorialReviews,
+    editorialReviews: includeDemoContent ? editorialReviews : [],
     savedArticles: [],
     publicationCategories,
-    publications,
+    publications: includeDemoContent ? publications : [],
     regions,
-    countryProfiles,
-    intelligenceEntries,
-    datasets,
-    timelines,
-    events,
+    countryProfiles: includeDemoContent ? countryProfiles : [],
+    intelligenceEntries: includeDemoContent ? intelligenceEntries : [],
+    datasets: includeDemoContent ? datasets : [],
+    timelines: includeDemoContent ? timelines : [],
+    events: includeDemoContent ? events : [],
     eventRegistrations: [],
     newsletterSubscribers: [],
     newsletterCampaigns: [],

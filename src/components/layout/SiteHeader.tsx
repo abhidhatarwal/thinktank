@@ -36,52 +36,41 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#2C1E12] bg-[#F6F1E3]">
-      {/* Dark brown archival utility bar */}
-      <div className="bg-[#2C1E12] text-[#F6F1E3]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-1.5 text-[10.5px] tracking-wider uppercase sm:px-6">
-          <span className="min-w-0 truncate text-[#E5D9BF]">
-            <span className="sm:hidden">TDD · ARCHIVAL LIBRARY</span>
-            <span className="hidden sm:inline">THUGGEE AND DACOITY · FACTUAL ARCHIVE &amp; LIBRARY</span>
-          </span>
-          <div className="flex shrink-0 items-center">
-            {isStaff ? (
-              <Link
-                href="/admin"
-                className="whitespace-nowrap border border-[#8A7359] px-2 py-0.5 text-[10px] font-bold text-[#F6F1E3] hover:bg-[#F6F1E3] hover:text-[#111111]"
-              >
-                Admin Console
-              </Link>
-            ) : currentUser ? (
-              <Link
-                href="/account"
-                className="whitespace-nowrap border border-[#8A7359] px-2 py-0.5 text-[10px] font-bold text-[#F6F1E3] hover:bg-[#F6F1E3] hover:text-[#111111]"
-              >
-                Account
-              </Link>
-            ) : (
-              <Link
-                href="/auth/login"
-                className="whitespace-nowrap border border-[#8A7359] px-2 py-0.5 text-[10px] font-bold text-[#F6F1E3] hover:bg-[#F6F1E3] hover:text-[#111111]"
-              >
-                Sign In
-              </Link>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Main nameplate row */}
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      {/* Compact library nameplate & actions */}
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
         <Link href="/" className="min-w-0 shrink focus:outline-none" aria-label="TDD Home">
           <TddLogo variant="light" />
         </Link>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {isStaff ? (
+            <Link
+              href="/admin"
+              className="whitespace-nowrap border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+            >
+              Admin Console
+            </Link>
+          ) : currentUser ? (
+            <Link
+              href="/account"
+              className="whitespace-nowrap border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+            >
+              Account
+            </Link>
+          ) : (
+            <Link
+              href="/auth/login"
+              className="whitespace-nowrap border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+            >
+              Sign In
+            </Link>
+          )}
+
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Open global search"
-            className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+            className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Search</span>
@@ -101,12 +90,12 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
             aria-expanded={mobileOpen}
             className="inline-flex items-center justify-center border border-[#4A3522] bg-[#ECE2CC] p-1.5 text-[#111111] lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Simple vintage library navigation ledger */}
+      {/* Navigation row */}
       <nav
         aria-label="Primary Institutional Navigation"
         className="hidden border-t border-[#4A3522]/40 bg-[#ECE2CC] lg:block"
@@ -147,7 +136,7 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
               autoFocus
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search archive catalogue..."
+              placeholder="Search archive..."
               className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-sm text-[#111111] placeholder-[#6E5A46] focus:outline-none"
             />
             <div className="flex gap-2 shrink-0">

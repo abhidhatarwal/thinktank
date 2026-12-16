@@ -99,21 +99,17 @@ export default async function ArticleDetailPage({
       {/* Minimal Vintage Archival Dispatch Sheet Header */}
       <header className="border-b-2 border-[#2C1E12] bg-[#ECE2CC] py-8 sm:py-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-5 border-b border-[#4A3522]/40 pb-2 text-center">
-            <p className="text-[11px] font-bold tracking-[0.26em] text-[#2C1E12] uppercase">
-              THUGGEE AND DACOITY · ARCHIVE RECORD
-            </p>
-            <p className="mt-1 text-[10.5px] font-bold tracking-[0.16em] text-[#4A3522] uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <Link
+              href="/research"
+              className="no-print inline-flex items-center gap-1.5 font-bold tracking-wider text-[#4A3522] uppercase underline underline-offset-4 hover:text-[#111111]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Return to Research
+            </Link>
+            <span className="font-bold tracking-wider text-[#4A3522] uppercase">
               {article.articleType} · {article.categoryName}
-            </p>
+            </span>
           </div>
-
-          <Link
-            href="/research"
-            className="no-print inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#4A3522] uppercase underline underline-offset-4 hover:text-[#111111]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> Return to Research Archive
-          </Link>
 
           <h1 className="mt-4 text-2xl font-bold leading-snug text-[#111111] sm:text-3xl">
             {article.title}

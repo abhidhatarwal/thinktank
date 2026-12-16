@@ -34,14 +34,8 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
 
   return (
     <div className="bg-[#F6F1E3] text-[#111111]">
-      <section className="border-b-2 border-[#111111] bg-[#F6F1E3] py-10 sm:py-12">
+      <section className="border-b-2 border-[#111111] bg-[#ECE2CC] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 text-center">
-            <p className="font-serif-display text-[11px] font-semibold tracking-[0.34em] text-[#111111]/80 uppercase">
-              Thuggee and Dacoity · Regional Dossier
-            </p>
-            <div className="mx-auto mt-2 w-40 border-t border-[#111111]/50" />
-          </div>
           <Link href="/intelligence#regions" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#3B2E22] uppercase hover:text-[#2C1E12]">
             <ArrowLeft className="h-3.5 w-3.5" /> Return to Intelligence Desk
           </Link>

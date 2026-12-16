@@ -1746,7 +1746,7 @@ export async function removeDemoContent(actor: UserProfile): Promise<{ removedCo
 }
 
 export async function restoreDemoContent(actor: UserProfile): Promise<void> {
-  const seed = createInitialSeedData();
+  const seed = createInitialSeedData(true);
 
   mutateLocalStore((store) => {
     const mergeById = <T extends { id: string }>(target: T[], incoming: T[]) => {

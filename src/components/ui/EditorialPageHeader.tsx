@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 interface EditorialPageHeaderProps {
-  kicker: string;
+  kicker?: string;
   title: string;
   description?: string;
   backHref?: string;
@@ -12,7 +12,6 @@ interface EditorialPageHeaderProps {
 }
 
 export function EditorialPageHeader({
-  kicker,
   title,
   description,
   backHref,
@@ -21,13 +20,7 @@ export function EditorialPageHeader({
 }: EditorialPageHeaderProps) {
   return (
     <section className="border-b border-[#2C1E12] bg-[#ECE2CC]">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-        <div className="mb-5 border-b border-[#4A3522]/40 pb-2 text-center">
-          <p className="font-typewriter text-[11px] font-bold tracking-[0.26em] text-[#2C1E12] uppercase">
-            THUGGEE AND DACOITY — ARCHIVAL RECORD
-          </p>
-        </div>
-
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {backHref && backLabel && (
           <Link
             href={backHref}
@@ -38,14 +31,11 @@ export function EditorialPageHeader({
         )}
 
         <div className="border-l-2 border-[#2C1E12] pl-4">
-          <p className="font-typewriter text-[11px] font-bold tracking-[0.18em] text-[#4A3522] uppercase">
-            SECTION · {kicker}
-          </p>
-          <h1 className="font-typewriter mt-1.5 text-2xl font-bold tracking-tight text-[#111111] uppercase sm:text-3xl">
+          <h1 className="font-typewriter text-2xl font-bold tracking-tight text-[#111111] uppercase sm:text-3xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#111111]/85">
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#2C1E12] sm:text-sm">
               {description}
             </p>
           )}

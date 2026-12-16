@@ -15,8 +15,6 @@ import { formatInstitutionalDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-
 export default async function HomePage() {
   const [settings, featuredRes, latestRes, perspectivesRes, categories, researchAreas, publications] =
     await Promise.all([
@@ -34,32 +32,26 @@ export default async function HomePage() {
 
   return (
     <div className="bg-[#F6F1E3] text-[#111111]">
-      {/* Minimal Vintage Library Title Plate */}
       <HeroSection
         title={settings.siteTitle}
         tagline={settings.tagline}
-        statement={settings.heroStatement}
       />
 
       <div className="mx-auto max-w-5xl divide-y divide-[#4A3522]/45 px-4 sm:px-6">
-        {/* Section I: Featured Analysis */}
-        <section className="py-10">
+        {/* Featured Analysis */}
+        <section className="py-9">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
-            <h2 className="text-lg font-bold tracking-wider text-[#111111] uppercase">
-              I. Featured Analysis
+            <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
+              Featured Analysis
             </h2>
             <Link href="/research" className="text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
-              View Full Archive →
+              All Research →
             </Link>
           </div>
 
           {featuredArticles.length === 0 ? (
-            <div className="mt-5">
-              <ComingSoonNotice
-                section="Featured Analysis"
-                heading="Coming Soon"
-                description="Selected analytical monographs and factual dispatches will be listed here upon publication."
-              />
+            <div className="mt-4">
+              <ComingSoonNotice />
             </div>
           ) : (
             <ol className="divide-y divide-[#4A3522]/25">
@@ -92,11 +84,11 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Section II: Latest Intelligence & Analysis */}
-        <section className="py-10">
+        {/* Latest Intelligence & Analysis */}
+        <section className="py-9">
           <div className="mb-4 border-b border-[#2C1E12] pb-2">
-            <h2 className="text-lg font-bold tracking-wider text-[#111111] uppercase">
-              II. Latest Intelligence &amp; Analysis
+            <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
+              Latest Intelligence &amp; Analysis
             </h2>
           </div>
           <LatestAnalysisFeed
@@ -106,11 +98,11 @@ export default async function HomePage() {
           />
         </section>
 
-        {/* Section III: TDD Perspective */}
-        <section className="py-10">
+        {/* TDD Perspective */}
+        <section className="py-9">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
-            <h2 className="text-lg font-bold tracking-wider text-[#111111] uppercase">
-              III. TDD Perspective
+            <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
+              TDD Perspective
             </h2>
             <Link href="/intelligence" className="text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
               Intelligence Desk →
@@ -118,13 +110,8 @@ export default async function HomePage() {
           </div>
 
           {perspectivesRes.items.length === 0 ? (
-            <div className="mt-5">
-              <ComingSoonNotice
-                section="TDD Perspective"
-                heading="Coming Soon"
-                description="Editorial notes and institutional commentary will appear here when published."
-                showSubscribeCta={false}
-              />
+            <div className="mt-4">
+              <ComingSoonNotice />
             </div>
           ) : (
             <ul className="divide-y divide-[#4A3522]/25">
@@ -145,26 +132,26 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Section IV: Research Areas */}
-        <section className="py-10">
+        {/* Research Areas */}
+        <section className="py-9">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
-            <h2 className="text-lg font-bold tracking-wider text-[#111111] uppercase">
-              IV. Research Areas
+            <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
+              Research Areas
             </h2>
             <Link href="/research" className="text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
-              Subject Catalogue →
+              All Areas →
             </Link>
           </div>
 
-          <div className="mt-4 grid gap-x-10 divide-y divide-[#4A3522]/25 md:grid-cols-2">
+          <div className="mt-3 grid gap-x-10 divide-y divide-[#4A3522]/25 md:grid-cols-2">
             {researchAreas.map((area, index) => (
               <Link
                 key={area.id}
                 href={`/research/areas/${area.slug}`}
-                className="flex items-baseline gap-3 py-3 hover:bg-[#ECE2CC] px-2 transition-colors"
+                className="flex items-baseline gap-3 py-2.5 hover:bg-[#ECE2CC] px-2 transition-colors"
               >
-                <span className="w-7 shrink-0 text-xs font-bold text-[#4A3522]">
-                  {ROMAN_NUMERALS[index] ?? `${index + 1}`}.
+                <span className="w-6 shrink-0 text-xs font-bold text-[#4A3522]">
+                  {index + 1}.
                 </span>
                 <span className="text-sm font-bold text-[#111111] hover:underline">
                   {area.name}
@@ -174,11 +161,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Section V: Featured Publications */}
-        <section className="py-10">
+        {/* Featured Publications */}
+        <section className="py-9">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
-            <h2 className="text-lg font-bold tracking-wider text-[#111111] uppercase">
-              V. Featured Publications
+            <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
+              Featured Publications
             </h2>
             <Link href="/publications" className="text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
               Publication Library →
@@ -186,20 +173,16 @@ export default async function HomePage() {
           </div>
 
           {featuredPubs.length === 0 ? (
-            <div className="mt-5">
-              <ComingSoonNotice
-                section="Publication Library"
-                heading="Coming Soon"
-                description="Research papers, policy briefs, monographs, and returns are in preparation."
-              />
+            <div className="mt-4">
+              <ComingSoonNotice />
             </div>
           ) : (
             <ul className="divide-y divide-[#4A3522]/25">
-              {featuredPubs.map((pub, idx) => (
+              {featuredPubs.map((pub) => (
                 <li key={pub.id} className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center">
                   <div className="min-w-0">
                     <p className="text-[11px] font-bold text-[#4A3522] uppercase">
-                      VOL. 0{idx + 1} · {pub.publicationYear} · {pub.categoryName}
+                      {pub.publicationYear} · {pub.categoryName}
                     </p>
                     <Link href={`/publications/${pub.slug}`} className="mt-0.5 block text-sm font-bold text-[#111111] hover:underline">
                       {pub.title}
@@ -226,18 +209,12 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Section VI: Dispatch Registry (Newsletter) */}
-        <section id="newsletter" className="py-10">
-          <div className="border border-[#2C1E12] bg-[#ECE2CC] p-6 sm:p-8">
-            <p className="text-[11px] font-bold tracking-[0.18em] text-[#4A3522] uppercase">
-              Dispatch Registry
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-[#111111] uppercase">
+        {/* Newsletter */}
+        <section id="newsletter" className="py-9">
+          <div className="border border-[#2C1E12] bg-[#ECE2CC] p-6">
+            <h2 className="mb-4 text-lg font-bold text-[#111111] uppercase">
               Stay Informed. Think Independently.
             </h2>
-            <p className="mt-2 mb-5 max-w-2xl text-xs leading-relaxed text-[#2C1E12]">
-              Receive verified archival publications, factual reports, and new entries added to the TDD library.
-            </p>
             <NewsletterForm />
           </div>
         </section>
