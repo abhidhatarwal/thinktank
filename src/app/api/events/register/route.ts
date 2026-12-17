@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, hashIpAddress } from "@/lib/security";
+import { checkRateLimitAsync, hashIpAddress } from "@/lib/security";
 import { sendInstitutionalEmail } from "@/lib/services/email";
 import { registerForEvent } from "@/lib/services/repository";
 import { eventRegistrationSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const rl = checkRateLimit(`event_reg:${hashIpAddress(ip)}`, 10, 60_000);
+  const rl = await checkRateLimitAsync(`event_reg:${hashIpAddress(ip)}`, 10, 60_000);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Rate limit exceeded. Please try again shortly." }, { status: 429 });
   }

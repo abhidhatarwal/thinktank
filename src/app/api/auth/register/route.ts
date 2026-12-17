@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, hashIpAddress } from "@/lib/security";
+import { checkRateLimitAsync, hashIpAddress } from "@/lib/security";
 import { registerSubscriberAccount, SESSION_COOKIE_NAME } from "@/lib/services/auth";
 import { sendInstitutionalEmail } from "@/lib/services/email";
 import { registerSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const rl = checkRateLimit(`register:${hashIpAddress(ip)}`, 10, 60_000);
+  const rl = await checkRateLimitAsync(`register:${hashIpAddress(ip)}`, 10, 60_000);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Too many registration attempts." }, { status: 429 });
   }
@@ -19,7 +19,13 @@ export async function POST(req: Request) {
 
   const created = await registerSubscriberAccount(parsed.data);
   if (!created.success) {
-    return NextResponse.json({ error: created.error }, { status: 409 });
+    return NextResponse.json(
+      {
+        error:
+          "Unable to complete registration with those details. If you already hold an account, sign in or use Forgot Password.",
+      },
+      { status: 400 }
+    );
   }
 
   await sendInstitutionalEmail({

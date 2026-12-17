@@ -3,6 +3,7 @@ import {
   buildCitations,
   canActorAssignRole,
   canTransitionArticleStatus,
+  checkRateLimitAsync,
   escapeCsvCell,
   extractTocFromMarkdown,
   hashPassword,
@@ -110,5 +111,12 @@ describe("Security, RBAC & Editorial Workflow", () => {
 
     expect(sanitizeContentDispositionFilename('../../evil"\r\n.pdf')).toBe("evil___.pdf");
     expect(safeJsonLdStringify({ title: "</script><script>alert(1)" })).not.toContain("</script>");
+  });
+
+  it("enforces checkRateLimitAsync threshold safely in fallback mode", async () => {
+    const key = `unit_rl_test_${Date.now()}`;
+    expect((await checkRateLimitAsync(key, 2, 60_000)).allowed).toBe(true);
+    expect((await checkRateLimitAsync(key, 2, 60_000)).allowed).toBe(true);
+    expect((await checkRateLimitAsync(key, 2, 60_000)).allowed).toBe(false);
   });
 });

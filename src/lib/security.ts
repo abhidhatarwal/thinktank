@@ -119,6 +119,41 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): { 
   return { allowed: true, remaining: limit - timestamps.length };
 }
 
+/**
+ * Distributed PostgreSQL-backed sliding-bucket rate limiter when Supabase service-role
+ * is configured, with automatic fallback to bounded in-memory enforcement.
+ */
+export async function checkRateLimitAsync(
+  key: string,
+  limit: number,
+  windowMs: number
+): Promise<{ allowed: boolean; remaining: number }> {
+  try {
+    const { isServiceRoleConfigured } = await import("./supabase/config");
+    if (isServiceRoleConfigured()) {
+      const { createSupabaseAdminClient } = await import("./supabase/server");
+      const admin = createSupabaseAdminClient();
+      if (admin) {
+        const windowSeconds = Math.max(1, Math.ceil(windowMs / 1000));
+        const { data, error } = await admin.rpc("check_rate_limit_db", {
+          p_key: key,
+          p_limit: limit,
+          p_window_seconds: windowSeconds,
+        });
+        if (!error && typeof data === "boolean") {
+          return {
+            allowed: data,
+            remaining: data ? 1 : 0,
+          };
+        }
+      }
+    }
+  } catch {
+    // Fall back safely to in-memory bounded rate limiting when RPC is unavailable
+  }
+  return checkRateLimit(key, limit, windowMs);
+}
+
 // ----------------------------------------------------------------------------
 // Upload Binary Signatures, Safe Redirects, CSV & JSON-LD Hardening
 // ----------------------------------------------------------------------------

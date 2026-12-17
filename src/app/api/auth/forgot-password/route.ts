@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, hashIpAddress } from "@/lib/security";
+import { checkRateLimitAsync, hashIpAddress } from "@/lib/security";
 import { createPasswordResetToken } from "@/lib/services/auth";
 import { sendInstitutionalEmail } from "@/lib/services/email";
 import { forgotPasswordSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const rl = checkRateLimit(`forgot_pw:${hashIpAddress(ip)}`, 5, 15 * 60_000);
+  const rl = await checkRateLimitAsync(`forgot_pw:${hashIpAddress(ip)}`, 5, 15 * 60_000);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Too many reset requests. Please try again later." }, { status: 429 });
   }

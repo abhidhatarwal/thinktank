@@ -51,7 +51,7 @@ export const newsletterSubscribeSchema = z.object({
   fullName: z.string().trim().max(120).optional().or(z.literal("")),
   researchInterests: z.array(z.string().trim().max(80)).max(10).optional().default([]),
   consentGiven: z.literal(true, {
-    errorMap: () => ({ message: "Explicit consent is required to subscribe." }),
+    error: "Explicit consent is required to subscribe.",
   }),
   website: z.string().max(0).optional(), // honeypot
 });
