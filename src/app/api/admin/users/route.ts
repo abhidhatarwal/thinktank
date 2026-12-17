@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { canActorAssignRole } from "@/lib/rbac";
 import { AuthError, requireRole } from "@/lib/services/auth";
 import { createOrUpdateStaffUser, listUsersAdmin } from "@/lib/services/repository";
 
@@ -15,7 +16,7 @@ const userSchema = z.object({
 
 export async function GET() {
   try {
-    await requireRole("super_admin");
+    await requireRole("admin");
     const users = await listUsersAdmin();
     return NextResponse.json({ users });
   } catch (err) {
@@ -28,12 +29,32 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const session = await requireRole("super_admin");
+    const session = await requireRole("admin");
     const body = await req.json().catch(() => null);
     const parsed = userSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || "Validation failed." }, { status: 400 });
     }
+
+    if (!canActorAssignRole(session.user.roleSlug, parsed.data.roleSlug)) {
+      return NextResponse.json(
+        { error: "Only Super Admins may create or assign Administrator or Super Admin accounts." },
+        { status: 403 }
+      );
+    }
+
+    const existingUsers = await listUsersAdmin();
+    const cleanEmail = parsed.data.email.trim().toLowerCase();
+    const targetUser = existingUsers.find(
+      (u) => (parsed.data.id && u.id === parsed.data.id) || u.email.toLowerCase() === cleanEmail
+    );
+    if (targetUser && !canActorAssignRole(session.user.roleSlug, targetUser.roleSlug)) {
+      return NextResponse.json(
+        { error: "Only Super Admins may modify Administrator or Super Admin accounts." },
+        { status: 403 }
+      );
+    }
+
     const user = await createOrUpdateStaffUser(session.user, {
       ...parsed.data,
       password: parsed.data.password || undefined,
@@ -43,6 +64,9 @@ export async function POST(req: Request) {
     if (err instanceof AuthError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
-    return NextResponse.json({ error: "Unable to save user." }, { status: 500 });
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Unable to save user." },
+      { status: 500 }
+    );
   }
 }

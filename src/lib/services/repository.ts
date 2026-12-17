@@ -3,6 +3,7 @@ import { mutateLocalStore, readLocalStore, saveLocalUpload } from "../data/local
 import { buildAnalyticsSummary, createInitialSeedData } from "../data/seed-data";
 import {
   buildCitations,
+  canActorAssignRole,
   canTransitionArticleStatus,
   estimateReadingTimeMinutes,
   hasMinimumRole,
@@ -1341,6 +1342,9 @@ export async function createOrUpdateStaffUser(
     password?: string;
   }
 ): Promise<UserProfile> {
+  if (!canActorAssignRole(actor.roleSlug, input.roleSlug)) {
+    throw new Error("Only Super Admins may create or assign Administrator or Super Admin accounts.");
+  }
   if (isSupabaseConfigured()) return sb.sbCreateOrUpdateStaffUser(actor, input);
   return mutateLocalStore((store) => {
     const cleanEmail = input.email.trim().toLowerCase();
@@ -1349,6 +1353,9 @@ export async function createOrUpdateStaffUser(
       : store.users.find((u) => u.email.toLowerCase() === cleanEmail);
 
     if (existing) {
+      if (!canActorAssignRole(actor.roleSlug, existing.roleSlug)) {
+        throw new Error("Only Super Admins may modify Administrator or Super Admin accounts.");
+      }
       existing.fullName = input.fullName;
       existing.roleSlug = input.roleSlug;
       existing.title = input.title;

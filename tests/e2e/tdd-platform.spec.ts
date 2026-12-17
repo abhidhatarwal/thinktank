@@ -250,4 +250,44 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       await expect(page.locator("header").getByRole("link", { name: "Admin Console" })).toHaveCount(0);
     }
   });
+
+  test("Administrator can add Author/Editor accounts and is blocked from Admin/SuperAdmin or Audit Logs", async ({ page }) => {
+    await page.context().clearCookies();
+    await page.goto("/auth/login");
+    await page.getByLabel("Email Address").fill("admin@thetdd.online");
+    await page.getByLabel("Password").fill("TDD-Administrator-2026!");
+    await page.getByRole("button", { name: "Sign In" }).click();
+    await expect(page).toHaveURL(/\/admin/);
+
+    // Administrator can open Users & Permissions and add an Author account
+    await page.goto("/admin/users");
+    await expect(page.getByRole("heading", { name: "Users & Permissions" })).toBeVisible();
+    const createAuthorRes = await page.request.post("/api/admin/users", {
+      data: {
+        email: `e2e-author-${Date.now()}@thetdd.online`,
+        fullName: "E2E Added Author",
+        roleSlug: "researcher",
+        title: "Visiting Fellow",
+        isActive: true,
+        password: "TDD-Author-Test-2026!",
+      },
+    });
+    expect(createAuthorRes.status()).toBe(200);
+
+    // Administrator is blocked (403) from creating Admin or Super Admin
+    const createAdminAttempt = await page.request.post("/api/admin/users", {
+      data: {
+        email: `e2e-priv-${Date.now()}@thetdd.online`,
+        fullName: "Escalated Admin",
+        roleSlug: "admin",
+        isActive: true,
+        password: "TDD-Admin-Test-2026!",
+      },
+    });
+    expect(createAdminAttempt.status()).toBe(403);
+
+    // Administrator is redirected away from Security Audit Logs
+    await page.goto("/admin/audit-logs");
+    await expect(page).toHaveURL(/\/admin$/);
+  });
 });

@@ -56,19 +56,19 @@ export default async function IntelligenceDeskPage() {
           <a href="#monitor" className="border border-[#2C1E12] bg-[#2C1E12] px-3 py-1.5 text-white">
             Situation Monitor
           </a>
-          <a href="#countries" className="border border-[#8A7359] bg-white px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#countries" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Country Profiles
           </a>
-          <a href="#regions" className="border border-[#8A7359] bg-white px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#regions" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Regional Hubs
           </a>
-          <a href="#timelines" className="border border-[#8A7359] bg-white px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#timelines" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Timelines
           </a>
-          <a href="#datasets" className="border border-[#8A7359] bg-white px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#datasets" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Data Visualisations
           </a>
-          <a href="#osint" className="border border-[#8A7359] bg-white px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#osint" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             OSINT Research
           </a>
         </div>
@@ -139,7 +139,7 @@ export default async function IntelligenceDeskPage() {
               <Link
                 key={country.id}
                 href={`/intelligence/countries/${country.slug}`}
-                className="group border border-[#8A7359] bg-white p-6 hover:border-[#2C1E12] transition-colors"
+                className="group border border-[#8A7359] bg-[#ECE2CC] p-6 hover:border-[#2C1E12] transition-colors"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-label-meta font-semibold tracking-widest text-[#4A3522] uppercase">
@@ -238,7 +238,7 @@ export default async function IntelligenceDeskPage() {
                 <ComingSoonNotice section="Empirical Datasets" heading="Coming Soon" description="Verified public datasets and comparative visualisations are forthcoming." showSubscribeCta={false} />
               </div>
             ) : datasets.map((ds) => (
-              <div key={ds.id} className="min-w-0 border border-[#8A7359] bg-white p-6">
+              <div key={ds.id} className="min-w-0 border border-[#8A7359] bg-[#ECE2CC] p-6">
                 <div className="flex items-center justify-between text-xs text-[#3B2E22]">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#4A3522] uppercase">
                     <Database className="h-3.5 w-3.5" /> {ds.category}
@@ -292,7 +292,7 @@ export default async function IntelligenceDeskPage() {
                 <ComingSoonNotice section="OSINT Research" heading="Coming Soon" description="Lawful open-source verification briefs are forthcoming." showSubscribeCta={false} />
               </div>
             ) : osintEntries.map((entry) => (
-              <article key={entry.id} className="border border-[#8A7359] bg-white p-6">
+              <article key={entry.id} className="border border-[#8A7359] bg-[#ECE2CC] p-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#2C1E12]">
                     <Eye className="h-3.5 w-3.5 text-[#4A3522]" />

@@ -6,12 +6,12 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const token = searchParams.get("token");
   if (!token) {
-    return NextResponse.redirect(new URL("/newsletter?status=invalid", req.url));
+    return NextResponse.redirect(new URL("/dispatch-registry?status=invalid", req.url));
   }
 
   const sub = await verifyNewsletterToken(token);
   if (!sub) {
-    return NextResponse.redirect(new URL("/newsletter?status=invalid", req.url));
+    return NextResponse.redirect(new URL("/dispatch-registry?status=invalid", req.url));
   }
 
   await sendInstitutionalEmail({
@@ -26,5 +26,5 @@ export async function GET(req: Request) {
     ],
   });
 
-  return NextResponse.redirect(new URL("/newsletter?status=verified", req.url));
+  return NextResponse.redirect(new URL("/dispatch-registry?status=verified", req.url));
 }

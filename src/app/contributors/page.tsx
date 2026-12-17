@@ -41,7 +41,7 @@ export default async function ContributorsPage() {
                       {c.roleTitle}
                     </span>
                     {c.isDemonstration && (
-                      <span className="border border-[#8A7359] bg-white px-2 py-0.5 text-[10px] text-[#3B2E22]">
+                      <span className="border border-[#8A7359] bg-[#ECE2CC] px-2 py-0.5 text-[10px] text-[#3B2E22]">
                         Demonstration
                       </span>
                     )}
@@ -67,7 +67,7 @@ export default async function ContributorsPage() {
                   {c.researchInterests.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {c.researchInterests.slice(0, 3).map((interest) => (
-                        <span key={interest} className="border border-[#8A7359] bg-white px-2 py-0.5 text-[11px] text-[#2C1E12]">
+                        <span key={interest} className="border border-[#8A7359] bg-[#ECE2CC] px-2 py-0.5 text-[11px] text-[#2C1E12]">
                           {interest}
                         </span>
                       ))}

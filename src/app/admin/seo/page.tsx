@@ -35,7 +35,6 @@ export default async function AdminSeoPage() {
         <div className="pt-2 flex flex-wrap gap-4">
           <a href="/sitemap.xml" target="_blank" className="underline font-bold text-[#111111]">Inspect sitemap.xml</a>
           <a href="/robots.txt" target="_blank" className="underline font-bold text-[#111111]">Inspect robots.txt</a>
-          <a href="/rss.xml" target="_blank" className="underline font-bold text-[#111111]">Inspect rss.xml</a>
         </div>
       </div>
 

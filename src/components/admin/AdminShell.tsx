@@ -56,12 +56,12 @@ const ADMIN_NAV: NavDef[] = [
   { label: "Newsletter", href: "/admin/newsletter", minRole: "admin", icon: Mail },
   { label: "Contact Enquiries", href: "/admin/enquiries", minRole: "admin", icon: MessageSquare },
   { label: "Media Library", href: "/admin/media", minRole: "researcher", icon: ImageIcon },
-  { label: "Users & Permissions", href: "/admin/users", minRole: "super_admin", icon: Shield },
+  { label: "Users & Permissions", href: "/admin/users", minRole: "admin", icon: Shield },
   { label: "Website Pages", href: "/admin/pages", minRole: "admin", icon: FileText },
   { label: "Navigation", href: "/admin/navigation", minRole: "admin", icon: Navigation },
   { label: "SEO Management", href: "/admin/seo", minRole: "editor", icon: Search },
   { label: "Analytics", href: "/admin/analytics", minRole: "admin", icon: BarChart3 },
-  { label: "Audit Logs", href: "/admin/audit-logs", minRole: "admin", icon: History },
+  { label: "Audit Logs", href: "/admin/audit-logs", minRole: "super_admin", icon: History },
   { label: "General Settings", href: "/admin/settings", minRole: "admin", icon: Settings },
 ];
 

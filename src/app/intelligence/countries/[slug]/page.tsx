@@ -106,7 +106,7 @@ export default async function CountryProfilePage({ params }: { params: Promise<{
           </div>
 
           {relatedResearch.length > 0 && (
-            <div className="border border-[#8A7359] bg-white p-5">
+            <div className="border border-[#8A7359] bg-[#ECE2CC] p-5">
               <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Related TDD Research</h3>
               <ul className="mt-3 space-y-2.5 text-xs">
                 {relatedResearch.map((a) => (

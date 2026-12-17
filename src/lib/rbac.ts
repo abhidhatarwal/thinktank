@@ -61,6 +61,18 @@ export function canManageSiteAdministration(role: RoleSlug | null | undefined): 
   return hasMinimumRole(role, "admin");
 }
 
+export function canManageEditorialMembers(role: RoleSlug | null | undefined): boolean {
+  return hasMinimumRole(role, "admin");
+}
+
+export function canActorAssignRole(actorRole: RoleSlug, targetRole: RoleSlug): boolean {
+  if (actorRole === "super_admin") return true;
+  if (actorRole === "admin") {
+    return targetRole === "editor" || targetRole === "researcher" || targetRole === "subscriber";
+  }
+  return false;
+}
+
 export function canManageUsersAndAudit(role: RoleSlug | null | undefined): boolean {
   return role === "super_admin";
 }

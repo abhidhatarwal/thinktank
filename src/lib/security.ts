@@ -8,6 +8,8 @@ export {
   canAccessAdminDashboard,
   canApproveOrPublishArticle,
   canManageSiteAdministration,
+  canManageEditorialMembers,
+  canActorAssignRole,
   canManageUsersAndAudit,
   canTransitionArticleStatus,
 } from "./rbac";

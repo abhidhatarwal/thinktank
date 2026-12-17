@@ -107,7 +107,8 @@ export default async function AdminOverviewPage() {
                 { label: "Review Contact Enquiries", href: "/admin/enquiries", minRole: "admin" as const },
                 { label: "Manage Events & Registrations", href: "/admin/events", minRole: "admin" as const },
                 { label: "Dispatch Registry & Campaigns", href: "/admin/newsletter", minRole: "admin" as const },
-                { label: "Manage Staff Accounts & Roles", href: "/admin/users", minRole: "super_admin" as const },
+                { label: "Manage Staff & Editorial Members", href: "/admin/users", minRole: "admin" as const },
+                { label: "Security & Audit Logs", href: "/admin/audit-logs", minRole: "super_admin" as const },
               ]
                 .filter((item) => hasMinimumRole(session.user.roleSlug, item.minRole))
                 .map((item) => (

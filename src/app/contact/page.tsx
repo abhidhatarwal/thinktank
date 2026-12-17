@@ -30,7 +30,7 @@ export default async function ContactPage() {
         </div>
 
         <aside className="lg:col-span-5 space-y-6">
-          <div className="border border-[#8A7359] bg-white p-6">
+          <div className="border border-[#8A7359] bg-[#ECE2CC] p-6">
             <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">Direct Correspondence</h2>
             <div className="mt-4 space-y-3 text-sm text-[#3B2E22]">
               <p className="flex items-center gap-2">

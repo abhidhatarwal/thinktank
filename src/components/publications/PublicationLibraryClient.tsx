@@ -121,7 +121,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
           </p>
         ) : (
           filtered.map((pub) => (
-            <article key={pub.id} className="flex flex-col justify-between border border-[#8A7359] bg-white p-6">
+            <article key={pub.id} className="flex flex-col justify-between border border-[#8A7359] bg-[#ECE2CC] p-6">
               <div>
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-label-meta font-semibold tracking-wider text-[#4A3522] uppercase">

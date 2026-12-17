@@ -103,7 +103,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
             </div>
           )}
 
-          <div className="border border-[#8A7359] bg-white p-5">
+          <div className="border border-[#8A7359] bg-[#ECE2CC] p-5">
             <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">All Regional Hubs</h3>
             <ul className="mt-3 space-y-1.5 text-xs">
               {allRegions.map((r) => (

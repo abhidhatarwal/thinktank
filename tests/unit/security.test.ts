@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildCitations,
+  canActorAssignRole,
   canTransitionArticleStatus,
   extractTocFromMarkdown,
   hashPassword,
@@ -18,6 +19,14 @@ describe("Security, RBAC & Editorial Workflow", () => {
     expect(hasMinimumRole("editor", "researcher")).toBe(true);
     expect(hasMinimumRole("researcher", "editor")).toBe(false);
     expect(hasMinimumRole("subscriber", "researcher")).toBe(false);
+    expect(canActorAssignRole("super_admin", "super_admin")).toBe(true);
+    expect(canActorAssignRole("super_admin", "admin")).toBe(true);
+    expect(canActorAssignRole("admin", "editor")).toBe(true);
+    expect(canActorAssignRole("admin", "researcher")).toBe(true);
+    expect(canActorAssignRole("admin", "subscriber")).toBe(true);
+    expect(canActorAssignRole("admin", "admin")).toBe(false);
+    expect(canActorAssignRole("admin", "super_admin")).toBe(false);
+    expect(canActorAssignRole("editor", "researcher")).toBe(false);
   });
 
   it("prevents researchers from publishing directly while allowing draft submission", () => {

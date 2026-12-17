@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { buildAnalyticsSummary, createInitialSeedData } from "../data/seed-data";
-import { buildCitations, canTransitionArticleStatus, estimateReadingTimeMinutes, hasMinimumRole } from "../security";
+import { buildCitations, canActorAssignRole, canTransitionArticleStatus, estimateReadingTimeMinutes, hasMinimumRole } from "../security";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "../supabase/server";
 import type {
   AnalyticsSummary,
@@ -1997,10 +1997,27 @@ export async function sbCreateOrUpdateStaffUser(
   const admin = createSupabaseAdminClient();
   const cleanEmail = input.email.trim().toLowerCase();
 
+  if (!canActorAssignRole(actor.roleSlug, input.roleSlug)) {
+    throw new Error("Only Super Admins may create or assign Administrator or Super Admin accounts.");
+  }
+
   let targetId = input.id;
   if (!targetId) {
-    const { data: existing } = await db.from("profiles").select("id").eq("email", cleanEmail).maybeSingle();
+    const { data: existing } = await db.from("profiles").select("id, role_slug").eq("email", cleanEmail).maybeSingle();
+    if (existing && !canActorAssignRole(actor.roleSlug, existing.role_slug as RoleSlug)) {
+      throw new Error("Only Super Admins may modify Administrator or Super Admin accounts.");
+    }
     targetId = existing?.id;
+  } else {
+    const { data: existingById } = await db.from("profiles").select("id, role_slug").eq("id", targetId).maybeSingle();
+    if (existingById && !canActorAssignRole(actor.roleSlug, existingById.role_slug as RoleSlug)) {
+      throw new Error("Only Super Admins may modify Administrator or Super Admin accounts.");
+    }
+  }
+
+  if (targetId && admin && input.password) {
+    const { error: pwErr } = await admin.auth.admin.updateUserById(targetId, { password: input.password });
+    if (pwErr) throw new Error(pwErr.message || "Unable to update user password.");
   }
 
   if (!targetId && admin) {

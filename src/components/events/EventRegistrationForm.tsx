@@ -53,7 +53,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
           disabled={disabled}
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          className="mt-1 w-full border border-[#C9C1B2] bg-white px-3 py-2 text-sm"
+          className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-sm"
         />
       </div>
       <div>
@@ -67,7 +67,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
           disabled={disabled}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full border border-[#C9C1B2] bg-white px-3 py-2 text-sm"
+          className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-sm"
         />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -81,7 +81,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
             disabled={disabled}
             value={organisation}
             onChange={(e) => setOrganisation(e.target.value)}
-            className="mt-1 w-full border border-[#C9C1B2] bg-white px-3 py-2 text-sm"
+            className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -94,7 +94,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
             disabled={disabled}
             value={roleTitle}
             onChange={(e) => setRoleTitle(e.target.value)}
-            className="mt-1 w-full border border-[#C9C1B2] bg-white px-3 py-2 text-sm"
+            className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-sm"
           />
         </div>
       </div>
@@ -108,7 +108,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
           disabled={disabled}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="mt-1 w-full border border-[#C9C1B2] bg-white px-3 py-2 text-sm"
+          className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-sm"
         />
       </div>
 
@@ -117,7 +117,7 @@ export function EventRegistrationForm({ eventId, disabled }: { eventId: string; 
           role="status"
           className={`flex items-start gap-2 border p-3 text-xs ${
             feedback.type === "success"
-              ? "border-[#4A3522] bg-white text-[#2C1E12]"
+              ? "border-[#4A3522] bg-[#ECE2CC] text-[#2C1E12]"
               : "border-red-400 bg-red-50 text-red-900"
           }`}
         >

@@ -123,7 +123,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
             <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Areas of Expertise</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {contributor.researchInterests.map((ri) => (
-                <span key={ri} className="border border-[#8A7359] bg-white px-2.5 py-1 text-xs text-[#2C1E12]">
+                <span key={ri} className="border border-[#8A7359] bg-[#ECE2CC] px-2.5 py-1 text-xs text-[#2C1E12]">
                   {ri}
                 </span>
               ))}
