@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { hasMinimumRole } from "@/lib/rbac";
+import { getRoleDisplayName, hasMinimumRole } from "@/lib/rbac";
 import { getCurrentSession } from "@/lib/services/auth";
 import { getAdminOverviewMetrics, getAnalyticsSummaryAdmin } from "@/lib/services/repository";
 import { formatInstitutionalDate } from "@/lib/utils";
@@ -36,7 +36,7 @@ export default async function AdminOverviewPage() {
             Institutional Overview
           </h1>
           <p className="mt-1 text-xs text-[#4A3522]">
-            Signed in as {session.user.fullName} ({session.user.roleSlug.replace("_", " ").toUpperCase()})
+            Signed in as {session.user.fullName} ({getRoleDisplayName(session.user.roleSlug).toUpperCase()})
           </p>
         </div>
         <Link

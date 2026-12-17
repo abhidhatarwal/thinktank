@@ -6,7 +6,7 @@ import { canAccessAdminDashboard } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard",
+  title: "Institutional Portal",
   robots: { index: false, follow: false },
 };
 

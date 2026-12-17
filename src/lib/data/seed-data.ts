@@ -128,8 +128,8 @@ export function createInitialSeedData(includeDemoContent = false): LocalStoreDat
     },
     {
       id: "00000000-0000-4000-8000-000000000003",
-      email: "researcher@thetdd.online",
-      fullName: "Research Fellow (Author Role)",
+      email: "author@thetdd.online",
+      fullName: "TDD Staff Author",
       roleSlug: "researcher",
       title: "Strategic Affairs Fellow",
       isActive: true,

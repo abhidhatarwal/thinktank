@@ -119,7 +119,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     const unauthSettings = await request.patch("/api/admin/settings", { data: { siteTitle: "Hacked" } });
     expect(unauthSettings.status()).toBe(401);
 
-    await page.getByLabel("Email Address").fill("researcher@thetdd.online");
+    await page.getByLabel("Email Address").fill("author@thetdd.online");
     await page.getByLabel("Password").fill("TDD-Researcher-Local-2026!");
     await page.getByRole("button", { name: "Sign In" }).click();
     await expect(page).toHaveURL(/\/admin/);
@@ -208,12 +208,12 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     }
   });
 
-  test("All 4 institutional staff roles access /admin with unified vintage theme and typography", async ({ page }) => {
+  test("All 4 institutional staff roles access /admin with role-specific portal labels and unified vintage theme", async ({ page }) => {
     const staffAccounts = [
-      { email: "superadmin@thetdd.online", pass: "TDD-Admin-Local-2026!", expectedLabel: "SUPER ADMIN", expectedName: "TDD Super Administrator" },
-      { email: "admin@thetdd.online", pass: "TDD-Administrator-2026!", expectedLabel: "ADMIN", expectedName: "TDD Institutional Administrator" },
-      { email: "editor@thetdd.online", pass: "TDD-Editor-Local-2026!", expectedLabel: "EDITOR", expectedName: "Senior Editorial Reviewer" },
-      { email: "researcher@thetdd.online", pass: "TDD-Researcher-Local-2026!", expectedLabel: "RESEARCHER", expectedName: "Research Fellow (Author Role)" },
+      { email: "superadmin@thetdd.online", pass: "TDD-Admin-Local-2026!", expectedLabel: "SUPER ADMIN", expectedPortal: "Super Admin Portal", expectedName: "TDD Super Administrator" },
+      { email: "admin@thetdd.online", pass: "TDD-Administrator-2026!", expectedLabel: "ADMINISTRATOR", expectedPortal: "Admin Portal", expectedName: "TDD Institutional Administrator" },
+      { email: "editor@thetdd.online", pass: "TDD-Editor-Local-2026!", expectedLabel: "EDITOR", expectedPortal: "Editor Portal", expectedName: "Senior Editorial Reviewer" },
+      { email: "author@thetdd.online", pass: "TDD-Researcher-Local-2026!", expectedLabel: "AUTHOR", expectedPortal: "Author Portal", expectedName: "TDD Staff Author" },
     ];
 
     for (const acc of staffAccounts) {
@@ -227,6 +227,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       await expect(page.getByRole("heading", { name: "Institutional Overview" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Operational Actions" })).toBeVisible();
       await expect(page.getByText("System Connections")).toHaveCount(0);
+      await expect(page.getByText(acc.expectedPortal)).toBeVisible();
       await expect(page.getByText(`Signed in as ${acc.expectedName} (${acc.expectedLabel})`)).toBeVisible();
 
       const theme = await page.evaluate(() => {
@@ -242,6 +243,11 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       expect(theme.bg).toBe("rgb(246, 241, 227)");
       expect(theme.font.toLowerCase()).toContain("courier");
       expect(theme.overflow).toBeLessThanOrEqual(0);
+
+      // Verify public top bar shows role-specific portal button instead of Admin Console
+      await page.goto("/");
+      await expect(page.locator("header").getByRole("link", { name: acc.expectedPortal })).toBeVisible();
+      await expect(page.locator("header").getByRole("link", { name: "Admin Console" })).toHaveCount(0);
     }
   });
 });

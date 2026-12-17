@@ -8,6 +8,38 @@ export const ROLE_HIERARCHY: Record<RoleSlug, number> = {
   subscriber: 10,
 };
 
+export function getRoleDisplayName(role: RoleSlug | null | undefined): string {
+  switch (role) {
+    case "super_admin":
+      return "Super Admin";
+    case "admin":
+      return "Administrator";
+    case "editor":
+      return "Editor";
+    case "researcher":
+      return "Author";
+    case "subscriber":
+      return "Subscriber";
+    default:
+      return "Reader";
+  }
+}
+
+export function getRolePortalLabel(role: RoleSlug | null | undefined): string {
+  switch (role) {
+    case "super_admin":
+      return "Super Admin Portal";
+    case "admin":
+      return "Admin Portal";
+    case "editor":
+      return "Editor Portal";
+    case "researcher":
+      return "Author Portal";
+    default:
+      return "Reader Account";
+  }
+}
+
 export function hasMinimumRole(userRole: RoleSlug | null | undefined, requiredRole: RoleSlug): boolean {
   if (!userRole) return false;
   return (ROLE_HIERARCHY[userRole] ?? 0) >= ROLE_HIERARCHY[requiredRole];

@@ -28,7 +28,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { hasMinimumRole } from "@/lib/rbac";
+import { getRoleDisplayName, getRolePortalLabel, hasMinimumRole } from "@/lib/rbac";
 import type { RoleSlug, UserProfile } from "@/lib/types";
 import { SignOutButton } from "../auth/SignOutButton";
 import { TddLogo } from "../ui/TddLogo";
@@ -98,7 +98,7 @@ export function AdminShell({
         <div className="border-b border-[#4A3522]/45 px-4 py-3 text-xs">
           <p className="font-bold text-[#111111] truncate">{user.fullName}</p>
           <p className="font-label-meta mt-0.5 text-[10px] font-bold tracking-widest text-[#4A3522] uppercase">
-            {user.roleSlug.replace("_", " ")}
+            {getRoleDisplayName(user.roleSlug)}
           </p>
         </div>
 
@@ -150,11 +150,11 @@ export function AdminShell({
               <Menu className="h-5 w-5" />
             </button>
             <span className="font-label-meta truncate text-xs font-bold tracking-wider text-[#111111] uppercase">
-              TDD Editorial &amp; Operations Desk
+              TDD Institutional Portal
             </span>
           </div>
           <span className="shrink-0 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#2C1E12]">
-            {user.roleSlug.replace("_", " ")} Portal
+            {getRolePortalLabel(user.roleSlug)}
           </span>
         </header>
 

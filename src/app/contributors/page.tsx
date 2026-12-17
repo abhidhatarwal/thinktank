@@ -7,7 +7,7 @@ import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 import { listContributors } from "@/lib/services/repository";
 
 export const metadata: Metadata = {
-  title: "Contributors & Researchers",
+  title: "Contributors & Authors",
   description: "Directory of TDD fellows, directors, editorial board members, and guest contributors.",
 };
 
@@ -20,7 +20,7 @@ export default async function ContributorsPage() {
     <div className="bg-[#F6F1E3] text-[#111111]">
       <EditorialPageHeader
         kicker="Research Directory"
-        title="Contributors & Researchers"
+        title="Contributors & Authors"
         description="Scholars, fellows, and analysts contributing independent research across TDD programmes."
       />
 

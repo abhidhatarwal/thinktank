@@ -26,11 +26,11 @@ In **Production / Supabase Mode**, initial confirmed accounts for all five RBAC 
 
 | Role | Production Email (Supabase) | Local Fallback Email | Password | Portal / Access Scope |
 | --- | --- | --- | --- | --- |
-| **Super Admin** (`super_admin`) | `superadmin@thetdd.online` | `superadmin@thetdd.online` *(or `LOCAL_ADMIN_EMAIL`)* | `TDD-Admin-Local-2026!` *(or `LOCAL_ADMIN_PASSWORD`)* | `/admin` — Full platform governance, user/role management, audit logs, all CMS & settings |
-| **Administrator** (`admin`) | `admin@thetdd.online` | `admin@thetdd.online` | `TDD-Administrator-2026!` | `/admin` — Content, publications, contributors, events, registrations, newsletter, enquiries, settings |
-| **Editor** (`editor`) | `editor@thetdd.online` | `editor@thetdd.online` | `TDD-Editor-Local-2026!` | `/admin` — Review submissions, approve/schedule/publish articles, taxonomy, intelligence desk, SEO |
-| **Researcher / Author** (`researcher`) | `researcher@thetdd.online` | `researcher@thetdd.online` | `TDD-Researcher-Local-2026!` | `/admin` — Create/edit own drafts, submit for review (blocked from direct publishing) |
-| **Subscriber** (`subscriber`) | `subscriber@thetdd.online` | `subscriber@thetdd.online` | `TDD-Subscriber-2026!` | `/account` — Bookmark articles and manage reader preferences (blocked from `/admin`) |
+| **Super Admin** (`super_admin`) | `superadmin@thetdd.online` | `superadmin@thetdd.online` *(or `LOCAL_ADMIN_EMAIL`)* | `TDD-Admin-Local-2026!` *(or `LOCAL_ADMIN_PASSWORD`)* | `Super Admin Portal` (`/admin`) — Full platform governance, user/role management, audit logs, all CMS & settings |
+| **Administrator** (`admin`) | `admin@thetdd.online` | `admin@thetdd.online` | `TDD-Administrator-2026!` | `Admin Portal` (`/admin`) — Content, publications, contributors, events, registrations, newsletter, enquiries, settings |
+| **Editor** (`editor`) | `editor@thetdd.online` | `editor@thetdd.online` | `TDD-Editor-Local-2026!` | `Editor Portal` (`/admin`) — Review submissions, approve/schedule/publish articles, taxonomy, intelligence desk, SEO |
+| **Author** (`researcher`) | `author@thetdd.online` | `author@thetdd.online` | `TDD-Researcher-Local-2026!` | `Author Portal` (`/admin`) — Create/edit own drafts, submit for review (blocked from direct publishing) |
+| **Subscriber** (`subscriber`) | `subscriber@thetdd.online` | `subscriber@thetdd.online` | `TDD-Subscriber-2026!` | `Reader Account` (`/account`) — Bookmark articles and manage reader preferences (blocked from `/admin`) |
 
 > **Important Security Note**: Change these default verification passwords in Supabase Dashboard (`Authentication -> Users`) and `/auth/reset-password` prior to opening staff accounts externally.
 

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Bookmark, ShieldCheck } from "lucide-react";
+import { getRoleDisplayName, getRolePortalLabel } from "@/lib/rbac";
 import { getCurrentSession } from "@/lib/services/auth";
 import { listPublishedArticles, listSavedArticleIds } from "@/lib/services/repository";
 import { SignOutButton } from "@/components/auth/SignOutButton";
@@ -25,7 +26,7 @@ export default async function AccountPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C1E12] pb-6">
           <div>
             <p className="text-xs font-bold tracking-widest text-[#4A3522] uppercase">
-              Account · {session.user.roleSlug.replace("_", " ")}
+              Account · {getRoleDisplayName(session.user.roleSlug)}
             </p>
             <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#111111]">
               {session.user.fullName}
@@ -38,7 +39,7 @@ export default async function AccountPage() {
                 href="/admin"
                 className="inline-flex items-center gap-1.5 border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold text-[#F6F1E3] uppercase hover:bg-[#111111]"
               >
-                <ShieldCheck className="h-3.5 w-3.5" /> Admin Dashboard
+                <ShieldCheck className="h-3.5 w-3.5" /> {getRolePortalLabel(session.user.roleSlug)}
               </Link>
             )}
             <SignOutButton />

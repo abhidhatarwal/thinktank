@@ -10,7 +10,7 @@ INSERT INTO public.roles (id, slug, name, description, hierarchy_level) VALUES
   ('10000000-0000-4000-8000-000000000001', 'super_admin', 'Super Admin', 'Complete platform control, security, roles, settings, and audit logs.', 100),
   ('10000000-0000-4000-8000-000000000002', 'admin', 'Administrator', 'Manage website content, contributors, publications, events, enquiries, and newsletter.', 80),
   ('10000000-0000-4000-8000-000000000003', 'editor', 'Editor', 'Create, edit, review, approve, and schedule research articles.', 60),
-  ('10000000-0000-4000-8000-000000000004', 'researcher', 'Researcher / Author', 'Create and submit draft research articles and manage own submissions.', 40),
+  ('10000000-0000-4000-8000-000000000004', 'researcher', 'Author', 'Create and submit draft research articles and manage own submissions.', 40),
   ('10000000-0000-4000-8000-000000000005', 'subscriber', 'Subscriber', 'Public reader with bookmarking and newsletter preference access.', 10)
 ON CONFLICT (slug) DO NOTHING;
 

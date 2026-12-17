@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
+import { getRolePortalLabel } from "@/lib/rbac";
 import type { NavigationItem, ResearchArea, UserProfile } from "@/lib/types";
 import { TddLogo } from "../ui/TddLogo";
 
@@ -48,7 +49,7 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
               href="/admin"
               className="whitespace-nowrap border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
             >
-              Admin Console
+              {getRolePortalLabel(currentUser.roleSlug)}
             </Link>
           ) : currentUser ? (
             <Link

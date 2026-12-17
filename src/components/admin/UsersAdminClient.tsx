@@ -63,7 +63,7 @@ export function UsersAdminClient({ users }: { users: UserProfile[] }) {
           <option value="super_admin">Super Admin</option>
           <option value="admin">Administrator</option>
           <option value="editor">Editor</option>
-          <option value="researcher">Researcher / Author</option>
+          <option value="researcher">Author</option>
           <option value="subscriber">Subscriber</option>
         </select>
         <input placeholder="Title / Desk" value={title} onChange={(e) => setTitle(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
@@ -87,7 +87,7 @@ export function UsersAdminClient({ users }: { users: UserProfile[] }) {
               <option value="super_admin">Super Admin</option>
               <option value="admin">Administrator</option>
               <option value="editor">Editor</option>
-              <option value="researcher">Researcher</option>
+              <option value="researcher">Author</option>
               <option value="subscriber">Subscriber</option>
             </select>
           </div>
