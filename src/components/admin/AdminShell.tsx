@@ -67,11 +67,10 @@ const ADMIN_NAV: NavDef[] = [
 
 export function AdminShell({
   user,
-  mode,
   children,
 }: {
   user: UserProfile;
-  mode: "supabase" | "local_store";
+  mode?: "supabase" | "local_store";
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -89,7 +88,7 @@ export function AdminShell({
       >
         <div className="flex items-center justify-between border-b border-[#4A3522]/45 px-4 py-4">
           <Link href="/admin">
-            <TddLogo variant="dark" compact />
+            <TddLogo variant="light" compact />
           </Link>
           <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden text-[#2C1E12]">
             <X className="h-5 w-5" />
@@ -97,7 +96,7 @@ export function AdminShell({
         </div>
 
         <div className="border-b border-[#4A3522]/45 px-4 py-3 text-xs">
-          <p className="font-semibold text-white truncate">{user.fullName}</p>
+          <p className="font-bold text-[#111111] truncate">{user.fullName}</p>
           <p className="font-label-meta mt-0.5 text-[10px] font-bold tracking-widest text-[#4A3522] uppercase">
             {user.roleSlug.replace("_", " ")}
           </p>
@@ -151,11 +150,11 @@ export function AdminShell({
               <Menu className="h-5 w-5" />
             </button>
             <span className="font-label-meta truncate text-xs font-bold tracking-wider text-[#111111] uppercase">
-              TDD Archive &amp; Governance
+              TDD Editorial &amp; Operations Desk
             </span>
           </div>
           <span className="shrink-0 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#2C1E12]">
-            {mode === "supabase" ? "Supabase Connected" : "Local Mode"}
+            {user.roleSlug.replace("_", " ")} Portal
           </span>
         </header>
 

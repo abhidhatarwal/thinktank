@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, FilePlus, Save, Send, Sparkles, Upload } from "lucide-react";
+import { Eye, FilePlus, Save, Send, Upload } from "lucide-react";
 import { canApproveOrPublishArticle } from "@/lib/rbac";
 import type {
   Article,
@@ -97,24 +97,6 @@ export function ArticleEditorClient({
     } else {
       const err = (await res.json()) as { error?: string };
       setFeedback({ ok: false, msg: err.error || "Upload failed." });
-    }
-  };
-
-  const handleAiSummary = async () => {
-    const res = await fetch("/api/ai/assistant", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "summarize", title, bodyMarkdown }),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as { summary: string; aiGenerated: boolean };
-      setAbstract(data.summary);
-      setFeedback({
-        ok: true,
-        msg: data.aiGenerated
-          ? "AI draft abstract generated. Human editorial review required before publication."
-          : "Draft abstract extracted from manuscript text (no external AI key configured).",
-      });
     }
   };
 
@@ -286,18 +268,9 @@ export function ArticleEditorClient({
           </div>
 
           <div>
-            <div className="flex items-center justify-between">
-              <label htmlFor="art-abstract" className="block text-xs font-semibold uppercase text-[#111111]">
-                Abstract / Executive Summary *
-              </label>
-              <button
-                type="button"
-                onClick={handleAiSummary}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4A3522] hover:text-[#111111]"
-              >
-                <Sparkles className="h-3 w-3" /> Generate Draft Summary
-              </button>
-            </div>
+            <label htmlFor="art-abstract" className="block text-xs font-semibold uppercase text-[#111111]">
+              Abstract / Executive Summary *
+            </label>
             <textarea
               id="art-abstract"
               rows={3}

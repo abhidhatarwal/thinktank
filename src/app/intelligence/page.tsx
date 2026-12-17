@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Database, Eye, Globe2, ShieldAlert } from "lucide-react";
 import { DatasetChart } from "@/components/intelligence/DatasetChart";
-import { ResearchAssistantWidget } from "@/components/intelligence/ResearchAssistantWidget";
 import { ComingSoonNotice } from "@/components/ui/ComingSoonNotice";
 import { EditorialPageHeader } from "@/components/ui/EditorialPageHeader";
 import {
@@ -76,9 +75,6 @@ export default async function IntelligenceDeskPage() {
       </EditorialPageHeader>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-16">
-        {/* Research Archive Assistant */}
-        <ResearchAssistantWidget />
-
         {/* A. Global Situation Monitor */}
         <section id="monitor">
           <div className="border-b border-[#2C1E12] pb-3">

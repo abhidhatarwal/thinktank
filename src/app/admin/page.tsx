@@ -1,9 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { hasMinimumRole } from "@/lib/rbac";
 import { getCurrentSession } from "@/lib/services/auth";
 import { getAdminOverviewMetrics, getAnalyticsSummaryAdmin } from "@/lib/services/repository";
-import { getIntegrationStatus } from "@/lib/supabase/config";
 import { formatInstitutionalDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -16,8 +16,6 @@ export default async function AdminOverviewPage() {
     getAdminOverviewMetrics(session.user),
     getAnalyticsSummaryAdmin(),
   ]);
-
-  const integrations = getIntegrationStatus();
 
   const cards = [
     { label: "Published Articles", value: metrics.publishedArticles, href: "/admin/articles" },
@@ -95,49 +93,35 @@ export default async function AdminOverviewPage() {
           )}
         </div>
 
-        {/* System & Integration Readiness + Activity */}
+        {/* Operational Desk Actions & Activity */}
         <div className="lg:col-span-5 space-y-6">
           <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
             <h2 className="border-b border-[#2C1E12] pb-3 text-base font-bold tracking-wider text-[#111111] uppercase">
-              System Connections
+              Operational Actions
             </h2>
-            <ul className="mt-4 space-y-3 text-xs">
+            <ul className="mt-4 divide-y divide-[#4A3522]/25 text-xs">
               {[
-                {
-                  name: "Supabase PostgreSQL, Auth & Storage",
-                  ready: integrations.supabase,
-                  pendingLabel: "Not Configured",
-                },
-                {
-                  name: "Admin User Provisioning (SUPABASE_SERVICE_ROLE_KEY)",
-                  ready: integrations.supabaseServiceRole,
-                  pendingLabel: "Key Not Set",
-                },
-                {
-                  name: "Outbound Email (RESEND_API_KEY)",
-                  ready: integrations.resend,
-                  pendingLabel: "Key Not Set",
-                },
-                {
-                  name: "AI Research Assistant (OPENAI_API_KEY)",
-                  ready: integrations.aiAssistant,
-                  pendingLabel: "Optional / Off",
-                },
-              ].map((item) => (
-                <li key={item.name} className="flex items-center justify-between gap-2">
-                  <span className="text-[#111111]">{item.name}</span>
-                  <span className="inline-flex shrink-0 items-center gap-1 border border-[#4A3522] bg-[#F6F1E3] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
-                    {item.ready ? <CheckCircle2 className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
-                    {item.ready ? "Connected" : item.pendingLabel}
-                  </span>
-                </li>
-              ))}
+                { label: "Write or Edit Research Articles", href: "/admin/articles", minRole: "researcher" as const },
+                { label: "Editorial Review Queue", href: "/admin/reviews", minRole: "researcher" as const },
+                { label: "Upload & Manage Publications", href: "/admin/publications", minRole: "admin" as const },
+                { label: "Review Contact Enquiries", href: "/admin/enquiries", minRole: "admin" as const },
+                { label: "Manage Events & Registrations", href: "/admin/events", minRole: "admin" as const },
+                { label: "Dispatch Registry & Campaigns", href: "/admin/newsletter", minRole: "admin" as const },
+                { label: "Manage Staff Accounts & Roles", href: "/admin/users", minRole: "super_admin" as const },
+              ]
+                .filter((item) => hasMinimumRole(session.user.roleSlug, item.minRole))
+                .map((item) => (
+                  <li key={item.href} className="py-2.5">
+                    <Link
+                      href={item.href}
+                      className="flex items-center justify-between font-bold text-[#111111] hover:underline"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#4A3522]" />
+                    </Link>
+                  </li>
+                ))}
             </ul>
-            {(!integrations.supabaseServiceRole || !integrations.resend) && (
-              <p className="mt-4 border-t border-[#4A3522]/30 pt-3 text-[11px] leading-relaxed text-[#4A3522]">
-                Core CMS, database, storage, and all 4 staff accounts are operational. Add the missing secret keys in Vercel Environment Variables to enable outbound email dispatch and direct user creation from /admin/users.
-              </p>
-            )}
           </div>
 
           <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">

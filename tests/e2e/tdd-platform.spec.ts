@@ -215,6 +215,8 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       await page.getByRole("button", { name: "Sign In" }).click();
       await expect(page).toHaveURL(/\/admin/);
       await expect(page.getByRole("heading", { name: "Institutional Overview" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Operational Actions" })).toBeVisible();
+      await expect(page.getByText("System Connections")).toHaveCount(0);
       await expect(page.getByText(`Signed in as ${acc.expectedName} (${acc.expectedLabel})`)).toBeVisible();
 
       const theme = await page.evaluate(() => {
