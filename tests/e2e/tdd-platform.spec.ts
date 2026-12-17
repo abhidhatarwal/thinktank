@@ -23,9 +23,18 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(page.locator("header").getByRole("link", { name: "Subscribe" })).toHaveCount(0);
     await expect(page.locator("#newsletter")).toHaveCount(0);
 
-    // Nav ends with About TDD (3rd last), Dispatch Registry (2nd last), Contact (last)
+    // Top nav excludes Dispatch Registry and Contact (they remain in the footer) and ends with About TDD
     const navLabels = await page.locator("header nav ul li a").allInnerTexts();
-    expect(navLabels.slice(-3)).toEqual(["About TDD", "Dispatch Registry", "Contact"]);
+    expect(navLabels).not.toContain("Dispatch Registry");
+    expect(navLabels).not.toContain("Contact");
+    expect(navLabels.slice(-1)).toEqual(["About TDD"]);
+
+    // Footer includes Dispatch Registry, Contact, and Editorial Policy once (no Editorial Portal duplicate)
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: "Dispatch Registry" })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Contact", exact: true })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Editorial Policy" })).toHaveCount(1);
+    await expect(footer.getByRole("link", { name: "Editorial Portal" })).toHaveCount(0);
 
     // Sections and Coming Soon default state
     await expect(page.getByRole("heading", { name: "Featured Analysis" })).toBeVisible();
@@ -175,7 +184,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     const menuBtn = page.getByRole("button", { name: "Toggle navigation menu" });
     await expect(menuBtn).toBeVisible();
     await menuBtn.click();
-    await expect(page.getByRole("link", { name: "Dispatch Registry" }).first()).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: "About TDD" }).first()).toBeVisible();
     await menuBtn.click();
 
     for (const route of routes) {

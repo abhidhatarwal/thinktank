@@ -59,10 +59,9 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-xs text-[#F6F1E3]">
               <li><Link href="/about" className="hover:underline">About TDD</Link></li>
-              <li><Link href="/contact" className="hover:underline">Contact</Link></li>
               <li><Link href="/dispatch-registry" className="hover:underline">Dispatch Registry</Link></li>
+              <li><Link href="/contact" className="hover:underline">Contact</Link></li>
               <li><Link href="/editorial-policy" className="hover:underline">Editorial Policy</Link></li>
-              <li><Link href="/admin" className="hover:underline">Editorial Portal</Link></li>
             </ul>
           </div>
         </div>

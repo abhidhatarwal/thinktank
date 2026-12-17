@@ -1523,8 +1523,6 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     { id: "nav-7", label: "Contributors", href: "/contributors", location: "header", displayOrder: 7, isVisible: true, openInNewTab: false },
     { id: "nav-8", label: "Events", href: "/events", location: "header", displayOrder: 8, isVisible: true, openInNewTab: false },
     { id: "nav-9", label: "About TDD", href: "/about", location: "header", displayOrder: 9, isVisible: true, openInNewTab: false },
-    { id: "nav-10", label: "Dispatch Registry", href: "/dispatch-registry", location: "header", displayOrder: 10, isVisible: true, openInNewTab: false },
-    { id: "nav-11", label: "Contact", href: "/contact", location: "header", displayOrder: 11, isVisible: true, openInNewTab: false },
   ];
 
   const siteSettings: SiteSettings = {

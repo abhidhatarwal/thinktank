@@ -669,7 +669,5 @@ INSERT INTO public.navigation_items (label, href, location, display_order, is_vi
   ('Data & Intelligence', '/intelligence', 'header', 6, TRUE),
   ('Contributors', '/contributors', 'header', 7, TRUE),
   ('Events', '/events', 'header', 8, TRUE),
-  ('About TDD', '/about', 'header', 9, TRUE),
-  ('Dispatch Registry', '/dispatch-registry', 'header', 10, TRUE),
-  ('Contact', '/contact', 'header', 11, TRUE)
+  ('About TDD', '/about', 'header', 9, TRUE)
 ON CONFLICT DO NOTHING;
