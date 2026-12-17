@@ -14,7 +14,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Identity */}
           <div>
-            <TddLogo variant="dark" compact />
+            <TddLogo variant="dark" compact src={settings.logoDarkUrl} />
             <p className="mt-3 text-xs text-[#CFC0A3]">
               {settings.siteTitle}
             </p>

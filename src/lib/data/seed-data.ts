@@ -1538,9 +1538,9 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     contactEmail: "contact@thetdd.online",
     pressEmail: "media@thetdd.online",
     locationLabel: "Independent International Research Desk",
-    logoLightUrl: "/logo-light.svg",
-    logoDarkUrl: "/logo-dark.svg",
-    faviconUrl: "/icon.svg",
+    logoLightUrl: "/tdd-mark.png",
+    logoDarkUrl: "/tdd-mark.png",
+    faviconUrl: "/icon.png",
     socialLinkedin: "https://www.linkedin.com",
     socialX: "https://x.com",
     socialInstagram: "https://www.instagram.com",
@@ -1548,7 +1548,7 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     seoDefaultTitle: "Thuggee and Dacoity Department (TDD) — Insight Unveiled",
     seoDefaultDescription:
       "An independent intellectual institution dedicated to geopolitical analysis, strategic affairs, security studies, economic developments, technology, history, and global affairs.",
-    seoDefaultOgImage: "/og-default.svg",
+    seoDefaultOgImage: "/tdd-logo.jpg",
     featuredArticleIds: includeDemoContent
       ? [
           "70000000-0000-4000-8000-000000000001",

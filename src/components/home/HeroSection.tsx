@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from "react";
 import Link from "next/link";
 import type { Article } from "@/lib/types";
@@ -17,6 +18,14 @@ export function HeroSection({
   return (
     <section className="border-b-2 border-[#2C1E12] bg-[#ECE2CC] px-4 py-10 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-4xl text-center">
+        <img
+          src="/tdd-mark.png"
+          alt="Thuggee and Dacoity Department Emblem"
+          width={88}
+          height={68}
+          className="mx-auto mb-4 h-[68px] w-[88px] border border-[#2C1E12]/70 object-cover"
+        />
+
         <h1 className="text-2xl font-bold tracking-[0.06em] text-[#111111] uppercase sm:text-4xl">
           {title}
         </h1>
