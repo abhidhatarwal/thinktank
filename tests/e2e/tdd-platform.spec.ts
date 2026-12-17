@@ -35,6 +35,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(footer.getByRole("link", { name: "Contact", exact: true })).toBeVisible();
     await expect(footer.getByRole("link", { name: "Editorial Policy" })).toHaveCount(1);
     await expect(footer.getByRole("link", { name: "Editorial Portal" })).toHaveCount(0);
+    await expect(footer.getByRole("link", { name: "RSS Feed" })).toHaveCount(0);
 
     // Sections and Coming Soon default state
     await expect(page.getByRole("heading", { name: "Featured Analysis" })).toBeVisible();

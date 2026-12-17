@@ -48,7 +48,6 @@ export function SiteFooter({ settings }: SiteFooterProps) {
               <li><Link href="/contributors" className="hover:underline">Contributors</Link></li>
               <li><Link href="/events" className="hover:underline">Events &amp; Dialogues</Link></li>
               <li><Link href="/search" className="hover:underline">Search Archive</Link></li>
-              <li><Link href="/rss.xml" className="hover:underline">RSS Feed</Link></li>
             </ul>
           </div>
 
