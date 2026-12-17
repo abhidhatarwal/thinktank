@@ -71,6 +71,9 @@ describe("Security, RBAC & Editorial Workflow", () => {
     const html = renderSafeMarkdownHtml(md);
     expect(html).not.toContain("<script>");
     expect(html).toContain('<h2 id="first-heading">First Heading</h2>');
+
+    const numbered = renderSafeMarkdownHtml("8. Availability of Services\n\n9. Limitation of Liability");
+    expect(numbered).toContain('<ol start="8">');
   });
 
   it("builds APA, Chicago, and MLA citations", () => {

@@ -94,7 +94,8 @@ body {
 
 .tdd-prose ul,
 .tdd-prose ol {
-  margin: 1rem 0 1.4rem 1.75rem;
+  margin: 0.75rem 0 1.4rem 1.5rem;
+  padding-left: 0.75rem;
 }
 
 .tdd-prose ul {
@@ -106,7 +107,8 @@ body {
 }
 
 .tdd-prose li {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
 }
 
 .tdd-prose hr {

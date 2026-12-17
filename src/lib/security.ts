@@ -258,6 +258,7 @@ export function renderSafeMarkdownHtml(markdown: string): string {
     allowedAttributes: {
       a: ["href", "title", "target", "rel"],
       img: ["src", "alt", "title", "width", "height"],
+      ol: ["start", "type", "reversed"],
       h2: ["id"],
       h3: ["id"],
       th: ["align"],
