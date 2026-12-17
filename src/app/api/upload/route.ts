@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { verifyUploadedBinarySignature } from "@/lib/security";
 import { AuthError, requireRole } from "@/lib/services/auth";
 import { saveUploadedMediaAsset } from "@/lib/services/repository";
 
@@ -7,7 +8,6 @@ const ALLOWED_MIME_TYPES = new Set([
   "image/png",
   "image/jpeg",
   "image/webp",
-  "image/svg+xml",
 ]);
 
 const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB limit for server upload safety
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     }
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: `Unsupported file type (${file.type}). Allowed: PDF, PNG, JPEG, WEBP, SVG.` },
+        { error: `Unsupported file type (${file.type}). Allowed: PDF, PNG, JPEG, WEBP.` },
         { status: 400 }
       );
     }
@@ -33,11 +33,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "File exceeds maximum 4 MB upload limit." }, { status: 400 });
     }
 
-    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(await file.arrayBuffer());
+    if (!verifyUploadedBinarySignature(file.type, buffer)) {
+      return NextResponse.json(
+        { error: "File contents do not match the declared file type." },
+        { status: 400 }
+      );
+    }
+
     const asset = await saveUploadedMediaAsset(session.user, {
       fileName: file.name,
       mimeType: file.type,
-      buffer: Buffer.from(arrayBuffer),
+      buffer,
       altText,
       isPrivate,
     });

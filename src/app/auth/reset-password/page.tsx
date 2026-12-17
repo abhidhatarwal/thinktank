@@ -7,6 +7,8 @@ import { useSearchParams } from "next/navigation";
 function ResetPasswordInner() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || "";
+  const code = searchParams.get("code") || "";
+  const tokenHash = searchParams.get("token_hash") || "";
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -15,7 +17,7 @@ function ResetPasswordInner() {
     const res = await fetch("/api/auth/reset-password", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, password }),
+      body: JSON.stringify({ token: token || undefined, code: code || undefined, tokenHash: tokenHash || undefined, password }),
     });
     const data = (await res.json()) as { error?: string };
     if (!res.ok) {

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildDemonstrationPdfBuffer, readLocalUpload } from "@/lib/data/local-store";
-import { hasMinimumRole } from "@/lib/security";
+import { hasMinimumRole, sanitizeContentDispositionFilename } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
 import { getPublicationById, recordPublicationDownload } from "@/lib/services/repository";
 import { sbDownloadStorageFile } from "@/lib/services/supabase-repository";
@@ -44,11 +44,14 @@ export async function GET(_req: Request, context: { params: Promise<{ id: string
     });
   }
 
+  const safePdfName = sanitizeContentDispositionFilename(`${pub.slug}.pdf`);
+
   return new NextResponse(new Uint8Array(pdfBuffer), {
     status: 200,
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${pub.slug}.pdf"`,
+      "Content-Disposition": `attachment; filename="${safePdfName}"`,
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "private, no-store",
     },
   });

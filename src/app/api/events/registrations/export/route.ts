@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { escapeCsvCell } from "@/lib/security";
 import { AuthError, requireRole } from "@/lib/services/auth";
 import { listEventRegistrationsAdmin } from "@/lib/services/repository";
 
@@ -8,11 +9,10 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const eventId = searchParams.get("eventId") || undefined;
     const rows = await listEventRegistrationsAdmin(eventId);
-    const escape = (v: string | null | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const header = "Registration ID,Event,Full Name,Email,Organisation,Role,Approval Status,Registered At";
     const lines = rows.map((r) =>
       [r.id, r.eventTitle, r.fullName, r.email, r.organisation, r.roleTitle, r.approvalStatus, r.registeredAt]
-        .map(escape)
+        .map(escapeCsvCell)
         .join(",")
     );
     const csv = [header, ...lines].join("\n");
@@ -21,6 +21,8 @@ export async function GET(req: Request) {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": 'attachment; filename="tdd-event-registrations.csv"',
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "private, no-store",
       },
     });
   } catch (err) {

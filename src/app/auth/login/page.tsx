@@ -4,6 +4,7 @@ import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Lock } from "lucide-react";
+import { sanitizeInternalRedirectPath } from "@/lib/url-safety";
 
 function LoginFormInner() {
   const searchParams = useSearchParams();
@@ -30,12 +31,10 @@ function LoginFormInner() {
         return;
       }
 
-      const destination =
-        redirectTarget && redirectTarget.startsWith("/")
-          ? redirectTarget
-          : data.user.roleSlug === "subscriber"
-          ? "/account"
-          : "/admin";
+      const fallback = data.user.roleSlug === "subscriber" ? "/account" : "/admin";
+      const destination = redirectTarget
+        ? sanitizeInternalRedirectPath(redirectTarget, fallback)
+        : fallback;
       window.location.assign(destination);
     } catch {
       setError("Network error during authentication.");

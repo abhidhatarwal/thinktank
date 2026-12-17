@@ -4,6 +4,7 @@ import "./globals.css";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { safeJsonLdStringify } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
 import { getNavigationItems, getSiteSettings, listResearchAreas } from "@/lib/services/repository";
 
@@ -97,7 +98,7 @@ export default async function RootLayout({
       <body className="min-h-screen flex flex-col bg-[#E5D9BF] text-[#111111]">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(orgSchema) }}
         />
         <SiteHeader
           navItems={navItems}

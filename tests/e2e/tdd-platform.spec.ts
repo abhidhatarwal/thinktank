@@ -290,4 +290,45 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await page.goto("/admin/audit-logs");
     await expect(page).toHaveURL(/\/admin$/);
   });
+
+  test("Security hardening: rejects SVG/spoofed uploads, blocks //evil.example redirect, blocks javascript: nav href, and escapes CSV formulas", async ({ page }) => {
+    await page.context().clearCookies();
+    await page.goto("/auth/login?redirect=//evil.example");
+    await page.getByLabel("Email Address").fill("superadmin@thetdd.online");
+    await page.getByLabel("Password").fill("TDD-Admin-Local-2026!");
+    await page.getByRole("button", { name: "Sign In" }).click();
+    await expect(page).toHaveURL(/^http:\/\/127\.0\.0\.1:\d+\/admin$/);
+
+    // Reject SVG upload and MIME-spoofed HTML disguised as PDF
+    const svgUpload = await page.request.post("/api/upload", {
+      multipart: {
+        file: { name: "xss.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg onload=alert(1)></svg>") },
+      },
+    });
+    expect(svgUpload.status()).toBe(400);
+
+    const spoofPdf = await page.request.post("/api/upload", {
+      multipart: {
+        file: { name: "fake.pdf", mimeType: "application/pdf", buffer: Buffer.from("<html><script>alert(1)</script></html>") },
+      },
+    });
+    expect(spoofPdf.status()).toBe(400);
+
+    // Reject javascript: navigation link
+    const jsNav = await page.request.post("/api/admin/pages", {
+      data: { kind: "navigation", label: "XSS Link", href: "javascript:alert(1)", location: "header", displayOrder: 99 },
+    });
+    expect(jsNav.status()).toBe(400);
+
+    // Subscribe a formula-prefixed name and verify CSV export neutralizes '='
+    const nlRes = await page.request.post("/api/newsletter/subscribe", {
+      data: { email: `csv-sec-${Date.now()}@thetdd.online`, fullName: "=2+2", researchInterests: [], consentGiven: true },
+    });
+    expect(nlRes.status()).toBe(201);
+    const csvRes = await page.request.get("/api/newsletter/export");
+    expect(csvRes.status()).toBe(200);
+    expect(csvRes.headers()["x-content-type-options"]).toBe("nosniff");
+    const csvBody = await csvRes.text();
+    expect(csvBody).toContain(`"'=2+2"`);
+  });
 });

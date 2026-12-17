@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { escapeCsvCell } from "@/lib/security";
 import { AuthError, requireRole } from "@/lib/services/auth";
 import { listNewsletterSubscribersAdmin } from "@/lib/services/repository";
 
@@ -6,11 +7,10 @@ export async function GET() {
   try {
     await requireRole("admin");
     const rows = await listNewsletterSubscribersAdmin();
-    const escape = (v: string | null | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const header = "ID,Email,Full Name,Research Interests,Status,Consent Given,Created At";
     const lines = rows.map((s) =>
       [s.id, s.email, s.fullName, s.researchInterests.join("; "), s.status, String(s.consentGiven), s.createdAt]
-        .map(escape)
+        .map(escapeCsvCell)
         .join(",")
     );
     return new NextResponse([header, ...lines].join("\n"), {
@@ -18,6 +18,8 @@ export async function GET() {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": 'attachment; filename="tdd-newsletter-subscribers.csv"',
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "private, no-store",
       },
     });
   } catch (err) {

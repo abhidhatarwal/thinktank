@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { ArticleInteractiveTools } from "@/components/research/ArticleInteractiveTools";
-import { extractTocFromMarkdown, renderSafeMarkdownHtml } from "@/lib/security";
+import { extractTocFromMarkdown, renderSafeMarkdownHtml, safeJsonLdStringify } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
 import {
   getContributorBySlug,
@@ -93,7 +93,7 @@ export default async function ArticleDetailPage({
     <article className="bg-[#F6F1E3] text-[#111111]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(articleSchema) }}
       />
 
       {/* Minimal Vintage Archival Dispatch Sheet Header */}

@@ -356,7 +356,7 @@ export async function getArticleByIdForStaff(user: UserProfile, id: string): Pro
   const store = readLocalStore();
   const found = store.articles.find((a) => a.id === id);
   if (!found) return null;
-  if (user.roleSlug === "researcher" && found.createdBy && found.createdBy !== user.id) {
+  if (user.roleSlug === "researcher" && found.createdBy !== user.id) {
     return null;
   }
   return hydrateArticle(found, store);
@@ -380,8 +380,8 @@ export async function upsertArticle(
   const targetStatus: ArticleStatus = input.status ?? existing?.status ?? "draft";
   const fromStatus: ArticleStatus = existing?.status ?? "draft";
 
-  if (existing && actor.roleSlug === "researcher" && existing.createdBy && existing.createdBy !== actor.id) {
-    return { success: false, error: "Researchers can only edit their own submissions.", status: 403 };
+  if (existing && actor.roleSlug === "researcher" && existing.createdBy !== actor.id) {
+    return { success: false, error: "Authors can only edit their own submissions.", status: 403 };
   }
 
   const transition = canTransitionArticleStatus(actor.roleSlug, fromStatus, targetStatus);

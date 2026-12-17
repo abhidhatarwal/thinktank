@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { isSafeHttpOrRelativeUrl } from "@/lib/security";
 import { AuthError, requireRole } from "@/lib/services/auth";
 import { deleteNavigationItem, upsertNavigationItem, upsertWebsitePage } from "@/lib/services/repository";
 
@@ -20,7 +21,7 @@ const navSchema = z.object({
   kind: z.literal("navigation"),
   id: z.string().optional(),
   label: z.string().min(1).max(60),
-  href: z.string().min(1).max(200),
+  href: z.string().trim().min(1).max(200).refine(isSafeHttpOrRelativeUrl, "Navigation href must use an internal / path or http(s)://."),
   location: z.enum(["header", "footer_research", "footer_about", "footer_publications", "footer_legal"]).default("header"),
   displayOrder: z.number().int().min(0).default(1),
   isVisible: z.boolean().default(true),

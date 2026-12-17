@@ -3,13 +3,19 @@ import {
   buildCitations,
   canActorAssignRole,
   canTransitionArticleStatus,
+  escapeCsvCell,
   extractTocFromMarkdown,
   hashPassword,
   hasMinimumRole,
+  isSafeHttpOrRelativeUrl,
   renderSafeMarkdownHtml,
+  safeJsonLdStringify,
+  sanitizeContentDispositionFilename,
+  sanitizeInternalRedirectPath,
   signSessionToken,
   verifyPassword,
   verifySessionToken,
+  verifyUploadedBinarySignature,
 } from "@/lib/security";
 
 describe("Security, RBAC & Editorial Workflow", () => {
@@ -76,5 +82,33 @@ describe("Security, RBAC & Editorial Workflow", () => {
     expect(c.apa).toContain("Dr. Aravind Mehta (2026). Maritime Corridors.");
     expect(c.chicago).toContain('"Maritime Corridors."');
     expect(c.mla).toContain("2026.");
+  });
+
+  it("blocks SVG and MIME-spoofed uploads while accepting valid binary signatures", () => {
+    expect(verifyUploadedBinarySignature("application/pdf", Buffer.from("%PDF-1.7\n"))).toBe(true);
+    expect(verifyUploadedBinarySignature("application/pdf", Buffer.from("<script>alert(1)</script>"))).toBe(false);
+    expect(verifyUploadedBinarySignature("image/png", Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))).toBe(true);
+    expect(verifyUploadedBinarySignature("image/png", Buffer.from("<svg onload=alert(1)>"))).toBe(false);
+    expect(verifyUploadedBinarySignature("image/svg+xml", Buffer.from("<svg></svg>"))).toBe(false);
+  });
+
+  it("blocks open redirects, unsafe javascript: URLs, CSV formula injection, and JSON-LD tag breakouts", () => {
+    expect(sanitizeInternalRedirectPath("/admin/articles")).toBe("/admin/articles");
+    expect(sanitizeInternalRedirectPath("//evil.example", "/admin")).toBe("/admin");
+    expect(sanitizeInternalRedirectPath("/\\evil.example", "/admin")).toBe("/admin");
+    expect(sanitizeInternalRedirectPath("https://evil.example", "/admin")).toBe("/admin");
+
+    expect(isSafeHttpOrRelativeUrl("/research/test")).toBe(true);
+    expect(isSafeHttpOrRelativeUrl("https://www.thetdd.online/paper.pdf")).toBe(true);
+    expect(isSafeHttpOrRelativeUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeHttpOrRelativeUrl("data:text/html,<script>")).toBe(false);
+
+    expect(escapeCsvCell("=CMD('calc')")).toBe(`"'=CMD('calc')"`);
+    expect(escapeCsvCell("+1+1")).toBe(`"'+1+1"`);
+    expect(escapeCsvCell("@SUM(A1)")).toBe(`"'@SUM(A1)"`);
+    expect(escapeCsvCell("Normal Reader")).toBe(`"Normal Reader"`);
+
+    expect(sanitizeContentDispositionFilename('../../evil"\r\n.pdf')).toBe("evil___.pdf");
+    expect(safeJsonLdStringify({ title: "</script><script>alert(1)" })).not.toContain("</script>");
   });
 });

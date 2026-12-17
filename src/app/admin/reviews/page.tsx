@@ -9,10 +9,16 @@ export default async function AdminReviewsPage() {
   const session = await getCurrentSession();
   if (!session) return null;
 
-  const [articles, reviews] = await Promise.all([
+  const [articles, allReviews] = await Promise.all([
     listArticlesForStaff(session.user),
     listEditorialReviews(),
   ]);
+
+  const allowedIds = new Set(articles.map((a) => a.id));
+  const reviews =
+    session.user.roleSlug === "researcher"
+      ? allReviews.filter((r) => allowedIds.has(r.articleId))
+      : allReviews;
 
   return (
     <EditorialReviewClient

@@ -15,8 +15,10 @@ export {
 } from "./rbac";
 import type { RoleSlug } from "./types";
 
-// ----------------------------------------------------------------------------
-// Cryptographic Password Hashing (scrypt) & HMAC Session Tokens
+export {
+  isSafeHttpOrRelativeUrl,
+  sanitizeInternalRedirectPath,
+} from "./url-safety";
 // ----------------------------------------------------------------------------
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
@@ -33,8 +35,15 @@ export function verifyPassword(password: string, storedHash: string): boolean {
   return crypto.timingSafeEqual(keyBuf, derivedBuf);
 }
 
+const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString("hex");
+
 function getSessionSecret(): string {
-  return process.env.SESSION_SECRET || "tdd-local-dev-session-secret-change-in-production-2026";
+  const configured = process.env.SESSION_SECRET?.trim();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    return EPHEMERAL_FALLBACK_SECRET;
+  }
+  return "tdd-local-dev-session-secret";
 }
 
 export interface SignedSessionPayload {
@@ -78,12 +87,28 @@ export function hashIpAddress(ip: string): string {
 }
 
 // ----------------------------------------------------------------------------
-// Sliding-Window In-Memory Rate Limiter
+// Sliding-Window In-Memory Rate Limiter (Bounded)
 // ----------------------------------------------------------------------------
 const rateStore = new Map<string, number[]>();
+const MAX_RATE_KEYS = 2000;
 
 export function checkRateLimit(key: string, limit: number, windowMs: number): { allowed: boolean; remaining: number } {
   const now = Date.now();
+  if (rateStore.size > 1000) {
+    for (const [k, list] of rateStore.entries()) {
+      const fresh = list.filter((ts) => now - ts < windowMs);
+      if (fresh.length === 0) {
+        rateStore.delete(k);
+      } else {
+        rateStore.set(k, fresh);
+      }
+    }
+    while (rateStore.size >= MAX_RATE_KEYS) {
+      const oldestKey = rateStore.keys().next().value;
+      if (!oldestKey) break;
+      rateStore.delete(oldestKey);
+    }
+  }
   const timestamps = (rateStore.get(key) ?? []).filter((ts) => now - ts < windowMs);
   if (timestamps.length >= limit) {
     rateStore.set(key, timestamps);
@@ -92,6 +117,55 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): { 
   timestamps.push(now);
   rateStore.set(key, timestamps);
   return { allowed: true, remaining: limit - timestamps.length };
+}
+
+// ----------------------------------------------------------------------------
+// Upload Binary Signatures, Safe Redirects, CSV & JSON-LD Hardening
+// ----------------------------------------------------------------------------
+export function verifyUploadedBinarySignature(mimeType: string, buffer: Buffer): boolean {
+  if (buffer.length < 4) return false;
+  switch (mimeType) {
+    case "application/pdf":
+      return buffer.subarray(0, 5).toString("ascii") === "%PDF-";
+    case "image/png":
+      return (
+        buffer.length >= 8 &&
+        buffer[0] === 0x89 &&
+        buffer[1] === 0x50 &&
+        buffer[2] === 0x4e &&
+        buffer[3] === 0x47 &&
+        buffer[4] === 0x0d &&
+        buffer[5] === 0x0a &&
+        buffer[6] === 0x1a &&
+        buffer[7] === 0x0a
+      );
+    case "image/jpeg":
+      return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+    case "image/webp":
+      return (
+        buffer.length >= 12 &&
+        buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+        buffer.subarray(8, 12).toString("ascii") === "WEBP"
+      );
+    default:
+      return false;
+  }
+}
+
+export function sanitizeContentDispositionFilename(name: string): string {
+  const base = name.split(/[/\\]/).pop() || "file";
+  const cleaned = base.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
+  return cleaned || "file";
+}
+
+export function escapeCsvCell(value: string | null | undefined): string {
+  const raw = String(value ?? "");
+  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
+export function safeJsonLdStringify(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 // ----------------------------------------------------------------------------

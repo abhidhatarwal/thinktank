@@ -658,7 +658,7 @@ export async function sbGetArticleByIdForStaff(user: UserProfile, id: string): P
     loadArticleLookups(db),
   ]);
   if (!data) return null;
-  if (user.roleSlug === "researcher" && data.created_by && data.created_by !== user.id) return null;
+  if (user.roleSlug === "researcher" && data.created_by !== user.id) return null;
   return mapArticleRow(data, lookups.contributors, lookups.categories, lookups.areas);
 }
 
@@ -680,8 +680,8 @@ export async function sbUpsertArticle(
   const targetStatus: ArticleStatus = input.status ?? (existing?.status as ArticleStatus) ?? "draft";
   const fromStatus: ArticleStatus = (existing?.status as ArticleStatus) ?? "draft";
 
-  if (existing && actor.roleSlug === "researcher" && existing.created_by && existing.created_by !== actor.id) {
-    return { success: false, error: "Researchers can only edit their own submissions.", status: 403 };
+  if (existing && actor.roleSlug === "researcher" && existing.created_by !== actor.id) {
+    return { success: false, error: "Authors can only edit their own submissions.", status: 403 };
   }
 
   const transition = canTransitionArticleStatus(actor.roleSlug, fromStatus, targetStatus);

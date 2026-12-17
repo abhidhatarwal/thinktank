@@ -1,4 +1,28 @@
 import { z } from "zod";
+import { isSafeHttpOrRelativeUrl } from "./security";
+
+const safeUrlField = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((val) => isSafeHttpOrRelativeUrl(val), "URL must use http(s):// or an internal / path.")
+  .optional()
+  .nullable();
+
+const safeExternalUrlField = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((val) => !val || /^https?:\/\//i.test(val), "External URL must start with http:// or https://.")
+  .optional()
+  .nullable();
+
+export const strongPasswordSchema = z
+  .string()
+  .min(10, "Password must be at least 10 characters.")
+  .max(128, "Password must not exceed 128 characters.")
+  .regex(/[A-Z]/, "Password must include an uppercase letter.")
+  .regex(/[0-9]/, "Password must include a number.");
 
 export const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -8,11 +32,14 @@ export const loginSchema = z.object({
 export const registerSchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required.").max(120),
   email: z.string().trim().email("Please enter a valid email address."),
-  password: z
-    .string()
-    .min(10, "Password must be at least 10 characters.")
-    .regex(/[A-Z]/, "Password must include an uppercase letter.")
-    .regex(/[0-9]/, "Password must include a number."),
+  password: strongPasswordSchema,
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().trim().max(512).optional(),
+  code: z.string().trim().max(512).optional(),
+  tokenHash: z.string().trim().max(512).optional(),
+  password: strongPasswordSchema,
 });
 
 export const forgotPasswordSchema = z.object({
@@ -68,7 +95,7 @@ export const articleUpsertSchema = z.object({
   subtitle: z.string().trim().max(320).optional().nullable(),
   abstract: z.string().trim().min(20, "Abstract must be at least 20 characters.").max(1500),
   bodyMarkdown: z.string().trim().min(40, "Article body is too short."),
-  coverImageUrl: z.string().trim().optional().nullable(),
+  coverImageUrl: safeUrlField,
   coverImageAlt: z.string().trim().max(240).optional().nullable(),
   coverImageCaption: z.string().trim().max(300).optional().nullable(),
   coverImageCredit: z.string().trim().max(200).optional().nullable(),
@@ -105,7 +132,7 @@ export const articleUpsertSchema = z.object({
   seoTitle: z.string().trim().max(120).optional().nullable(),
   seoDescription: z.string().trim().max(320).optional().nullable(),
   seoKeywords: z.array(z.string()).optional().default([]),
-  canonicalUrl: z.string().trim().optional().nullable(),
+  canonicalUrl: safeExternalUrlField,
   isIndexable: z.boolean().optional().default(true),
   changeSummary: z.string().trim().max(240).optional(),
 });
@@ -135,9 +162,9 @@ export const publicationUpsertSchema = z.object({
   authorName: z.string().trim().min(2).max(160),
   contributorId: z.string().optional().nullable(),
   coAuthors: z.array(z.string()).optional().default([]),
-  coverImageUrl: z.string().optional().nullable(),
+  coverImageUrl: safeUrlField,
   pdfStoragePath: z.string().optional().nullable(),
-  pdfUrl: z.string().optional().nullable(),
+  pdfUrl: safeUrlField,
   fileSizeBytes: z.number().optional().nullable(),
   pageCount: z.number().int().min(1).max(2000).optional().nullable(),
   publicationYear: z.number().int().min(1900).max(2100),
@@ -168,12 +195,12 @@ export const contributorUpsertSchema = z.object({
   ]),
   positionSummary: z.string().trim().min(4).max(240),
   biography: z.string().trim().min(20).max(4000),
-  photoUrl: z.string().optional().nullable(),
+  photoUrl: safeUrlField,
   academicQualifications: z.string().max(1000).optional().nullable(),
   professionalExperience: z.string().max(2000).optional().nullable(),
   researchInterests: z.array(z.string()).optional().default([]),
-  linkedinUrl: z.string().optional().nullable(),
-  websiteUrl: z.string().optional().nullable(),
+  linkedinUrl: safeExternalUrlField,
+  websiteUrl: safeExternalUrlField,
   isDemonstration: z.boolean().default(false),
   isActive: z.boolean().default(true),
   isFeatured: z.boolean().default(false),
@@ -197,7 +224,7 @@ export const eventUpsertSchema = z.object({
   timezone: z.string().default("UTC"),
   format: z.enum(["Online", "In-Person", "Hybrid"]).default("Online"),
   venueDetails: z.string().max(400).optional().nullable(),
-  privateMeetingLink: z.string().max(500).optional().nullable(),
+  privateMeetingLink: safeExternalUrlField,
   registrationLimit: z.number().int().min(1).max(10000).default(150),
   status: z.enum(["draft", "upcoming", "registration_closed", "completed", "cancelled"]).default("upcoming"),
   isDemonstration: z.boolean().default(false),
@@ -232,10 +259,10 @@ export const siteSettingsUpdateSchema = z.object({
   footerDescription: z.string().trim().min(10).max(600),
   contactEmail: z.string().trim().email(),
   pressEmail: z.string().trim().email().optional().nullable().or(z.literal("")),
-  socialLinkedin: z.string().trim().max(300).optional().nullable(),
-  socialX: z.string().trim().max(300).optional().nullable(),
-  socialInstagram: z.string().trim().max(300).optional().nullable(),
-  socialYoutube: z.string().trim().max(300).optional().nullable(),
+  socialLinkedin: safeExternalUrlField,
+  socialX: safeExternalUrlField,
+  socialInstagram: safeExternalUrlField,
+  socialYoutube: safeExternalUrlField,
   seoDefaultTitle: z.string().trim().min(4).max(160),
   seoDefaultDescription: z.string().trim().min(10).max(320),
   maintenanceMode: z.boolean().default(false),

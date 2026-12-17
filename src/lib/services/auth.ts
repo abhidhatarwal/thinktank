@@ -254,22 +254,50 @@ export async function createPasswordResetToken(email: string): Promise<{ token: 
   return { token };
 }
 
-export async function resetPasswordWithToken(token: string, newPassword: string): Promise<{ success: boolean; error?: string }> {
+export async function resetPasswordWithToken(
+  input: string | { token?: string; code?: string; tokenHash?: string },
+  newPassword: string
+): Promise<{ success: boolean; error?: string }> {
+  const params = typeof input === "string" ? { token: input } : input;
+
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
     if (!supabase) return { success: false, error: "Auth unavailable." };
+
+    if (params.code) {
+      const { error: exchErr } = await supabase.auth.exchangeCodeForSession(params.code);
+      if (exchErr) return { success: false, error: exchErr.message };
+    } else if (params.tokenHash) {
+      const { error: otpErr } = await supabase.auth.verifyOtp({
+        type: "recovery",
+        token_hash: params.tokenHash,
+      });
+      if (otpErr) return { success: false, error: otpErr.message };
+    } else if (!params.token) {
+      const { data: userData } = await supabase.auth.getUser();
+      if (!userData.user) {
+        return { success: false, error: "Valid recovery link or authenticated session required." };
+      }
+    }
+
     const { error } = await supabase.auth.updateUser({ password: newPassword });
     if (error) return { success: false, error: error.message };
     return { success: true };
   }
 
+  if (!params.token || params.token.length < 6) {
+    return { success: false, error: "Invalid or expired password reset token." };
+  }
+
   const result = mutateLocalStore((draft) => {
-    const entry = draft.passwordResetTokens.find((t) => t.token === token && new Date(t.expiresAt).getTime() > Date.now());
+    const entry = draft.passwordResetTokens.find(
+      (t) => t.token === params.token && new Date(t.expiresAt).getTime() > Date.now()
+    );
     if (!entry) return { success: false, error: "Invalid or expired password reset token." };
     const user = draft.users.find((u) => u.email.toLowerCase() === entry.email);
     if (!user) return { success: false, error: "Account not found." };
     user.passwordHash = hashPassword(newPassword);
-    draft.passwordResetTokens = draft.passwordResetTokens.filter((t) => t.token !== token);
+    draft.passwordResetTokens = draft.passwordResetTokens.filter((t) => t.token !== params.token);
     return { success: true };
   });
 
