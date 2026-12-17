@@ -165,18 +165,21 @@ export async function registerSubscriberAccount(params: {
       password: params.password,
       options: { data: { full_name: params.fullName } },
     });
-    if (error || !data.user) {
-      return { success: false, error: error?.message || "Unable to register account." };
+    if (error || !data.user || (Array.isArray(data.user.identities) && data.user.identities.length === 0)) {
+      return { success: false, error: "Unable to complete registration." };
     }
     if (admin) {
-      await admin.from("profiles").upsert({
-        id: data.user.id,
-        email: cleanEmail,
-        full_name: params.fullName,
-        role_slug: "subscriber",
-        is_active: true,
-        email_verified: false,
-      });
+      await admin.from("profiles").upsert(
+        {
+          id: data.user.id,
+          email: cleanEmail,
+          full_name: params.fullName,
+          role_slug: "subscriber",
+          is_active: true,
+          email_verified: false,
+        },
+        { onConflict: "id", ignoreDuplicates: true }
+      );
     }
     return {
       success: true,
