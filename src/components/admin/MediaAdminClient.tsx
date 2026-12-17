@@ -36,7 +36,7 @@ export function MediaAdminClient({ assets }: { assets: MediaAsset[] }) {
         <p className="text-xs text-[#4A3522]">Upload validated images or PDF documents (max 4 MB).</p>
       </div>
 
-      <div className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-3 text-xs">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] p-5 space-y-3 text-xs">
         <div className="flex flex-wrap gap-4 items-center">
           <input
             placeholder="Alt text / description"
@@ -48,7 +48,7 @@ export function MediaAdminClient({ assets }: { assets: MediaAsset[] }) {
             <input type="checkbox" checked={isPrivate} onChange={(e) => setIsPrivate(e.target.checked)} />
             Private Staff Asset
           </label>
-          <label className="bg-[#2C1E12] px-4 py-2 text-[#F6F1E3] font-semibold uppercase cursor-pointer">
+          <label className="bg-[#2C1E12] px-4 py-2 text-[#EDE7DB] font-semibold uppercase cursor-pointer">
             Upload File
             <input type="file" accept="image/*,application/pdf" onChange={handleUpload} className="hidden" />
           </label>
@@ -58,7 +58,7 @@ export function MediaAdminClient({ assets }: { assets: MediaAsset[] }) {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {assets.map((m) => (
-          <div key={m.id} className="border border-[#4A3522] bg-[#ECE2CC] p-4 text-xs space-y-1">
+          <div key={m.id} className="border border-[#4A3522] bg-[#E4DDD0] p-4 text-xs space-y-1">
             <p className="font-semibold text-[#111111] truncate">{m.fileName}</p>
             <p className="text-[#4A3522]">
               {m.mimeType} · {(m.fileSizeBytes / 1024).toFixed(1)} KB · {m.isPrivate ? "Private" : "Public"}

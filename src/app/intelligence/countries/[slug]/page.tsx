@@ -43,14 +43,14 @@ export default async function CountryProfilePage({ params }: { params: Promise<{
   ];
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
-      <section className="border-b-2 border-[#111111] bg-[#ECE2CC] py-8 sm:py-10">
+    <div className="bg-[#EDE7DB] text-[#111111]">
+      <section className="border-b-2 border-[#111111] bg-[#E4DDD0] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link href="/intelligence#countries" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#3B2E22] uppercase hover:text-[#2C1E12]">
             <ArrowLeft className="h-3.5 w-3.5" /> Return to Intelligence Desk
           </Link>
           <div className="font-typewriter mt-4 flex flex-wrap items-center gap-3 text-xs text-[#3B2E22]">
-            <span className="border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-0.5 font-bold text-[#2C1E12] uppercase">
+            <span className="border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-0.5 font-bold text-[#2C1E12] uppercase">
               {country.regionName || "Country Profile"}
             </span>
             <span>ISO: {country.isoCode}</span>
@@ -88,7 +88,7 @@ export default async function CountryProfilePage({ params }: { params: Promise<{
         </div>
 
         <aside className="lg:col-span-4 space-y-6">
-          <div className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+          <div className="border border-[#8A7359] bg-[#EDE7DB] p-5">
             <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Indicative Metrics</h3>
             <div className="mt-3 space-y-3 text-xs">
               {Object.entries(country.indicators).map(([k, val]) => (
@@ -106,7 +106,7 @@ export default async function CountryProfilePage({ params }: { params: Promise<{
           </div>
 
           {relatedResearch.length > 0 && (
-            <div className="border border-[#8A7359] bg-[#ECE2CC] p-5">
+            <div className="border border-[#8A7359] bg-[#E4DDD0] p-5">
               <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Related TDD Research</h3>
               <ul className="mt-3 space-y-2.5 text-xs">
                 {relatedResearch.map((a) => (
@@ -120,7 +120,7 @@ export default async function CountryProfilePage({ params }: { params: Promise<{
             </div>
           )}
 
-          <div className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+          <div className="border border-[#8A7359] bg-[#EDE7DB] p-5">
             <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Other Country Profiles</h3>
             <ul className="mt-3 space-y-1.5 text-xs">
               {allCountries.map((c) => (

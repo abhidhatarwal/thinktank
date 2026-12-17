@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function NotFoundPage() {
   return (
-    <section className="bg-[#F6F1E3] py-24">
+    <section className="bg-[#EDE7DB] py-24">
       <div className="mx-auto max-w-2xl px-4 text-center">
         <p className="font-label-meta text-xs font-semibold tracking-[0.25em] text-[#4A3522] uppercase">
           Error 404 · Record Not Located

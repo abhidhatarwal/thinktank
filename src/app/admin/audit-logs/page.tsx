@@ -20,9 +20,9 @@ export default async function AdminAuditLogsPage() {
         <p className="text-xs text-[#4A3522]">Immutable log of administrative mutations, logins, and workflow decisions.</p>
       </div>
 
-      <div className="overflow-x-auto border border-[#4A3522] bg-[#F6F1E3]">
+      <div className="overflow-x-auto border border-[#4A3522] bg-[#EDE7DB]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#2C1E12] text-[#F6F1E3] uppercase tracking-wider">
+          <thead className="bg-[#2C1E12] text-[#EDE7DB] uppercase tracking-wider">
             <tr>
               <th className="px-4 py-3">Action</th>
               <th className="px-4 py-3">Actor</th>
@@ -33,7 +33,7 @@ export default async function AdminAuditLogsPage() {
           </thead>
           <tbody className="divide-y divide-[#4A3522]/25">
             {logs.map((log) => (
-              <tr key={log.id} className="hover:bg-[#ECE2CC]">
+              <tr key={log.id} className="hover:bg-[#E4DDD0]">
                 <td className="px-4 py-3 font-bold text-[#111111]">{log.action}</td>
                 <td className="px-4 py-3">{log.actorEmail || "System"}</td>
                 <td className="px-4 py-3 uppercase text-[#4A3522]">{log.actorRole || "—"}</td>

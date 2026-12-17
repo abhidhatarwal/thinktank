@@ -79,10 +79,10 @@ export function AdminShell({
   const visibleNav = ADMIN_NAV.filter((item) => hasMinimumRole(user.roleSlug, item.minRole));
 
   return (
-    <div className="admin-ui min-h-screen flex bg-[#F6F1E3] text-[#111111]">
+    <div className="admin-ui min-h-screen flex bg-[#EDE7DB] text-[#111111]">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 flex-col bg-[#ECE2CC] text-[#111111] border-r border-[#2C1E12] transition-transform lg:static lg:flex lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 flex-col bg-[#E4DDD0] text-[#111111] border-r border-[#2C1E12] transition-transform lg:static lg:flex lg:translate-x-0 ${
           sidebarOpen ? "flex translate-x-0" : "hidden -translate-x-full"
         }`}
       >
@@ -113,8 +113,8 @@ export function AdminShell({
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-2.5 border-b border-[#4A3522]/20 px-3 py-2 text-xs transition-colors ${
                   active
-                    ? "bg-[#2C1E12] text-[#F6F1E3] font-bold"
-                    : "text-[#2C1E12] font-medium hover:bg-[#E5D9BF] hover:text-[#111111]"
+                    ? "bg-[#2C1E12] text-[#EDE7DB] font-bold"
+                    : "text-[#2C1E12] font-medium hover:bg-[#DCD3C4] hover:text-[#111111]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -127,7 +127,7 @@ export function AdminShell({
         <div className="border-t border-[#4A3522]/45 p-3 space-y-2">
           <Link
             href="/"
-            className="flex items-center justify-center gap-1.5 border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+            className="flex items-center justify-center gap-1.5 border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
           >
             View Public Site <ExternalLink className="h-3 w-3" />
           </Link>
@@ -139,13 +139,13 @@ export function AdminShell({
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2C1E12] bg-[#F6F1E3] px-4 py-3 sm:px-6">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2C1E12] bg-[#EDE7DB] px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin menu"
-              className="shrink-0 border border-[#4A3522] bg-[#ECE2CC] p-1.5 text-[#111111] lg:hidden"
+              className="shrink-0 border border-[#4A3522] bg-[#E4DDD0] p-1.5 text-[#111111] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -153,7 +153,7 @@ export function AdminShell({
               TDD Institutional Portal
             </span>
           </div>
-          <span className="shrink-0 border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#2C1E12]">
+          <span className="shrink-0 border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#2C1E12]">
             {getRolePortalLabel(user.roleSlug)}
           </span>
         </header>

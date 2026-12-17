@@ -68,12 +68,12 @@ export function EventsAdminClient({ events }: { events: TddEvent[] }) {
         <h1 className="font-serif-display text-2xl font-bold text-[#111111]">Events &amp; Discussions</h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="border border-[#4A3522] bg-[#ECE2CC] p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="border border-[#4A3522] bg-[#E4DDD0] p-6 space-y-4">
         <h2 className="font-serif-display text-lg font-bold text-[#111111]">Schedule New Event</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <input required placeholder="Event Title *" value={title} onChange={(e) => { setTitle(e.target.value); setSlug(slugifyText(e.target.value)); }} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <input required placeholder="Slug *" value={slug} onChange={(e) => setSlug(slugifyText(e.target.value))} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs font-mono" />
-          <select value={eventType} onChange={(e) => setEventType(e.target.value as TddEvent["eventType"])} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+          <input required placeholder="Event Title *" value={title} onChange={(e) => { setTitle(e.target.value); setSlug(slugifyText(e.target.value)); }} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <input required placeholder="Slug *" value={slug} onChange={(e) => setSlug(slugifyText(e.target.value))} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs font-mono" />
+          <select value={eventType} onChange={(e) => setEventType(e.target.value as TddEvent["eventType"])} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
             <option value="Roundtable">Roundtable</option>
             <option value="Webinar">Webinar</option>
             <option value="Research Discussion">Research Discussion</option>
@@ -82,22 +82,22 @@ export function EventsAdminClient({ events }: { events: TddEvent[] }) {
             <option value="Panel Discussion">Panel Discussion</option>
             <option value="Workshop">Workshop</option>
           </select>
-          <select value={format} onChange={(e) => setFormat(e.target.value as TddEvent["format"])} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+          <select value={format} onChange={(e) => setFormat(e.target.value as TddEvent["format"])} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
             <option value="Online">Online</option>
             <option value="In-Person">In-Person</option>
             <option value="Hybrid">Hybrid</option>
           </select>
-          <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <input type="number" value={registrationLimit} onChange={(e) => setRegistrationLimit(Number(e.target.value))} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" placeholder="Seat Limit" />
-          <input placeholder="Venue or Session Details" value={venueDetails} onChange={(e) => setVenueDetails(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <input placeholder="Private Meeting Link (released only to approved registrants)" value={privateMeetingLink} onChange={(e) => setPrivateMeetingLink(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
+          <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <input type="number" value={registrationLimit} onChange={(e) => setRegistrationLimit(Number(e.target.value))} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" placeholder="Seat Limit" />
+          <input placeholder="Venue or Session Details" value={venueDetails} onChange={(e) => setVenueDetails(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <input placeholder="Private Meeting Link (released only to approved registrants)" value={privateMeetingLink} onChange={(e) => setPrivateMeetingLink(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
         </div>
-        <textarea required rows={3} placeholder="Event Description *" value={description} onChange={(e) => setDescription(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#F6F1E3] uppercase">Create Event</button>
+        <textarea required rows={3} placeholder="Event Description *" value={description} onChange={(e) => setDescription(e.target.value)} className="w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#EDE7DB] uppercase">Create Event</button>
         {msg && <p className="text-xs font-semibold">{msg}</p>}
       </form>
 
-      <div className="border border-[#4A3522] bg-[#ECE2CC] divide-y divide-[#4A3522]/25">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] divide-y divide-[#4A3522]/25">
         {events.map((ev) => (
           <div key={ev.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
             <div>

@@ -26,7 +26,7 @@ export default async function AdminAnalyticsPage() {
         <p className="text-xs text-[#4A3522]">Aggregated traffic, publication downloads, and topic interest without PII tracking.</p>
       </div>
 
-      <div className="grid border border-[#4A3522] bg-[#ECE2CC] sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
+      <div className="grid border border-[#4A3522] bg-[#E4DDD0] sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
         <div className="p-5">
           <p className="text-[11px] font-bold uppercase text-[#4A3522]">Page Views</p>
           <p className="mt-1 text-2xl font-bold text-[#111111]">{summary.totalPageViews}</p>
@@ -46,7 +46,7 @@ export default async function AdminAnalyticsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+        <div className="border border-[#4A3522] bg-[#E4DDD0] p-6">
           <h2 className="border-b border-[#2C1E12] pb-2 text-base font-bold tracking-wider text-[#111111] uppercase">Most-Read Analysis</h2>
           <ul className="mt-3 divide-y divide-[#4A3522]/25 text-xs">
             {topArticles.map((a) => (
@@ -57,7 +57,7 @@ export default async function AdminAnalyticsPage() {
             ))}
           </ul>
         </div>
-        <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+        <div className="border border-[#4A3522] bg-[#E4DDD0] p-6">
           <h2 className="border-b border-[#2C1E12] pb-2 text-base font-bold tracking-wider text-[#111111] uppercase">Most-Downloaded Publications</h2>
           <ul className="mt-3 divide-y divide-[#4A3522]/25 text-xs">
             {topPubs.map((p) => (

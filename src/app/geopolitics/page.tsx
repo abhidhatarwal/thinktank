@@ -24,7 +24,7 @@ export default async function GeopoliticsPage() {
   const combined = [...geoRes.items, ...irRes.items];
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Geopolitics & International Order"
         title="Geopolitics"
@@ -62,7 +62,7 @@ export default async function GeopoliticsPage() {
         </div>
 
         <aside className="min-w-0 lg:col-span-4 space-y-4">
-          <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#F6F1E3] p-6">
+          <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#EDE7DB] p-6">
             <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">Regional Hubs</h2>
             <div className="mt-4 space-y-2">
               {regions.map((r) => (

@@ -71,20 +71,20 @@ export function NewsletterAdminClient({
         <a
           href="/api/newsletter/export"
           download="tdd-newsletter-subscribers.csv"
-          className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#F6F1E3] uppercase"
+          className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#EDE7DB] uppercase"
         >
           Export Subscribers CSV
         </a>
       </div>
 
       {/* Campaign Composer */}
-      <div className="border border-[#4A3522] bg-[#ECE2CC] p-6 space-y-4">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] p-6 space-y-4">
         <h2 className="font-serif-display text-lg font-bold text-[#111111]">Compose Briefing Campaign</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <input placeholder="Campaign Subject *" value={subject} onChange={(e) => setSubject(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <input placeholder="Preview Text" value={previewText} onChange={(e) => setPreviewText(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
+          <input placeholder="Campaign Subject *" value={subject} onChange={(e) => setSubject(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <input placeholder="Preview Text" value={previewText} onChange={(e) => setPreviewText(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
         </div>
-        <textarea rows={4} placeholder="Newsletter commentary & executive briefing (Markdown) *" value={bodyMarkdown} onChange={(e) => setBodyMarkdown(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
+        <textarea rows={4} placeholder="Newsletter commentary & executive briefing (Markdown) *" value={bodyMarkdown} onChange={(e) => setBodyMarkdown(e.target.value)} className="w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
 
         <div className="grid gap-4 sm:grid-cols-2 text-xs">
           <div>
@@ -115,7 +115,7 @@ export function NewsletterAdminClient({
           <button type="button" onClick={() => createCampaign("save_draft")} className="border border-[#2C1E12] px-4 py-2 text-xs font-semibold uppercase">
             Save Draft
           </button>
-          <button type="button" onClick={() => createCampaign("send_now")} className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#F6F1E3] uppercase">
+          <button type="button" onClick={() => createCampaign("send_now")} className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#EDE7DB] uppercase">
             Dispatch Campaign
           </button>
         </div>
@@ -124,7 +124,7 @@ export function NewsletterAdminClient({
 
       {/* Campaigns & Subscribers */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="border border-[#4A3522] bg-[#ECE2CC] p-5">
+        <div className="border border-[#4A3522] bg-[#E4DDD0] p-5">
           <h2 className="font-serif-display text-lg font-bold text-[#111111]">Campaign History</h2>
           <div className="mt-3 divide-y divide-[#4A3522]/25 text-xs">
             {campaigns.length === 0 ? (
@@ -143,7 +143,7 @@ export function NewsletterAdminClient({
           </div>
         </div>
 
-        <div className="border border-[#4A3522] bg-[#ECE2CC] p-5">
+        <div className="border border-[#4A3522] bg-[#E4DDD0] p-5">
           <h2 className="font-serif-display text-lg font-bold text-[#111111]">Subscribers</h2>
           <div className="mt-3 divide-y divide-[#4A3522]/25 text-xs">
             {subscribers.length === 0 ? (

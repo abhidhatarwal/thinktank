@@ -75,8 +75,8 @@ export function ArticleInteractiveTools({
           onClick={handleBookmark}
           className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-bold transition-colors ${
             saved
-              ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3]"
-              : "border-[#4A3522] bg-[#ECE2CC] text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+              ? "border-[#2C1E12] bg-[#2C1E12] text-[#EDE7DB]"
+              : "border-[#4A3522] bg-[#E4DDD0] text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
           }`}
         >
           <Bookmark className="h-3.5 w-3.5" />
@@ -86,7 +86,7 @@ export function ArticleInteractiveTools({
         <button
           type="button"
           onClick={handleShare}
-          className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+          className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#E4DDD0] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
         >
           {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
           {copiedLink ? "Link Copied" : "Share"}
@@ -95,7 +95,7 @@ export function ArticleInteractiveTools({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#ECE2CC] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+          className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#E4DDD0] px-3 py-1.5 text-xs font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
         >
           <Printer className="h-3.5 w-3.5" />
           Print
@@ -105,7 +105,7 @@ export function ArticleInteractiveTools({
       {bookmarkMsg && <p className="text-xs text-[#4A3522]">{bookmarkMsg}</p>}
 
       {/* Citation export box */}
-      <div className="border border-[#4A3522] bg-[#ECE2CC] p-4">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-bold tracking-wider text-[#111111] uppercase">
             Cite This Record
@@ -118,8 +118,8 @@ export function ArticleInteractiveTools({
                 onClick={() => setCitationFormat(fmt)}
                 className={`px-2 py-0.5 text-[11px] font-bold border ${
                   citationFormat === fmt
-                    ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3]"
-                    : "border-[#4A3522] bg-[#F6F1E3] text-[#111111]"
+                    ? "border-[#2C1E12] bg-[#2C1E12] text-[#EDE7DB]"
+                    : "border-[#4A3522] bg-[#EDE7DB] text-[#111111]"
                 }`}
               >
                 {fmt}

@@ -16,34 +16,37 @@ export function HeroSection({
   tagline,
 }: HeroSectionProps) {
   return (
-    <section className="border-b-2 border-[#2C1E12] bg-[#ECE2CC] px-4 py-10 sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-4xl text-center">
-        <img
-          src="/tdd-mark.png"
-          alt="Thuggee and Dacoity Department Emblem"
-          width={88}
-          height={68}
-          className="mx-auto mb-4 h-[68px] w-[88px] border border-[#2C1E12]/70 object-cover"
-        />
+    <section className="border-b-2 border-[#2C1E12] bg-[#EDE7DB] px-4 py-5 sm:px-6 sm:py-6">
+      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-4">
+          <img
+            src="/tdd-mark.png"
+            alt="Thuggee and Dacoity Department Emblem"
+            width={84}
+            height={63}
+            className="h-14 w-auto shrink-0 object-contain sm:h-16"
+          />
 
-        <h1 className="text-2xl font-bold tracking-[0.06em] text-[#111111] uppercase sm:text-4xl">
-          {title}
-        </h1>
+          <div className="min-w-0">
+            <h1 className="text-lg font-bold leading-snug tracking-[0.06em] text-[#111111] uppercase sm:text-2xl lg:text-[26px]">
+              {title}
+            </h1>
+            <p className="mt-0.5 text-sm italic text-[#2C1E12] sm:text-base">
+              {tagline}
+            </p>
+          </div>
+        </div>
 
-        <p className="mt-2.5 text-base italic text-[#2C1E12] sm:text-lg">
-          {tagline}
-        </p>
-
-        <div className="mt-6 flex flex-wrap justify-center gap-3 text-xs">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5 text-xs">
           <Link
             href="/research"
-            className="border border-[#2C1E12] bg-[#2C1E12] px-5 py-2.5 font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
+            className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 font-bold tracking-wider text-[#EDE7DB] uppercase hover:bg-[#111111]"
           >
             Explore Research
           </Link>
           <Link
             href="/about"
-            className="border border-[#2C1E12] bg-[#F6F1E3] px-5 py-2.5 font-bold tracking-wider text-[#111111] uppercase hover:bg-[#E5D9BF]"
+            className="border border-[#2C1E12] bg-transparent px-4 py-2 font-bold tracking-wider text-[#111111] uppercase hover:bg-[#E4DDD0]"
           >
             Discover TDD
           </Link>

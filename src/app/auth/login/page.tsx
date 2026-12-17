@@ -44,8 +44,8 @@ function LoginFormInner() {
   };
 
   return (
-    <div className="bg-[#F6F1E3] py-16">
-      <div className="mx-auto max-w-md border border-[#2C1E12] bg-[#ECE2CC] p-8">
+    <div className="bg-[#EDE7DB] py-16">
+      <div className="mx-auto max-w-md border border-[#2C1E12] bg-[#E4DDD0] p-8">
         <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#4A3522] uppercase">
           <Lock className="h-4 w-4" /> Institutional Access
         </div>
@@ -67,7 +67,7 @@ function LoginFormInner() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
+              className="mt-1 w-full border border-[#4A3522] bg-[#EDE7DB] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <div>
@@ -80,7 +80,7 @@ function LoginFormInner() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
+              className="mt-1 w-full border border-[#4A3522] bg-[#EDE7DB] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
 
@@ -93,7 +93,7 @@ function LoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full border border-[#2C1E12] bg-[#2C1E12] py-3 text-xs font-bold tracking-widest text-[#F6F1E3] uppercase hover:bg-[#111111] disabled:opacity-60"
+            className="w-full border border-[#2C1E12] bg-[#2C1E12] py-3 text-xs font-bold tracking-widest text-[#EDE7DB] uppercase hover:bg-[#111111] disabled:opacity-60"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>

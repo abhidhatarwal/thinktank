@@ -21,7 +21,7 @@ export default async function AccountPage() {
   const savedArticles = articlesRes.items.filter((a) => savedIds.includes(a.id));
 
   return (
-    <div className="bg-[#F6F1E3] py-12 text-[#111111]">
+    <div className="bg-[#EDE7DB] py-12 text-[#111111]">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C1E12] pb-6">
           <div>
@@ -37,7 +37,7 @@ export default async function AccountPage() {
             {session.user.roleSlug !== "subscriber" && (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold text-[#F6F1E3] uppercase hover:bg-[#111111]"
+                className="inline-flex items-center gap-1.5 border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold text-[#EDE7DB] uppercase hover:bg-[#111111]"
               >
                 <ShieldCheck className="h-3.5 w-3.5" /> {getRolePortalLabel(session.user.roleSlug)}
               </Link>
@@ -55,7 +55,7 @@ export default async function AccountPage() {
               You have not bookmarked any articles yet. Browse <Link href="/research" className="underline font-bold text-[#111111]">TDD Research</Link> to save readings.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-[#4A3522]/30 border border-[#4A3522] bg-[#ECE2CC]">
+            <div className="mt-4 divide-y divide-[#4A3522]/30 border border-[#4A3522] bg-[#E4DDD0]">
               {savedArticles.map((a) => (
                 <div key={a.id} className="p-4">
                   <Link href={`/research/${a.slug}`} className="text-base font-bold text-[#111111] hover:underline">

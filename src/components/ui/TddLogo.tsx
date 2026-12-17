@@ -16,22 +16,26 @@ export function TddLogo({
 }: TddLogoProps) {
   const isDarkBg = variant === "dark";
   const isMono = variant === "monochrome";
-  const borderInk = isMono ? "currentColor" : isDarkBg ? "#D8C9AD" : "#2C1E12";
-  const textPrimary = isMono ? "currentColor" : isDarkBg ? "#F6F1E3" : "#111111";
+  const textPrimary = isMono ? "currentColor" : isDarkBg ? "#EDE7DB" : "#111111";
   const logoSrc = src || "/tdd-mark.png";
 
   return (
     <span className={`font-typewriter inline-flex min-w-0 items-center gap-2.5 ${className}`}>
-      <img
-        src={logoSrc}
-        alt="TDD Emblem"
-        width={compact ? 54 : 44}
-        height={compact ? 42 : 34}
-        className={`shrink-0 border object-cover ${
-          compact ? "h-[42px] w-[54px]" : "h-[34px] w-[44px]"
-        } ${isMono ? "grayscale contrast-125" : ""}`}
-        style={{ borderColor: borderInk }}
-      />
+      <span
+        className={`inline-flex shrink-0 items-center justify-center ${
+          isDarkBg ? "bg-[#EDE7DB] px-2 py-1" : ""
+        }`}
+      >
+        <img
+          src={logoSrc}
+          alt="TDD Emblem"
+          width={compact ? 48 : 42}
+          height={compact ? 36 : 32}
+          className={`shrink-0 object-contain ${
+            compact ? "h-9 w-auto" : "h-8 w-auto"
+          } ${isMono ? "grayscale contrast-125" : ""}`}
+        />
+      </span>
 
       {!compact && (
         <span

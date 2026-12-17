@@ -56,7 +56,7 @@ export function PagesAdminClient({ pages }: { pages: WebsitePage[] }) {
             type="button"
             onClick={() => choose(p)}
             className={`border px-3 py-1.5 text-xs font-semibold ${
-              selected?.id === p.id ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3]" : "border-[#4A3522] bg-[#ECE2CC]"
+              selected?.id === p.id ? "border-[#2C1E12] bg-[#2C1E12] text-[#EDE7DB]" : "border-[#4A3522] bg-[#E4DDD0]"
             }`}
           >
             {p.title}
@@ -65,11 +65,11 @@ export function PagesAdminClient({ pages }: { pages: WebsitePage[] }) {
       </div>
 
       {selected && (
-        <form onSubmit={handleSave} className="border border-[#4A3522] bg-[#ECE2CC] p-6 space-y-4">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-sm font-semibold" />
-          <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <textarea rows={10} value={contentMarkdown} onChange={(e) => setContentMarkdown(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] p-3 font-mono text-xs" />
-          <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#F6F1E3] uppercase">Save Page</button>
+        <form onSubmit={handleSave} className="border border-[#4A3522] bg-[#E4DDD0] p-6 space-y-4">
+          <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-sm font-semibold" />
+          <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <textarea rows={10} value={contentMarkdown} onChange={(e) => setContentMarkdown(e.target.value)} className="w-full border border-[#4A3522] bg-[#EDE7DB] p-3 font-mono text-xs" />
+          <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#EDE7DB] uppercase">Save Page</button>
           {msg && <p className="text-xs font-semibold">{msg}</p>}
         </form>
       )}

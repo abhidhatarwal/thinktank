@@ -16,7 +16,7 @@ export default async function ContactPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Institutional Desk"
         title="Contact & Collaboration"
@@ -24,13 +24,13 @@ export default async function ContactPage() {
       />
 
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7 border border-[#8A7359] bg-[#F6F1E3] p-6 sm:p-8">
+        <div className="lg:col-span-7 border border-[#8A7359] bg-[#EDE7DB] p-6 sm:p-8">
           <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12] mb-5">Send an Enquiry</h2>
           <ContactForm />
         </div>
 
         <aside className="lg:col-span-5 space-y-6">
-          <div className="border border-[#8A7359] bg-[#ECE2CC] p-6">
+          <div className="border border-[#8A7359] bg-[#E4DDD0] p-6">
             <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">Direct Correspondence</h2>
             <div className="mt-4 space-y-3 text-sm text-[#3B2E22]">
               <p className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <div className="border border-[#8A7359] bg-[#ECE2CC] p-6 text-xs leading-relaxed text-[#2C1E12]">
+          <div className="border border-[#8A7359] bg-[#E4DDD0] p-6 text-xs leading-relaxed text-[#2C1E12]">
             <div className="flex items-center gap-2 font-semibold uppercase tracking-wider">
               <ShieldCheck className="h-4 w-4 text-[#4A3522]" /> Confidentiality &amp; Privacy
             </div>

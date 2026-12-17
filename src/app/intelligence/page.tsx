@@ -27,7 +27,7 @@ function verificationBadge(status: string) {
     case "verified_public_record":
       return { label: "Verified Public Record", cls: "bg-[#2C1E12] text-white" };
     case "corroborated_osint":
-      return { label: "Corroborated OSINT", cls: "bg-[#2C1E12] text-[#F6F1E3]" };
+      return { label: "Corroborated OSINT", cls: "bg-[#2C1E12] text-[#EDE7DB]" };
     case "developing_unverified":
       return { label: "Developing / Unverified", cls: "bg-amber-100 text-amber-900 border border-amber-300" };
     default:
@@ -46,7 +46,7 @@ export default async function IntelligenceDeskPage() {
   ]);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Data & Open-Source Analysis"
         title="TDD Intelligence Desk"
@@ -56,19 +56,19 @@ export default async function IntelligenceDeskPage() {
           <a href="#monitor" className="border border-[#2C1E12] bg-[#2C1E12] px-3 py-1.5 text-white">
             Situation Monitor
           </a>
-          <a href="#countries" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#countries" className="border border-[#8A7359] bg-[#E4DDD0] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Country Profiles
           </a>
-          <a href="#regions" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#regions" className="border border-[#8A7359] bg-[#E4DDD0] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Regional Hubs
           </a>
-          <a href="#timelines" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#timelines" className="border border-[#8A7359] bg-[#E4DDD0] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Timelines
           </a>
-          <a href="#datasets" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#datasets" className="border border-[#8A7359] bg-[#E4DDD0] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             Data Visualisations
           </a>
-          <a href="#osint" className="border border-[#8A7359] bg-[#ECE2CC] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
+          <a href="#osint" className="border border-[#8A7359] bg-[#E4DDD0] px-3 py-1.5 text-[#2C1E12] hover:border-[#4A3522]">
             OSINT Research
           </a>
         </div>
@@ -93,7 +93,7 @@ export default async function IntelligenceDeskPage() {
             ) : situationEntries.map((entry) => {
               const badge = verificationBadge(entry.verificationStatus);
               return (
-                <article key={entry.id} className="border border-[#8A7359] bg-[#F6F1E3] p-6">
+                <article key={entry.id} className="border border-[#8A7359] bg-[#EDE7DB] p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <span className={`px-2 py-0.5 font-semibold uppercase tracking-wider ${badge.cls}`}>
                       {badge.label}
@@ -139,14 +139,14 @@ export default async function IntelligenceDeskPage() {
               <Link
                 key={country.id}
                 href={`/intelligence/countries/${country.slug}`}
-                className="group border border-[#8A7359] bg-[#ECE2CC] p-6 hover:border-[#2C1E12] transition-colors"
+                className="group border border-[#8A7359] bg-[#E4DDD0] p-6 hover:border-[#2C1E12] transition-colors"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-label-meta font-semibold tracking-widest text-[#4A3522] uppercase">
                     {country.regionName || "Global"} · {country.isoCode}
                   </span>
                   {country.isDemonstration && (
-                    <span className="bg-[#ECE2CC] px-2 py-0.5 text-[10px] text-[#3B2E22]">Demo Dossier</span>
+                    <span className="bg-[#E4DDD0] px-2 py-0.5 text-[10px] text-[#3B2E22]">Demo Dossier</span>
                   )}
                 </div>
                 <h3 className="font-serif-display mt-2 text-2xl font-bold text-[#2C1E12] group-hover:text-[#4A3522]">
@@ -176,7 +176,7 @@ export default async function IntelligenceDeskPage() {
               <Link
                 key={region.id}
                 href={`/intelligence/regions/${region.slug}`}
-                className="border border-[#8A7359] bg-[#F6F1E3] p-5 hover:border-[#4A3522]"
+                className="border border-[#8A7359] bg-[#EDE7DB] p-5 hover:border-[#4A3522]"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">{region.name}</h3>
@@ -202,7 +202,7 @@ export default async function IntelligenceDeskPage() {
             {timelines.length === 0 ? (
               <ComingSoonNotice section="Chronological Timelines" heading="Coming Soon" description="Structured historical and contemporary timelines are forthcoming." showSubscribeCta={false} />
             ) : timelines.map((tl) => (
-              <div key={tl.id} className="border border-[#8A7359] bg-[#F6F1E3] p-6">
+              <div key={tl.id} className="border border-[#8A7359] bg-[#EDE7DB] p-6">
                 <h3 className="font-serif-display text-xl font-bold text-[#2C1E12]">{tl.title}</h3>
                 <p className="mt-1 text-xs text-[#3B2E22]">{tl.description}</p>
                 <ol className="mt-6 space-y-4 border-l-2 border-[#4A3522] pl-5">
@@ -238,7 +238,7 @@ export default async function IntelligenceDeskPage() {
                 <ComingSoonNotice section="Empirical Datasets" heading="Coming Soon" description="Verified public datasets and comparative visualisations are forthcoming." showSubscribeCta={false} />
               </div>
             ) : datasets.map((ds) => (
-              <div key={ds.id} className="min-w-0 border border-[#8A7359] bg-[#ECE2CC] p-6">
+              <div key={ds.id} className="min-w-0 border border-[#8A7359] bg-[#E4DDD0] p-6">
                 <div className="flex items-center justify-between text-xs text-[#3B2E22]">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#4A3522] uppercase">
                     <Database className="h-3.5 w-3.5" /> {ds.category}
@@ -279,7 +279,7 @@ export default async function IntelligenceDeskPage() {
             </h2>
           </div>
 
-          <div className="mt-4 flex items-start gap-3 border border-[#8A7359] bg-[#ECE2CC] p-4 text-xs text-[#2C1E12]">
+          <div className="mt-4 flex items-start gap-3 border border-[#8A7359] bg-[#E4DDD0] p-4 text-xs text-[#2C1E12]">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#4A3522]" />
             <p>
               All OSINT briefs use strictly lawful, publicly accessible records, satellite imagery, and public infrastructure filings. Every brief explicitly documents verification methodology and confidence levels.
@@ -292,7 +292,7 @@ export default async function IntelligenceDeskPage() {
                 <ComingSoonNotice section="OSINT Research" heading="Coming Soon" description="Lawful open-source verification briefs are forthcoming." showSubscribeCta={false} />
               </div>
             ) : osintEntries.map((entry) => (
-              <article key={entry.id} className="border border-[#8A7359] bg-[#ECE2CC] p-6">
+              <article key={entry.id} className="border border-[#8A7359] bg-[#E4DDD0] p-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#2C1E12]">
                     <Eye className="h-3.5 w-3.5 text-[#4A3522]" />
@@ -303,7 +303,7 @@ export default async function IntelligenceDeskPage() {
                 <h3 className="font-serif-display mt-2 text-lg font-bold text-[#2C1E12]">{entry.headline}</h3>
                 <p className="mt-2 text-sm text-[#3B2E22]">{entry.analyticalContext}</p>
                 {entry.verificationMethodology && (
-                  <p className="mt-3 flex items-start gap-2 bg-[#F6F1E3] p-3 text-xs text-[#111111]">
+                  <p className="mt-3 flex items-start gap-2 bg-[#EDE7DB] p-3 text-xs text-[#111111]">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4A3522]" />
                     <span><strong>Methodology:</strong> {entry.verificationMethodology}</span>
                   </p>

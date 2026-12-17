@@ -66,10 +66,10 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
     }
   };
 
-  const labelCls = dark ? "text-[#F6F1E3]" : "text-[#111111]";
+  const labelCls = dark ? "text-[#EDE7DB]" : "text-[#111111]";
   const inputCls = dark
-    ? "border-[#6E5A46] bg-[#21160D] text-[#F6F1E3] placeholder-[#B8A78D]"
-    : "border-[#4A3522] bg-[#F6F1E3] text-[#111111] placeholder-[#6E5A46]";
+    ? "border-[#6E5A46] bg-[#21160D] text-[#EDE7DB] placeholder-[#B8A78D]"
+    : "border-[#4A3522] bg-[#EDE7DB] text-[#111111] placeholder-[#6E5A46]";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -117,10 +117,10 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
                 onClick={() => toggleInterest(topic)}
                 className={`border px-2.5 py-1 text-xs transition-colors ${
                   active
-                    ? "border-[#2C1E12] bg-[#2C1E12] text-[#F6F1E3] font-bold"
+                    ? "border-[#2C1E12] bg-[#2C1E12] text-[#EDE7DB] font-bold"
                     : dark
-                    ? "border-[#6E5A46] text-[#E5D9BF] hover:border-[#F6F1E3]"
-                    : "border-[#4A3522] bg-[#F6F1E3] text-[#111111] hover:bg-[#E5D9BF]"
+                    ? "border-[#6E5A46] text-[#DCD3C4] hover:border-[#EDE7DB]"
+                    : "border-[#4A3522] bg-[#EDE7DB] text-[#111111] hover:bg-[#DCD3C4]"
                 }`}
               >
                 {topic}
@@ -147,7 +147,7 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
           role="status"
           className={`flex items-start gap-2 border p-3 text-xs ${
             feedback.type === "success"
-              ? "border-[#2C1E12] bg-[#F6F1E3] text-[#111111]"
+              ? "border-[#2C1E12] bg-[#EDE7DB] text-[#111111]"
               : "border-red-700 bg-red-50 text-red-900"
           }`}
         >
@@ -166,7 +166,7 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-2 border border-[#2C1E12] bg-[#2C1E12] px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-[#F6F1E3] uppercase hover:bg-[#111111] disabled:opacity-60 transition-colors"
+        className="inline-flex items-center gap-2 border border-[#2C1E12] bg-[#2C1E12] px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-[#EDE7DB] uppercase hover:bg-[#111111] disabled:opacity-60 transition-colors"
       >
         <Mail className="h-4 w-4" />
         {submitting ? "Subscribing..." : "Subscribe"}

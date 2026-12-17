@@ -12,7 +12,7 @@ export function ComingSoonNotice({
   description = "Forthcoming records will be published here.",
 }: ComingSoonNoticeProps) {
   return (
-    <div className="font-typewriter border border-[#4A3522]/60 bg-[#ECE2CC] px-6 py-7 text-center">
+    <div className="font-typewriter border border-[#4A3522]/60 bg-[#E4DDD0] px-6 py-7 text-center">
       <h3 className="text-base font-bold text-[#111111] uppercase tracking-wider">
         {heading}
       </h3>

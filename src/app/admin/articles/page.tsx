@@ -22,15 +22,15 @@ export default async function AdminArticlesPage() {
         </div>
         <Link
           href="/admin/articles/new"
-          className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2.5 text-xs font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
+          className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2.5 text-xs font-bold tracking-wider text-[#EDE7DB] uppercase hover:bg-[#111111]"
         >
           + New Article
         </Link>
       </div>
 
-      <div className="overflow-x-auto border border-[#4A3522] bg-[#F6F1E3]">
+      <div className="overflow-x-auto border border-[#4A3522] bg-[#EDE7DB]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#2C1E12] text-[#F6F1E3] uppercase tracking-wider">
+          <thead className="bg-[#2C1E12] text-[#EDE7DB] uppercase tracking-wider">
             <tr>
               <th className="px-4 py-3">Headline</th>
               <th className="px-4 py-3">Category</th>
@@ -42,12 +42,12 @@ export default async function AdminArticlesPage() {
           </thead>
           <tbody className="divide-y divide-[#4A3522]/25">
             {articles.map((a) => (
-              <tr key={a.id} className="hover:bg-[#ECE2CC]">
+              <tr key={a.id} className="hover:bg-[#E4DDD0]">
                 <td className="px-4 py-3 font-bold text-[#111111]">{a.title}</td>
                 <td className="px-4 py-3 text-[#2C1E12]">{a.categoryName}</td>
                 <td className="px-4 py-3 text-[#2C1E12]">{a.authorName}</td>
                 <td className="px-4 py-3">
-                  <span className="border border-[#4A3522] bg-[#ECE2CC] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
+                  <span className="border border-[#4A3522] bg-[#E4DDD0] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
                     {a.status.replace(/_/g, " ")}
                   </span>
                 </td>

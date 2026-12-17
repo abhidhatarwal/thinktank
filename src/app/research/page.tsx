@@ -20,7 +20,7 @@ export default async function ResearchIndexPage() {
   ]);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Research & Analysis"
         title="Strategic Research Archive"
@@ -37,7 +37,7 @@ export default async function ResearchIndexPage() {
             />
           </div>
           <aside className="min-w-0 lg:col-span-4 space-y-6">
-            <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#F6F1E3] p-6">
+            <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#EDE7DB] p-6">
               <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">
                 Research Programmes
               </h2>

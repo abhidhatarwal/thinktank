@@ -27,14 +27,14 @@ export default async function ContributorProfilePage({ params }: { params: Promi
   const authoredPubs = pubs.filter((p) => p.contributorId === contributor.id);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
-      <section className="border-b-2 border-[#111111] bg-[#ECE2CC] py-8 sm:py-10">
+    <div className="bg-[#EDE7DB] text-[#111111]">
+      <section className="border-b-2 border-[#111111] bg-[#E4DDD0] py-8 sm:py-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link href="/contributors" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#3B2E22] uppercase hover:text-[#2C1E12]">
             <ArrowLeft className="h-3.5 w-3.5" /> Return to Contributor Directory
           </Link>
           <div className="font-typewriter mt-5 flex flex-wrap items-center gap-3 text-xs">
-            <span className="border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-0.5 font-bold text-[#2C1E12] uppercase">
+            <span className="border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-0.5 font-bold text-[#2C1E12] uppercase">
               {contributor.roleTitle}
             </span>
             {contributor.isDemonstration && (
@@ -108,7 +108,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
               <h2 className="font-serif-display text-2xl font-bold text-[#2C1E12]">Publications</h2>
               <div className="mt-4 space-y-3">
                 {authoredPubs.map((p) => (
-                  <Link key={p.id} href={`/publications/${p.slug}`} className="block border border-[#8A7359] bg-[#F6F1E3] p-4 hover:border-[#4A3522]">
+                  <Link key={p.id} href={`/publications/${p.slug}`} className="block border border-[#8A7359] bg-[#EDE7DB] p-4 hover:border-[#4A3522]">
                     <span className="text-[11px] font-semibold text-[#4A3522] uppercase">{p.categoryName}</span>
                     <h3 className="font-serif-display mt-1 text-base font-bold text-[#2C1E12]">{p.title}</h3>
                   </Link>
@@ -119,11 +119,11 @@ export default async function ContributorProfilePage({ params }: { params: Promi
         </div>
 
         <aside className="lg:col-span-4">
-          <div className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+          <div className="border border-[#8A7359] bg-[#EDE7DB] p-5">
             <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Areas of Expertise</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {contributor.researchInterests.map((ri) => (
-                <span key={ri} className="border border-[#8A7359] bg-[#ECE2CC] px-2.5 py-1 text-xs text-[#2C1E12]">
+                <span key={ri} className="border border-[#8A7359] bg-[#E4DDD0] px-2.5 py-1 text-xs text-[#2C1E12]">
                   {ri}
                 </span>
               ))}

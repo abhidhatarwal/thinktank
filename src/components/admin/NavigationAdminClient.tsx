@@ -50,14 +50,14 @@ export function NavigationAdminClient({ items }: { items: NavigationItem[] }) {
         <h1 className="font-serif-display text-2xl font-bold text-[#111111]">Navigation Management</h1>
       </div>
 
-      <form onSubmit={handleAdd} className="grid gap-3 border border-[#4A3522] bg-[#ECE2CC] p-5 sm:grid-cols-4">
-        <input required placeholder="Label *" value={label} onChange={(e) => setLabel(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <input required placeholder="Path (e.g. /research) *" value={href} onChange={(e) => setHref(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <input type="number" value={displayOrder} onChange={(e) => setDisplayOrder(Number(e.target.value))} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <button type="submit" className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#F6F1E3] uppercase">Add Nav Link</button>
+      <form onSubmit={handleAdd} className="grid gap-3 border border-[#4A3522] bg-[#E4DDD0] p-5 sm:grid-cols-4">
+        <input required placeholder="Label *" value={label} onChange={(e) => setLabel(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <input required placeholder="Path (e.g. /research) *" value={href} onChange={(e) => setHref(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <input type="number" value={displayOrder} onChange={(e) => setDisplayOrder(Number(e.target.value))} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <button type="submit" className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#EDE7DB] uppercase">Add Nav Link</button>
       </form>
 
-      <div className="border border-[#4A3522] bg-[#ECE2CC] divide-y divide-[#4A3522]/25">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] divide-y divide-[#4A3522]/25">
         {items.map((item) => (
           <div key={item.id} className="flex items-center justify-between px-4 py-3 text-xs">
             <div>

@@ -83,7 +83,7 @@ export function ContactForm() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2.5 text-sm"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#E4DDD0] px-3.5 py-2.5 text-sm"
           />
         </div>
         <div>
@@ -96,7 +96,7 @@ export function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2.5 text-sm"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#E4DDD0] px-3.5 py-2.5 text-sm"
           />
         </div>
       </div>
@@ -111,7 +111,7 @@ export function ContactForm() {
             type="text"
             value={organisation}
             onChange={(e) => setOrganisation(e.target.value)}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2.5 text-sm"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#E4DDD0] px-3.5 py-2.5 text-sm"
           />
         </div>
         <div>
@@ -122,7 +122,7 @@ export function ContactForm() {
             id="c-cat"
             value={category}
             onChange={(e) => setCategory(e.target.value as (typeof CATEGORIES)[number])}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2.5 text-sm"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#E4DDD0] px-3.5 py-2.5 text-sm"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -141,7 +141,7 @@ export function ContactForm() {
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="mt-1.5 w-full border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2.5 text-sm"
+          className="mt-1.5 w-full border border-[#4A3522] bg-[#E4DDD0] px-3.5 py-2.5 text-sm"
         />
       </div>
 
@@ -156,7 +156,7 @@ export function ContactForm() {
           minLength={20}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1.5 w-full border border-[#4A3522] bg-[#ECE2CC] px-3.5 py-2.5 text-sm"
+          className="mt-1.5 w-full border border-[#4A3522] bg-[#E4DDD0] px-3.5 py-2.5 text-sm"
         />
       </div>
 
@@ -165,7 +165,7 @@ export function ContactForm() {
           role="status"
           className={`flex items-start gap-2 border p-3.5 text-xs ${
             feedback.type === "success"
-              ? "border-[#4A3522] bg-[#ECE2CC] text-[#2C1E12]"
+              ? "border-[#4A3522] bg-[#E4DDD0] text-[#2C1E12]"
               : "border-red-400 bg-red-50 text-red-900"
           }`}
         >

@@ -9,7 +9,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ settings }: SiteFooterProps) {
   return (
-    <footer className="border-t-2 border-[#111111] bg-[#2C1E12] text-[#F6F1E3]">
+    <footer className="border-t-2 border-[#111111] bg-[#2C1E12] text-[#EDE7DB]">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Identity */}
@@ -30,7 +30,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             <h3 className="text-[11px] font-bold tracking-[0.14em] text-[#CFC0A3] uppercase">
               Research
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#F6F1E3]">
+            <ul className="mt-2.5 space-y-1.5 text-xs text-[#EDE7DB]">
               <li><Link href="/research" className="hover:underline">All Records</Link></li>
               <li><Link href="/geopolitics" className="hover:underline">Geopolitics</Link></li>
               <li><Link href="/strategic-affairs" className="hover:underline">Strategic Affairs</Link></li>
@@ -43,7 +43,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             <h3 className="text-[11px] font-bold tracking-[0.14em] text-[#CFC0A3] uppercase">
               Publications
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#F6F1E3]">
+            <ul className="mt-2.5 space-y-1.5 text-xs text-[#EDE7DB]">
               <li><Link href="/publications" className="hover:underline">Publication Library</Link></li>
               <li><Link href="/contributors" className="hover:underline">Contributors</Link></li>
               <li><Link href="/events" className="hover:underline">Events &amp; Dialogues</Link></li>
@@ -56,7 +56,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             <h3 className="text-[11px] font-bold tracking-[0.14em] text-[#CFC0A3] uppercase">
               Institution
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-xs text-[#F6F1E3]">
+            <ul className="mt-2.5 space-y-1.5 text-xs text-[#EDE7DB]">
               <li><Link href="/about" className="hover:underline">About TDD</Link></li>
               <li><Link href="/dispatch-registry" className="hover:underline">Dispatch Registry</Link></li>
               <li><Link href="/contact" className="hover:underline">Contact</Link></li>

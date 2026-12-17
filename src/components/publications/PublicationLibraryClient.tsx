@@ -38,7 +38,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
   return (
     <div>
       {/* Filter Toolbar */}
-      <div className="grid gap-3 border border-[#4A3522] bg-[#ECE2CC] p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 border border-[#4A3522] bg-[#E4DDD0] p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label htmlFor="pub-cat" className="block text-[11px] font-bold tracking-wider text-[#111111] uppercase">
             Category
@@ -47,7 +47,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
             id="pub-cat"
             value={categorySlug}
             onChange={(e) => setCategorySlug(e.target.value)}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs text-[#111111]"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -64,7 +64,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
             id="pub-subject"
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs text-[#111111]"
           >
             <option value="all">All Subjects</option>
             {researchAreas.map((a) => (
@@ -81,7 +81,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
             id="pub-year"
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs text-[#111111]"
           >
             <option value="all">All Years</option>
             {years.map((y) => (
@@ -100,7 +100,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
             value={authorQuery}
             onChange={(e) => setAuthorQuery(e.target.value)}
             placeholder="Filter by author..."
-            className="mt-1.5 w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs text-[#111111]"
+            className="mt-1.5 w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs text-[#111111]"
           />
         </div>
       </div>
@@ -121,7 +121,7 @@ export function PublicationLibraryClient({ initialPublications, categories, rese
           </p>
         ) : (
           filtered.map((pub) => (
-            <article key={pub.id} className="flex flex-col justify-between border border-[#8A7359] bg-[#ECE2CC] p-6">
+            <article key={pub.id} className="flex flex-col justify-between border border-[#8A7359] bg-[#E4DDD0] p-6">
               <div>
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-label-meta font-semibold tracking-wider text-[#4A3522] uppercase">

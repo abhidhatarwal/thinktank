@@ -19,7 +19,7 @@ export function EditorialPageHeader({
   children,
 }: EditorialPageHeaderProps) {
   return (
-    <section className="border-b border-[#2C1E12] bg-[#ECE2CC]">
+    <section className="border-b border-[#2C1E12] bg-[#E4DDD0]">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {backHref && backLabel && (
           <Link

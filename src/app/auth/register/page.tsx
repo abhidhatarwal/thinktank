@@ -34,8 +34,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="bg-[#F6F1E3] py-16 text-[#111111]">
-      <div className="mx-auto max-w-md border border-[#2C1E12] bg-[#ECE2CC] p-8">
+    <div className="bg-[#EDE7DB] py-16 text-[#111111]">
+      <div className="mx-auto max-w-md border border-[#2C1E12] bg-[#E4DDD0] p-8">
         <p className="text-xs font-bold tracking-widest text-[#4A3522] uppercase">Reader Membership</p>
         <h1 className="mt-2 text-2xl font-bold text-[#111111] uppercase tracking-wider">Create Reader Account</h1>
         <p className="mt-1.5 text-xs text-[#2C1E12]">
@@ -53,7 +53,7 @@ export default function RegisterPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
+              className="mt-1 w-full border border-[#4A3522] bg-[#EDE7DB] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <div>
@@ -66,7 +66,7 @@ export default function RegisterPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
+              className="mt-1 w-full border border-[#4A3522] bg-[#EDE7DB] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <div>
@@ -80,7 +80,7 @@ export default function RegisterPage() {
               minLength={10}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full border border-[#4A3522] bg-[#F6F1E3] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
+              className="mt-1 w-full border border-[#4A3522] bg-[#EDE7DB] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
 
@@ -89,7 +89,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full border border-[#2C1E12] bg-[#2C1E12] py-3 text-xs font-bold tracking-widest text-[#F6F1E3] uppercase hover:bg-[#111111]"
+            className="w-full border border-[#2C1E12] bg-[#2C1E12] py-3 text-xs font-bold tracking-widest text-[#EDE7DB] uppercase hover:bg-[#111111]"
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>

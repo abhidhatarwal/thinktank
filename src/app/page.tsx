@@ -30,7 +30,7 @@ export default async function HomePage() {
   const featuredPubs = publications.slice(0, 5);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <HeroSection
         title={settings.siteTitle}
         tagline={settings.tagline}
@@ -38,7 +38,7 @@ export default async function HomePage() {
 
       <div className="mx-auto max-w-5xl divide-y divide-[#4A3522]/45 px-4 sm:px-6">
         {/* Featured Analysis */}
-        <section className="py-9">
+        <section className="py-6 sm:py-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
             <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
               Featured Analysis
@@ -84,7 +84,7 @@ export default async function HomePage() {
         </section>
 
         {/* Latest Intelligence & Analysis */}
-        <section className="py-9">
+        <section className="py-6 sm:py-7">
           <div className="mb-4 border-b border-[#2C1E12] pb-2">
             <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
               Latest Intelligence &amp; Analysis
@@ -98,7 +98,7 @@ export default async function HomePage() {
         </section>
 
         {/* TDD Perspective */}
-        <section className="py-9">
+        <section className="py-6 sm:py-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
             <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
               TDD Perspective
@@ -132,7 +132,7 @@ export default async function HomePage() {
         </section>
 
         {/* Research Areas */}
-        <section className="py-9">
+        <section className="py-6 sm:py-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
             <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
               Research Areas
@@ -147,7 +147,7 @@ export default async function HomePage() {
               <Link
                 key={area.id}
                 href={`/research/areas/${area.slug}`}
-                className="flex items-baseline gap-3 py-2.5 hover:bg-[#ECE2CC] px-2 transition-colors"
+                className="flex items-baseline gap-3 py-2.5 hover:bg-[#E4DDD0] px-2 transition-colors"
               >
                 <span className="w-6 shrink-0 text-xs font-bold text-[#4A3522]">
                   {index + 1}.
@@ -161,7 +161,7 @@ export default async function HomePage() {
         </section>
 
         {/* Featured Publications */}
-        <section className="py-9">
+        <section className="py-6 sm:py-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#2C1E12] pb-2">
             <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">
               Featured Publications
@@ -191,13 +191,13 @@ export default async function HomePage() {
                   <div className="flex shrink-0 items-center gap-2 text-xs">
                     <Link
                       href={`/publications/${pub.slug}`}
-                      className="border border-[#4A3522] bg-[#ECE2CC] px-3 py-1 font-bold text-[#111111] hover:bg-[#E5D9BF]"
+                      className="border border-[#4A3522] bg-[#E4DDD0] px-3 py-1 font-bold text-[#111111] hover:bg-[#DCD3C4]"
                     >
                       Record
                     </Link>
                     <a
                       href={`/api/publications/${pub.id}/download`}
-                      className="border border-[#2C1E12] bg-[#2C1E12] px-3 py-1 font-bold text-[#F6F1E3] hover:bg-[#111111]"
+                      className="border border-[#2C1E12] bg-[#2C1E12] px-3 py-1 font-bold text-[#EDE7DB] hover:bg-[#111111]"
                     >
                       PDF
                     </a>

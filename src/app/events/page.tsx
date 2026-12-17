@@ -18,7 +18,7 @@ export default async function EventsPage() {
   const events = await listEvents(false);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Dialogues & Seminars"
         title="Events & Discussions"
@@ -34,7 +34,7 @@ export default async function EventsPage() {
           />
         ) : (
           events.map((ev) => (
-            <article key={ev.id} className="grid gap-6 border border-[#8A7359] bg-[#F6F1E3] p-6 lg:grid-cols-12">
+            <article key={ev.id} className="grid gap-6 border border-[#8A7359] bg-[#EDE7DB] p-6 lg:grid-cols-12">
               <div className="min-w-0 lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="bg-[#2C1E12] px-2.5 py-0.5 font-semibold text-white uppercase">

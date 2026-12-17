@@ -11,7 +11,7 @@ export async function InstitutionalPolicyView({ slug }: { slug: string }) {
   const html = renderSafeMarkdownHtml(page.contentMarkdown);
 
   return (
-    <div className="bg-[#ECE2CC]">
+    <div className="bg-[#E4DDD0]">
       <EditorialPageHeader
         kicker="Institutional Governance"
         title={page.title}

@@ -24,15 +24,15 @@ export default async function PublicationDetailPage({ params }: { params: Promis
   if (!pub) notFound();
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
-      <section className="border-b-2 border-[#111111] bg-[#ECE2CC] py-8 sm:py-10">
+    <div className="bg-[#EDE7DB] text-[#111111]">
+      <section className="border-b-2 border-[#111111] bg-[#E4DDD0] py-8 sm:py-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link href="/publications" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#3B2E22] uppercase hover:text-[#2C1E12]">
             <ArrowLeft className="h-3.5 w-3.5" /> Return to Publication Library
           </Link>
 
           <div className="font-typewriter mt-5 flex flex-wrap gap-3 text-xs text-[#3B2E22]">
-            <span className="border border-[#4A3522] bg-[#ECE2CC] px-2.5 py-0.5 font-bold text-[#2C1E12] uppercase">
+            <span className="border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-0.5 font-bold text-[#2C1E12] uppercase">
               {pub.categoryName}
             </span>
             <span>{pub.publicationYear}</span>
@@ -67,7 +67,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
               </h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {pub.keywords.map((kw) => (
-                  <span key={kw} className="font-typewriter border border-[#8A7359] bg-[#F6F1E3] px-3 py-1 text-xs text-[#2C1E12]">
+                  <span key={kw} className="font-typewriter border border-[#8A7359] bg-[#EDE7DB] px-3 py-1 text-xs text-[#2C1E12]">
                     {kw}
                   </span>
                 ))}
@@ -75,7 +75,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
             </div>
           )}
 
-          <div className="border border-[#8A7359] bg-[#F6F1E3] p-6 space-y-4">
+          <div className="border border-[#8A7359] bg-[#EDE7DB] p-6 space-y-4">
             <h2 className="font-serif-display text-xl font-semibold text-[#2C1E12]">Bibliographic Citations</h2>
             {pub.citationApa && (
               <div>
@@ -99,7 +99,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
         </div>
 
         <aside className="lg:col-span-4 space-y-5">
-          <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#ECE2CC] p-6">
+          <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#E4DDD0] p-6">
             <p className="font-typewriter text-xs font-bold tracking-wider text-[#2C1E12] uppercase">
               Library Access Card
             </p>
@@ -109,7 +109,7 @@ export default async function PublicationDetailPage({ params }: { params: Promis
             <p className="font-typewriter mt-1 text-xs text-[#3B2E22]">Recorded Downloads: {pub.downloadCount}</p>
             <a
               href={`/api/publications/${pub.id}/download`}
-              className="font-typewriter mt-5 flex w-full items-center justify-center gap-2 bg-[#2C1E12] px-4 py-3 text-xs font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
+              className="font-typewriter mt-5 flex w-full items-center justify-center gap-2 bg-[#2C1E12] px-4 py-3 text-xs font-bold tracking-wider text-[#EDE7DB] uppercase hover:bg-[#111111]"
             >
               <Download className="h-4 w-4 text-[#4A3522]" /> Download Full PDF
             </a>

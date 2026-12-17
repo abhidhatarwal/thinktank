@@ -47,18 +47,18 @@ export function EditorialReviewClient({
       </div>
 
       {msg && (
-        <div className="border border-[#4A3522] bg-[#ECE2CC] p-3 text-xs text-[#111111]">{msg}</div>
+        <div className="border border-[#4A3522] bg-[#E4DDD0] p-3 text-xs text-[#111111]">{msg}</div>
       )}
 
       <div className="space-y-4">
         {articles.map((a) => (
-          <div key={a.id} className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-3">
+          <div key={a.id} className="border border-[#4A3522] bg-[#E4DDD0] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-serif-display text-lg font-bold text-[#111111]">{a.title}</h2>
                 <p className="text-xs text-[#4A3522]">{a.authorName} · {a.categoryName}</p>
               </div>
-              <span className="border border-[#4A3522] bg-[#F6F1E3] px-2.5 py-1 text-[11px] font-semibold uppercase">
+              <span className="border border-[#4A3522] bg-[#EDE7DB] px-2.5 py-1 text-[11px] font-semibold uppercase">
                 {a.status.replace(/_/g, " ")}
               </span>
             </div>
@@ -86,13 +86,13 @@ export function EditorialReviewClient({
                   <button type="button" onClick={() => act(a.id, "under_editorial_review")} className="border border-[#4A3522] px-3 py-1.5">
                     Mark Under Review
                   </button>
-                  <button type="button" onClick={() => act(a.id, "revision_required")} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-1.5 text-[#2C1E12]">
+                  <button type="button" onClick={() => act(a.id, "revision_required")} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-1.5 text-[#2C1E12]">
                     Request Revision
                   </button>
-                  <button type="button" onClick={() => act(a.id, "approved")} className="border border-[#2C1E12] bg-[#2C1E12] px-3 py-1.5 font-bold text-[#F6F1E3] hover:bg-[#111111]">
+                  <button type="button" onClick={() => act(a.id, "approved")} className="border border-[#2C1E12] bg-[#2C1E12] px-3 py-1.5 font-bold text-[#EDE7DB] hover:bg-[#111111]">
                     Approve
                   </button>
-                  <button type="button" onClick={() => act(a.id, "published")} className="bg-[#2C1E12] px-3 py-1.5 font-semibold text-[#F6F1E3]">
+                  <button type="button" onClick={() => act(a.id, "published")} className="bg-[#2C1E12] px-3 py-1.5 font-semibold text-[#EDE7DB]">
                     Publish
                   </button>
                   <button type="button" onClick={() => act(a.id, "archived")} className="border border-[#4A3522] px-3 py-1.5 text-[#4A3522]">
@@ -105,7 +105,7 @@ export function EditorialReviewClient({
         ))}
       </div>
 
-      <section className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+      <section className="border border-[#4A3522] bg-[#E4DDD0] p-6">
         <h2 className="font-serif-display text-xl font-bold text-[#111111]">Editorial Activity Log</h2>
         <div className="mt-4 divide-y divide-[#4A3522]/25 text-xs">
           {reviews.map((r) => (

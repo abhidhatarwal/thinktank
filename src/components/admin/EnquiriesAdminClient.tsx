@@ -26,15 +26,15 @@ export function EnquiriesAdminClient({ enquiries }: { enquiries: ContactEnquiry[
 
       <div className="space-y-4">
         {enquiries.length === 0 ? (
-          <div className="border border-[#4A3522] bg-[#ECE2CC] p-6 text-xs text-[#4A3522]">
+          <div className="border border-[#4A3522] bg-[#E4DDD0] p-6 text-xs text-[#4A3522]">
             No contact enquiries received yet.
           </div>
         ) : (
           enquiries.map((e) => (
-            <div key={e.id} className="border border-[#4A3522] bg-[#ECE2CC] p-5 space-y-2 text-xs">
+            <div key={e.id} className="border border-[#4A3522] bg-[#E4DDD0] p-5 space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="bg-[#2C1E12] px-2 py-0.5 text-[10px] font-semibold text-[#F6F1E3] uppercase">
+                  <span className="bg-[#2C1E12] px-2 py-0.5 text-[10px] font-semibold text-[#EDE7DB] uppercase">
                     {e.category}
                   </span>
                   <h2 className="font-serif-display mt-1 text-lg font-bold text-[#111111]">{e.subject}</h2>

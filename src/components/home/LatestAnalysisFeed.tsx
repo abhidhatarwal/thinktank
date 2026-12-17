@@ -123,7 +123,7 @@ export function LatestAnalysisFeed({ initialArticles, totalCount, categories }: 
             type="button"
             disabled={loading}
             onClick={handleLoadMore}
-            className="border border-[#2C1E12] bg-[#ECE2CC] px-5 py-2 text-xs font-bold tracking-wider text-[#111111] uppercase hover:bg-[#2C1E12] hover:text-[#F6F1E3] disabled:opacity-50"
+            className="border border-[#2C1E12] bg-[#E4DDD0] px-5 py-2 text-xs font-bold tracking-wider text-[#111111] uppercase hover:bg-[#2C1E12] hover:text-[#EDE7DB] disabled:opacity-50"
           >
             {loading ? "Loading..." : `Load More (${total - articles.length} remaining)`}
           </button>

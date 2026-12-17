@@ -41,19 +41,19 @@ export default async function AdminOverviewPage() {
         </div>
         <Link
           href="/admin/articles/new"
-          className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2.5 text-xs font-bold tracking-wider text-[#F6F1E3] uppercase hover:bg-[#111111]"
+          className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2.5 text-xs font-bold tracking-wider text-[#EDE7DB] uppercase hover:bg-[#111111]"
         >
           + New Article Draft
         </Link>
       </div>
 
       {/* Archival Ledger Metrics Grid */}
-      <div className="grid border border-[#4A3522] bg-[#ECE2CC] sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
+      <div className="grid border border-[#4A3522] bg-[#E4DDD0] sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#4A3522]/35">
         {cards.map((c) => (
           <Link
             key={c.label}
             href={c.href}
-            className="border-b border-[#4A3522]/35 p-5 hover:bg-[#E5D9BF] transition-colors"
+            className="border-b border-[#4A3522]/35 p-5 hover:bg-[#DCD3C4] transition-colors"
           >
             <p className="text-[11px] font-bold tracking-wider text-[#4A3522] uppercase">
               {c.label}
@@ -65,7 +65,7 @@ export default async function AdminOverviewPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Recent Manuscripts */}
-        <div className="lg:col-span-7 border border-[#4A3522] bg-[#ECE2CC] p-6">
+        <div className="lg:col-span-7 border border-[#4A3522] bg-[#E4DDD0] p-6">
           <div className="flex items-center justify-between border-b border-[#2C1E12] pb-3">
             <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">Recent Manuscripts</h2>
             <Link href="/admin/articles" className="text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
@@ -84,7 +84,7 @@ export default async function AdminOverviewPage() {
                     </Link>
                     <p className="text-[#4A3522]">{a.categoryName} · Updated {formatInstitutionalDate(a.updatedAt)}</p>
                   </div>
-                  <span className="shrink-0 border border-[#4A3522] bg-[#F6F1E3] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
+                  <span className="shrink-0 border border-[#4A3522] bg-[#EDE7DB] px-2 py-0.5 text-[10px] font-bold text-[#2C1E12] uppercase">
                     {a.status.replace(/_/g, " ")}
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export default async function AdminOverviewPage() {
 
         {/* Operational Desk Actions & Activity */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+          <div className="border border-[#4A3522] bg-[#E4DDD0] p-6">
             <h2 className="border-b border-[#2C1E12] pb-3 text-base font-bold tracking-wider text-[#111111] uppercase">
               Operational Actions
             </h2>
@@ -125,7 +125,7 @@ export default async function AdminOverviewPage() {
             </ul>
           </div>
 
-          <div className="border border-[#4A3522] bg-[#ECE2CC] p-6">
+          <div className="border border-[#4A3522] bg-[#E4DDD0] p-6">
             <div className="flex items-center justify-between border-b border-[#2C1E12] pb-3">
               <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">Activity Summary</h2>
               <Link href="/admin/analytics" className="inline-flex items-center gap-1 text-xs font-bold text-[#4A3522] underline hover:text-[#111111]">
@@ -133,19 +133,19 @@ export default async function AdminOverviewPage() {
               </Link>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+              <div className="border border-[#4A3522]/40 bg-[#EDE7DB] p-3">
                 <p className="text-[#4A3522]">Page Views</p>
                 <p className="mt-1 text-lg font-bold text-[#111111]">{analytics.totalPageViews}</p>
               </div>
-              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+              <div className="border border-[#4A3522]/40 bg-[#EDE7DB] p-3">
                 <p className="text-[#4A3522]">Article Reads</p>
                 <p className="mt-1 text-lg font-bold text-[#111111]">{analytics.totalArticleViews}</p>
               </div>
-              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+              <div className="border border-[#4A3522]/40 bg-[#EDE7DB] p-3">
                 <p className="text-[#4A3522]">Search Queries</p>
                 <p className="mt-1 text-lg font-bold text-[#111111]">{analytics.totalSearches}</p>
               </div>
-              <div className="border border-[#4A3522]/40 bg-[#F6F1E3] p-3">
+              <div className="border border-[#4A3522]/40 bg-[#EDE7DB] p-3">
                 <p className="text-[#4A3522]">Open Enquiries</p>
                 <p className="mt-1 text-lg font-bold text-[#111111]">{metrics.openEnquiries}</p>
               </div>

@@ -17,7 +17,7 @@ export default async function ContributorsPage() {
   const contributors = await listContributors(false);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Research Directory"
         title="Contributors & Authors"
@@ -34,20 +34,20 @@ export default async function ContributorsPage() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {contributors.map((c) => (
-              <article key={c.id} className="flex flex-col justify-between border border-[#8A7359] bg-[#F6F1E3] p-6">
+              <article key={c.id} className="flex flex-col justify-between border border-[#8A7359] bg-[#EDE7DB] p-6">
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-label-meta font-semibold tracking-wider text-[#4A3522] uppercase">
                       {c.roleTitle}
                     </span>
                     {c.isDemonstration && (
-                      <span className="border border-[#8A7359] bg-[#ECE2CC] px-2 py-0.5 text-[10px] text-[#3B2E22]">
+                      <span className="border border-[#8A7359] bg-[#E4DDD0] px-2 py-0.5 text-[10px] text-[#3B2E22]">
                         Demonstration
                       </span>
                     )}
                   </div>
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#2C1E12] text-sm font-bold text-[#F6F1E3]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#2C1E12] text-sm font-bold text-[#EDE7DB]">
                       {c.fullName
                         .split(" ")
                         .slice(0, 2)
@@ -67,7 +67,7 @@ export default async function ContributorsPage() {
                   {c.researchInterests.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {c.researchInterests.slice(0, 3).map((interest) => (
-                        <span key={interest} className="border border-[#8A7359] bg-[#ECE2CC] px-2 py-0.5 text-[11px] text-[#2C1E12]">
+                        <span key={interest} className="border border-[#8A7359] bg-[#E4DDD0] px-2 py-0.5 text-[11px] text-[#2C1E12]">
                           {interest}
                         </span>
                       ))}

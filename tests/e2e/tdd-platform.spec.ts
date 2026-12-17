@@ -240,7 +240,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
       });
-      expect(theme.bg).toBe("rgb(246, 241, 227)");
+      expect(theme.bg).toBe("rgb(237, 231, 219)");
       expect(theme.font.toLowerCase()).toContain("courier");
       expect(theme.overflow).toBeLessThanOrEqual(0);
 

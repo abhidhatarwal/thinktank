@@ -90,14 +90,14 @@ export default async function ArticleDetailPage({
   };
 
   return (
-    <article className="bg-[#F6F1E3] text-[#111111]">
+    <article className="bg-[#EDE7DB] text-[#111111]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(articleSchema) }}
       />
 
       {/* Minimal Vintage Archival Dispatch Sheet Header */}
-      <header className="border-b-2 border-[#2C1E12] bg-[#ECE2CC] py-8 sm:py-10">
+      <header className="border-b-2 border-[#2C1E12] bg-[#E4DDD0] py-8 sm:py-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <Link
@@ -157,7 +157,7 @@ export default async function ArticleDetailPage({
           {/* Left Sticky TOC & Tools */}
           <aside className="min-w-0 lg:col-span-3 space-y-5">
             {toc.length > 0 && (
-              <nav aria-label="Table of Contents" className="no-print border border-[#4A3522] bg-[#ECE2CC] p-4">
+              <nav aria-label="Table of Contents" className="no-print border border-[#4A3522] bg-[#E4DDD0] p-4">
                 <p className="text-[11px] font-bold tracking-[0.16em] text-[#2C1E12] uppercase">
                   Contents
                 </p>
@@ -193,7 +193,7 @@ export default async function ArticleDetailPage({
                   className="w-full object-cover"
                 />
                 {(article.coverImageCaption || article.coverImageCredit) && (
-                  <figcaption className="bg-[#ECE2CC] px-3 py-2 text-[11px] text-[#4A3522]">
+                  <figcaption className="bg-[#E4DDD0] px-3 py-2 text-[11px] text-[#4A3522]">
                     {article.coverImageCaption}{" "}
                     {article.coverImageCredit && <span className="italic">({article.coverImageCredit})</span>}
                   </figcaption>
@@ -201,7 +201,7 @@ export default async function ArticleDetailPage({
               </figure>
             )}
 
-            <div className="mb-6 border-l-2 border-[#2C1E12] bg-[#ECE2CC] p-4">
+            <div className="mb-6 border-l-2 border-[#2C1E12] bg-[#E4DDD0] p-4">
               <p className="text-[10.5px] font-bold tracking-[0.16em] text-[#111111] uppercase">
                 Abstract
               </p>
@@ -242,7 +242,7 @@ export default async function ArticleDetailPage({
             )}
 
             {contributor && (
-              <section className="mt-8 border border-[#4A3522] bg-[#ECE2CC] p-5">
+              <section className="mt-8 border border-[#4A3522] bg-[#E4DDD0] p-5">
                 <p className="text-[10.5px] font-bold tracking-[0.16em] text-[#4A3522] uppercase">
                   Author Record
                 </p>
@@ -260,7 +260,7 @@ export default async function ArticleDetailPage({
           {/* Right Sidebar: Related & Most Read */}
           <aside className="no-print lg:col-span-3 space-y-5">
             {related.length > 0 && (
-              <div className="border border-[#4A3522] bg-[#ECE2CC] p-4">
+              <div className="border border-[#4A3522] bg-[#E4DDD0] p-4">
                 <h2 className="text-xs font-bold tracking-[0.14em] text-[#111111] uppercase border-b border-[#4A3522]/40 pb-2">
                   Related Records
                 </h2>
@@ -279,7 +279,7 @@ export default async function ArticleDetailPage({
               </div>
             )}
 
-            <div className="border border-[#4A3522] bg-[#ECE2CC] p-4">
+            <div className="border border-[#4A3522] bg-[#E4DDD0] p-4">
               <h2 className="text-xs font-bold tracking-[0.14em] text-[#111111] uppercase border-b border-[#4A3522]/40 pb-2">
                 Most Consulted
               </h2>

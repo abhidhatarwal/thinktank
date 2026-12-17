@@ -33,8 +33,8 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
   const regionalCountries = countries.filter((c) => c.regionId === region.id);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
-      <section className="border-b-2 border-[#111111] bg-[#ECE2CC] py-8 sm:py-10">
+    <div className="bg-[#EDE7DB] text-[#111111]">
+      <section className="border-b-2 border-[#111111] bg-[#E4DDD0] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link href="/intelligence#regions" className="font-typewriter inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#3B2E22] uppercase hover:text-[#2C1E12]">
             <ArrowLeft className="h-3.5 w-3.5" /> Return to Intelligence Desk
@@ -50,7 +50,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8 space-y-8">
           {region.strategicSignificance && (
-            <div className="border-l-4 border-[#4A3522] bg-[#ECE2CC] p-5">
+            <div className="border-l-4 border-[#4A3522] bg-[#E4DDD0] p-5">
               <h2 className="font-serif-display text-lg font-bold text-[#2C1E12]">Strategic Significance</h2>
               <p className="mt-2 text-sm text-[#111111]">{region.strategicSignificance}</p>
             </div>
@@ -76,7 +76,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
             ) : (
               <div className="mt-4 space-y-4">
                 {entries.map((e) => (
-                  <div key={e.id} className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+                  <div key={e.id} className="border border-[#8A7359] bg-[#EDE7DB] p-5">
                     <span className="text-[11px] font-semibold text-[#4A3522] uppercase">{e.subject}</span>
                     <h3 className="font-serif-display mt-1 text-lg font-bold text-[#2C1E12]">{e.headline}</h3>
                     <p className="mt-2 text-sm text-[#3B2E22]">{e.analyticalContext}</p>
@@ -89,7 +89,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
 
         <aside className="lg:col-span-4 space-y-6">
           {regionalCountries.length > 0 && (
-            <div className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+            <div className="border border-[#8A7359] bg-[#EDE7DB] p-5">
               <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">Country Dossiers</h3>
               <ul className="mt-3 space-y-2 text-xs">
                 {regionalCountries.map((c) => (
@@ -103,7 +103,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ slug
             </div>
           )}
 
-          <div className="border border-[#8A7359] bg-[#ECE2CC] p-5">
+          <div className="border border-[#8A7359] bg-[#E4DDD0] p-5">
             <h3 className="font-serif-display text-lg font-bold text-[#2C1E12]">All Regional Hubs</h3>
             <ul className="mt-3 space-y-1.5 text-xs">
               {allRegions.map((r) => (

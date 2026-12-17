@@ -93,25 +93,25 @@ export function UsersAdminClient({ users, actorRole }: { users: UserProfile[]; a
         </p>
       </div>
 
-      <form onSubmit={handleSave} className="border border-[#4A3522] bg-[#ECE2CC] p-6 grid gap-3 sm:grid-cols-3">
-        <input required type="email" placeholder="Email *" value={email} onChange={(e) => setEmail(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <input required placeholder="Full Name *" value={fullName} onChange={(e) => setFullName(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <select value={roleSlug} onChange={(e) => setRoleSlug(e.target.value as RoleSlug)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+      <form onSubmit={handleSave} className="border border-[#4A3522] bg-[#E4DDD0] p-6 grid gap-3 sm:grid-cols-3">
+        <input required type="email" placeholder="Email *" value={email} onChange={(e) => setEmail(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <input required placeholder="Full Name *" value={fullName} onChange={(e) => setFullName(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <select value={roleSlug} onChange={(e) => setRoleSlug(e.target.value as RoleSlug)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
           {isSuperAdmin && <option value="super_admin">Super Admin</option>}
           {isSuperAdmin && <option value="admin">Administrator</option>}
           <option value="editor">Editor</option>
           <option value="researcher">Author</option>
           <option value="subscriber">Subscriber</option>
         </select>
-        <input placeholder="Title / Desk" value={title} onChange={(e) => setTitle(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <input type="password" minLength={10} placeholder="Initial Password (10+ chars)" value={password} onChange={(e) => setPassword(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <button type="submit" className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold text-[#F6F1E3] uppercase hover:bg-[#111111]">
+        <input placeholder="Title / Desk" value={title} onChange={(e) => setTitle(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <input type="password" minLength={10} placeholder="Initial Password (10+ chars)" value={password} onChange={(e) => setPassword(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <button type="submit" className="border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 text-xs font-bold text-[#EDE7DB] uppercase hover:bg-[#111111]">
           Create / Update User
         </button>
         {msg && <p role="status" className="sm:col-span-3 text-xs font-bold text-[#111111]">{msg}</p>}
       </form>
 
-      <div className="border border-[#4A3522] bg-[#ECE2CC] divide-y divide-[#4A3522]/25">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] divide-y divide-[#4A3522]/25">
         {users.map((u) => {
           const canManageRow = canActorAssignRole(actorRole, u.roleSlug);
           return (
@@ -128,7 +128,7 @@ export function UsersAdminClient({ users, actorRole }: { users: UserProfile[]; a
                   <select
                     value={u.roleSlug}
                     onChange={(e) => changeRole(u, e.target.value as RoleSlug)}
-                    className="border border-[#4A3522] bg-[#F6F1E3] px-2.5 py-1 text-xs font-bold uppercase"
+                    className="border border-[#4A3522] bg-[#EDE7DB] px-2.5 py-1 text-xs font-bold uppercase"
                   >
                     {isSuperAdmin && <option value="super_admin">Super Admin</option>}
                     {isSuperAdmin && <option value="admin">Administrator</option>}
@@ -139,13 +139,13 @@ export function UsersAdminClient({ users, actorRole }: { users: UserProfile[]; a
                   <button
                     type="button"
                     onClick={() => toggleActive(u)}
-                    className="border border-[#4A3522] bg-[#F6F1E3] px-2.5 py-1 text-[11px] font-bold text-[#111111] uppercase hover:bg-[#2C1E12] hover:text-[#F6F1E3]"
+                    className="border border-[#4A3522] bg-[#EDE7DB] px-2.5 py-1 text-[11px] font-bold text-[#111111] uppercase hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
                   >
                     {u.isActive ? "Deactivate" : "Activate"}
                   </button>
                 </div>
               ) : (
-                <span className="border border-[#4A3522] bg-[#F6F1E3] px-2.5 py-1 text-[11px] font-bold text-[#4A3522] uppercase">
+                <span className="border border-[#4A3522] bg-[#EDE7DB] px-2.5 py-1 text-[11px] font-bold text-[#4A3522] uppercase">
                   {getRoleDisplayName(u.roleSlug)} (Super Admin Only)
                 </span>
               )}

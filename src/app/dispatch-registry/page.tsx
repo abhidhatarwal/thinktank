@@ -17,7 +17,7 @@ export default async function DispatchRegistryPage({
   const { status } = await searchParams;
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         title="Dispatch Registry"
         description="Register to receive verified research releases, publications, and institutional dispatches."
@@ -25,13 +25,13 @@ export default async function DispatchRegistryPage({
 
       <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-6">
         {status === "verified" && (
-          <div className="flex items-center gap-2 border border-[#4A3522] bg-[#ECE2CC] p-4 text-sm text-[#2C1E12]">
+          <div className="flex items-center gap-2 border border-[#4A3522] bg-[#E4DDD0] p-4 text-sm text-[#2C1E12]">
             <CheckCircle2 className="h-5 w-5 text-[#4A3522]" />
             Your email subscription has been verified and activated.
           </div>
         )}
         {status === "unsubscribed" && (
-          <div className="flex items-center gap-2 border border-[#8A7359] bg-[#F6F1E3] p-4 text-sm text-[#2C1E12]">
+          <div className="flex items-center gap-2 border border-[#8A7359] bg-[#EDE7DB] p-4 text-sm text-[#2C1E12]">
             <Info className="h-5 w-5 text-[#3B2E22]" />
             You have been unsubscribed from TDD research briefings.
           </div>
@@ -42,7 +42,7 @@ export default async function DispatchRegistryPage({
           </div>
         )}
 
-        <div className="border border-[#4A3522] bg-[#ECE2CC] p-6 sm:p-8">
+        <div className="border border-[#4A3522] bg-[#E4DDD0] p-6 sm:p-8">
           <h2 className="mb-4 text-lg font-bold text-[#111111] uppercase">
             Stay Informed. Think Independently.
           </h2>

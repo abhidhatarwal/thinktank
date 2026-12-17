@@ -22,7 +22,7 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="About the Institution"
         title="Thuggee and Dacoity Department"
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
         {/* Vision & Mission */}
         <div className="grid gap-6 border-y border-[#8A7359] py-10 md:grid-cols-2">
-          <div className="border border-[#8A7359] bg-[#ECE2CC] p-7">
+          <div className="border border-[#8A7359] bg-[#E4DDD0] p-7">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#4A3522] uppercase">
               <Eye className="h-4 w-4" /> Our Vision
             </div>
@@ -62,7 +62,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#CFC0A3] uppercase">
               <Compass className="h-4 w-4" /> Our Mission
             </div>
-            <p className="font-serif-display mt-3 text-xl font-semibold leading-snug text-[#ECE2CC]">
+            <p className="font-serif-display mt-3 text-xl font-semibold leading-snug text-[#E4DDD0]">
               &ldquo;To produce independent research, challenge conventional assumptions and make complex global developments understandable through evidence-based analysis.&rdquo;
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
             {PRINCIPLES.map((principle) => (
-              <div key={principle} className="flex items-center gap-3 border border-[#8A7359] bg-[#F6F1E3] px-4 py-3">
+              <div key={principle} className="flex items-center gap-3 border border-[#8A7359] bg-[#EDE7DB] px-4 py-3">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4A3522]" />
                 <span className="text-sm font-medium text-[#2C1E12]">{principle}</span>
               </div>
@@ -114,7 +114,7 @@ export default function AboutPage() {
         </div>
 
         {/* Institutional Independence */}
-        <div className="border-2 border-[#2C1E12] bg-[#ECE2CC] p-8">
+        <div className="border-2 border-[#2C1E12] bg-[#E4DDD0] p-8">
           <div className="flex items-start gap-4">
             <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-[#2C1E12]" />
             <div>

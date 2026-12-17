@@ -19,7 +19,7 @@ export default async function PublicationsPage() {
   ]);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="Institutional Repository"
         title="Publication Library"

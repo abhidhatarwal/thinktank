@@ -27,15 +27,15 @@ export function RegistrationsAdminClient({ registrations }: { registrations: Eve
         <a
           href="/api/events/registrations/export"
           download="tdd-event-registrations.csv"
-          className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#F6F1E3] uppercase"
+          className="bg-[#2C1E12] px-4 py-2 text-xs font-semibold text-[#EDE7DB] uppercase"
         >
           Export Attendees CSV
         </a>
       </div>
 
-      <div className="overflow-x-auto border border-[#4A3522] bg-[#ECE2CC]">
+      <div className="overflow-x-auto border border-[#4A3522] bg-[#E4DDD0]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#2C1E12] text-[#F6F1E3] uppercase">
+          <thead className="bg-[#2C1E12] text-[#EDE7DB] uppercase">
             <tr>
               <th className="px-4 py-3">Attendee</th>
               <th className="px-4 py-3">Event</th>
@@ -64,7 +64,7 @@ export function RegistrationsAdminClient({ registrations }: { registrations: Eve
                   <td className="px-4 py-3 uppercase font-semibold">{r.approvalStatus}</td>
                   <td className="px-4 py-3 text-[#4A3522]">{formatInstitutionalDate(r.registeredAt)}</td>
                   <td className="px-4 py-3 space-x-2">
-                    <button type="button" onClick={() => updateStatus(r.id, "approved")} className="border border-[#2C1E12] bg-[#2C1E12] px-2.5 py-1 font-bold text-[#F6F1E3] hover:bg-[#111111]">
+                    <button type="button" onClick={() => updateStatus(r.id, "approved")} className="border border-[#2C1E12] bg-[#2C1E12] px-2.5 py-1 font-bold text-[#EDE7DB] hover:bg-[#111111]">
                       Approve
                     </button>
                     <button type="button" onClick={() => updateStatus(r.id, "declined")} className="border border-[#7A1F1F] bg-[#F2DFDB] px-2.5 py-1 text-[#4A1212]">

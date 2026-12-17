@@ -70,7 +70,7 @@ export function SearchClient({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="border border-[#8A7359] bg-[#F6F1E3] p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="border border-[#8A7359] bg-[#EDE7DB] p-6 space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#3B2E22]" />
@@ -79,7 +79,7 @@ export function SearchClient({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles, publications, countries, topics, contributors, events..."
-              className="w-full border border-[#4A3522] bg-[#ECE2CC] py-2.5 pl-10 pr-4 text-sm focus:border-[#2C1E12] focus:outline-none"
+              className="w-full border border-[#4A3522] bg-[#E4DDD0] py-2.5 pl-10 pr-4 text-sm focus:border-[#2C1E12] focus:outline-none"
             />
           </div>
           <button
@@ -103,7 +103,7 @@ export function SearchClient({
                 setKind(e.target.value);
                 void runSearch(query, e.target.value, author, sort);
               }}
-              className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-xs"
+              className="mt-1 w-full border border-[#4A3522] bg-[#E4DDD0] px-3 py-2 text-xs"
             >
               {KINDS.map((k) => (
                 <option key={k} value={k}>{k === "all" ? "All Record Types" : k}</option>
@@ -120,7 +120,7 @@ export function SearchClient({
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
               placeholder="Filter by author..."
-              className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-xs"
+              className="mt-1 w-full border border-[#4A3522] bg-[#E4DDD0] px-3 py-2 text-xs"
             />
           </div>
           <div>
@@ -135,7 +135,7 @@ export function SearchClient({
                 setSort(s);
                 void runSearch(query, kind, author, s);
               }}
-              className="mt-1 w-full border border-[#4A3522] bg-[#ECE2CC] px-3 py-2 text-xs"
+              className="mt-1 w-full border border-[#4A3522] bg-[#E4DDD0] px-3 py-2 text-xs"
             >
               <option value="relevance">Relevance</option>
               <option value="date">Most Recent</option>
@@ -154,7 +154,7 @@ export function SearchClient({
                   setQuery(term);
                   void runSearch(term);
                 }}
-                className="border border-[#8A7359] bg-[#ECE2CC] px-2.5 py-0.5 text-[#2C1E12] hover:border-[#4A3522]"
+                className="border border-[#8A7359] bg-[#E4DDD0] px-2.5 py-0.5 text-[#2C1E12] hover:border-[#4A3522]"
               >
                 {term}
               </button>

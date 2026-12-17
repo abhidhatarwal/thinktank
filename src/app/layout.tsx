@@ -95,7 +95,7 @@ export default async function RootLayout({
       lang="en"
       className={`${ebGaramond.variable} ${courierPrime.variable} ${specialElite.variable} ${ibmPlex.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#E5D9BF] text-[#111111]">
+      <body className="min-h-screen flex flex-col bg-[#DCD3C4] text-[#111111]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(orgSchema) }}
@@ -106,7 +106,7 @@ export default async function RootLayout({
           currentUser={session?.user ?? null}
         />
         {settings.maintenanceMode && (
-          <div className="bg-[#2C1E12] px-4 py-2 text-center text-xs font-bold text-[#F6F1E3]">
+          <div className="bg-[#2C1E12] px-4 py-2 text-center text-xs font-bold text-[#EDE7DB]">
             Maintenance Notice: {settings.maintenanceMessage}
           </div>
         )}

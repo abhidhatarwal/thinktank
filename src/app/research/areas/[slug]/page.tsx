@@ -32,7 +32,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
   ]);
 
   return (
-    <div className="bg-[#F6F1E3] text-[#111111]">
+    <div className="bg-[#EDE7DB] text-[#111111]">
       <EditorialPageHeader
         kicker="TDD Research Programme"
         title={area.name}
@@ -97,7 +97,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   {publications.map((p) => (
-                    <div key={p.id} className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+                    <div key={p.id} className="border border-[#8A7359] bg-[#EDE7DB] p-5">
                       <span className="text-[11px] font-semibold text-[#4A3522] uppercase">{p.categoryName}</span>
                       <Link href={`/publications/${p.slug}`} className="block mt-1">
                         <h3 className="font-serif-display text-base font-bold text-[#2C1E12] hover:text-[#4A3522]">
@@ -118,7 +118,7 @@ export default async function ResearchAreaPage({ params }: { params: Promise<{ s
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="border border-[#8A7359] bg-[#F6F1E3] p-5">
+            <div className="border border-[#8A7359] bg-[#EDE7DB] p-5">
               <h2 className="font-serif-display text-lg font-bold text-[#2C1E12]">All Programmes</h2>
               <ul className="mt-3 space-y-2 text-xs">
                 {allAreas.map((other) => (

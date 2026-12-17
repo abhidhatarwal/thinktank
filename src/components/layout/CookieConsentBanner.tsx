@@ -32,11 +32,11 @@ export function CookieConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="no-print fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl border border-[#8A7359] bg-[#2C1E12] p-5 text-[#F6F1E3]"
+      className="no-print fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl border border-[#8A7359] bg-[#2C1E12] p-5 text-[#EDE7DB]"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-xs leading-relaxed text-[#E5D9BF]">
-          <p className="font-bold text-[#F6F1E3] uppercase tracking-wider">Privacy &amp; Cookie Notice</p>
+        <div className="text-xs leading-relaxed text-[#DCD3C4]">
+          <p className="font-bold text-[#EDE7DB] uppercase tracking-wider">Privacy &amp; Cookie Notice</p>
           <p className="mt-1">
             TDD uses essential session cookies for security and optional aggregated analytics. Read our{" "}
             <Link href="/cookie-policy" className="underline">
@@ -53,14 +53,14 @@ export function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => accept("essential")}
-            className="border border-[#8A7359] px-3 py-2 text-xs font-bold text-[#F6F1E3] hover:bg-[#4A3522]"
+            className="border border-[#8A7359] px-3 py-2 text-xs font-bold text-[#EDE7DB] hover:bg-[#4A3522]"
           >
             Essential Only
           </button>
           <button
             type="button"
             onClick={() => accept("all")}
-            className="border border-[#F6F1E3] bg-[#F6F1E3] px-4 py-2 text-xs font-bold text-[#111111] hover:bg-[#E5D9BF]"
+            className="border border-[#EDE7DB] bg-[#EDE7DB] px-4 py-2 text-xs font-bold text-[#111111] hover:bg-[#DCD3C4]"
           >
             Accept All
           </button>

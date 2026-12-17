@@ -25,7 +25,7 @@ export default async function AdminSeoPage() {
         </p>
       </div>
 
-      <div className="border border-[#4A3522] bg-[#ECE2CC] p-6 space-y-2 text-xs">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] p-6 space-y-2 text-xs">
         <div className="flex items-center justify-between border-b border-[#2C1E12] pb-2">
           <h2 className="text-base font-bold tracking-wider text-[#111111] uppercase">Global SEO Defaults</h2>
           <Link href="/admin/settings" className="font-bold underline text-[#111111]">Edit in General Settings</Link>
@@ -38,9 +38,9 @@ export default async function AdminSeoPage() {
         </div>
       </div>
 
-      <div className="overflow-x-auto border border-[#4A3522] bg-[#F6F1E3]">
+      <div className="overflow-x-auto border border-[#4A3522] bg-[#EDE7DB]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#2C1E12] text-[#F6F1E3] uppercase tracking-wider">
+          <thead className="bg-[#2C1E12] text-[#EDE7DB] uppercase tracking-wider">
             <tr>
               <th className="px-4 py-3">Article</th>
               <th className="px-4 py-3">Status</th>
@@ -51,7 +51,7 @@ export default async function AdminSeoPage() {
           </thead>
           <tbody className="divide-y divide-[#4A3522]/25">
             {articles.map((a) => (
-              <tr key={a.id} className="hover:bg-[#ECE2CC]">
+              <tr key={a.id} className="hover:bg-[#E4DDD0]">
                 <td className="px-4 py-3 font-bold text-[#111111]">{a.title}</td>
                 <td className="px-4 py-3 uppercase">{a.status}</td>
                 <td className="px-4 py-3">{a.status === "published" && a.isIndexable ? "Indexed" : "Noindex / Draft"}</td>

@@ -64,38 +64,38 @@ export function IntelligenceAdminClient({
         <p className="text-xs text-[#4A3522]">Publish verified Global Situation Monitor and lawful OSINT entries.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="border border-[#4A3522] bg-[#ECE2CC] p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="border border-[#4A3522] bg-[#E4DDD0] p-6 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <input required placeholder="Headline *" value={headline} onChange={(e) => { setHeadline(e.target.value); setSlug(slugifyText(e.target.value)); }} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-sm" />
-          <input required placeholder="Slug *" value={slug} onChange={(e) => setSlug(slugifyText(e.target.value))} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs font-mono" />
-          <select value={entryType} onChange={(e) => setEntryType(e.target.value as IntelligenceEntry["entryType"])} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+          <input required placeholder="Headline *" value={headline} onChange={(e) => { setHeadline(e.target.value); setSlug(slugifyText(e.target.value)); }} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-sm" />
+          <input required placeholder="Slug *" value={slug} onChange={(e) => setSlug(slugifyText(e.target.value))} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs font-mono" />
+          <select value={entryType} onChange={(e) => setEntryType(e.target.value as IntelligenceEntry["entryType"])} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
             <option value="situation_monitor">Global Situation Monitor</option>
             <option value="osint_research">OSINT Research</option>
           </select>
-          <input required placeholder="Country or Region Label *" value={countryOrRegion} onChange={(e) => setCountryOrRegion(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <select value={regionId} onChange={(e) => setRegionId(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+          <input required placeholder="Country or Region Label *" value={countryOrRegion} onChange={(e) => setCountryOrRegion(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <select value={regionId} onChange={(e) => setRegionId(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
             {regions.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
-          <input required placeholder="Subject *" value={subject} onChange={(e) => setSubject(e.target.value)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-          <select value={verificationStatus} onChange={(e) => setVerificationStatus(e.target.value as VerificationStatus)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+          <input required placeholder="Subject *" value={subject} onChange={(e) => setSubject(e.target.value)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+          <select value={verificationStatus} onChange={(e) => setVerificationStatus(e.target.value as VerificationStatus)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
             <option value="verified_public_record">Verified Public Record</option>
             <option value="corroborated_osint">Corroborated OSINT</option>
             <option value="developing_unverified">Developing / Unverified</option>
           </select>
-          <select value={confidenceAssessment} onChange={(e) => setConfidenceAssessment(e.target.value as ConfidenceLevel)} className="border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs">
+          <select value={confidenceAssessment} onChange={(e) => setConfidenceAssessment(e.target.value as ConfidenceLevel)} className="border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs">
             <option value="High">Confidence: High</option>
             <option value="Moderate">Confidence: Moderate</option>
             <option value="Low">Confidence: Low</option>
             <option value="Preliminary">Confidence: Preliminary</option>
           </select>
         </div>
-        <textarea required rows={3} placeholder="Analytical Context *" value={analyticalContext} onChange={(e) => setAnalyticalContext(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-sm" />
-        <input placeholder="Verification Methodology (public records, satellite cross-check...)" value={verificationMethodology} onChange={(e) => setVerificationMethodology(e.target.value)} className="w-full border border-[#4A3522] bg-[#F6F1E3] px-3 py-2 text-xs" />
-        <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#F6F1E3] uppercase">Publish Entry</button>
+        <textarea required rows={3} placeholder="Analytical Context *" value={analyticalContext} onChange={(e) => setAnalyticalContext(e.target.value)} className="w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-sm" />
+        <input placeholder="Verification Methodology (public records, satellite cross-check...)" value={verificationMethodology} onChange={(e) => setVerificationMethodology(e.target.value)} className="w-full border border-[#4A3522] bg-[#EDE7DB] px-3 py-2 text-xs" />
+        <button type="submit" className="bg-[#2C1E12] px-5 py-2.5 text-xs font-semibold text-[#EDE7DB] uppercase">Publish Entry</button>
         {msg && <p className="text-xs font-semibold text-[#111111]">{msg}</p>}
       </form>
 
-      <div className="border border-[#4A3522] bg-[#ECE2CC] divide-y divide-[#4A3522]/25">
+      <div className="border border-[#4A3522] bg-[#E4DDD0] divide-y divide-[#4A3522]/25">
         {entries.map((entry) => (
           <div key={entry.id} className="p-4 text-xs">
             <p className="font-semibold text-[#111111]">{entry.headline}</p>
