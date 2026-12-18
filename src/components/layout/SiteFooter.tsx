@@ -22,11 +22,6 @@ export function SiteFooter({ settings }: SiteFooterProps) {
               <p className="mt-0.5 text-xs italic text-[#CFC0A3]">
                 {settings.tagline}
               </p>
-              <p className="mt-1 text-[11px] text-[#CFC0A3]">
-                <a href={`mailto:${settings.contactEmail}`} className="underline hover:text-[#EDE7DB]">
-                  {settings.contactEmail}
-                </a>
-              </p>
             </div>
           </div>
 
