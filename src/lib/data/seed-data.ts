@@ -1471,18 +1471,6 @@ Readers may cite TDD publications using the bibliographic references provided on
       updatedAt: daysAgo(10),
     },
     {
-      id: "wp-3",
-      slug: "cookie-policy",
-      title: "Cookie Policy",
-      subtitle: "Essential Session & Consent Preferences",
-      contentMarkdown: `## Essential & Optional Cookies
-
-TDD uses strictly necessary HttpOnly session cookies to secure authenticated editorial sessions and remember your cookie consent preference. Optional analytics remain inactive unless explicitly enabled.`,
-      pageType: "legal",
-      isPublished: true,
-      updatedAt: daysAgo(10),
-    },
-    {
       id: "wp-4",
       slug: "editorial-policy",
       title: "Editorial Policy",

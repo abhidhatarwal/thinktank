@@ -14,7 +14,7 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { name: /THUGGEE AND DACOITY DEPARTMENT/i })).toBeVisible();
-    await expect(page.getByText("Insight Unveiled", { exact: true })).toHaveCount(1);
+    await expect(page.locator("main").getByText("Insight Unveiled", { exact: true })).toHaveCount(1);
     await expect(page.getByText("Insight Unveiled.", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Explore Research" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Discover TDD" })).toBeVisible();
@@ -29,11 +29,17 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     expect(navLabels).not.toContain("Contact");
     expect(navLabels.slice(-1)).toEqual(["About TDD"]);
 
-    // Footer includes Dispatch Registry, Contact, and Editorial Policy once (no Editorial Portal duplicate)
+    // Footer includes logo, title, tagline, Dispatch Registry & Contact Us buttons, and the 3 policy links (no Cookies, About TDD, or Editorial Policy column links)
     const footer = page.locator("footer");
     await expect(footer.getByRole("link", { name: "Dispatch Registry" })).toBeVisible();
-    await expect(footer.getByRole("link", { name: "Contact", exact: true })).toBeVisible();
-    await expect(footer.getByRole("link", { name: "Editorial Policy" })).toHaveCount(1);
+    await expect(footer.getByRole("link", { name: "Contact Us", exact: true })).toBeVisible();
+    await expect(footer.getByText("Insight Unveiled", { exact: true })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Privacy Policy" })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Terms of Use" })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Disclaimer" })).toBeVisible();
+    await expect(footer.getByRole("link", { name: /Cookie/i })).toHaveCount(0);
+    await expect(footer.getByRole("link", { name: "Editorial Policy" })).toHaveCount(0);
+    await expect(footer.getByRole("link", { name: "About TDD" })).toHaveCount(0);
     await expect(footer.getByRole("link", { name: "Editorial Portal" })).toHaveCount(0);
     await expect(footer.getByRole("link", { name: "RSS Feed" })).toHaveCount(0);
 
@@ -45,9 +51,9 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(page.getByRole("heading", { name: "Featured Publications" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Coming Soon" }).first()).toBeVisible();
 
-    // Tagline is absent on secondary pages
+    // Tagline is absent inside secondary page main headers
     await page.goto("/about");
-    await expect(page.getByText("Insight Unveiled", { exact: true })).toHaveCount(0);
+    await expect(page.locator("main").getByText("Insight Unveiled", { exact: true })).toHaveCount(0);
 
     // Dispatch Registry page handles subscriptions cleanly
     await page.goto("/dispatch-registry");

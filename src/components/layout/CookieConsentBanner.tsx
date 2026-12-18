@@ -39,10 +39,6 @@ export function CookieConsentBanner() {
           <p className="font-bold text-[#EDE7DB] uppercase tracking-wider">Privacy &amp; Cookie Notice</p>
           <p className="mt-1">
             TDD uses essential session cookies for security and optional aggregated analytics. Read our{" "}
-            <Link href="/cookie-policy" className="underline">
-              Cookie Policy
-            </Link>{" "}
-            and{" "}
             <Link href="/privacy-policy" className="underline">
               Privacy Policy
             </Link>
