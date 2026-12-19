@@ -61,8 +61,20 @@ export async function generateMetadata(): Promise<Metadata> {
       description: settings.seoDefaultDescription,
       images: [settings.seoDefaultOgImage],
     },
+    manifest: "/manifest.webmanifest",
+    appleWebApp: {
+      capable: true,
+      title: settings.siteAbbreviation || "TDD",
+      statusBarStyle: "default",
+    },
     icons: {
-      icon: settings.faviconUrl,
+      icon: [
+        { url: "/tdd-icon-32.png?v=3", sizes: "32x32", type: "image/png" },
+        { url: `${settings.faviconUrl || "/tdd-icon-192.png"}?v=3`, sizes: "192x192", type: "image/png" },
+        { url: "/favicon.ico?v=3", type: "image/x-icon" },
+      ],
+      shortcut: [{ url: "/favicon.ico?v=3", type: "image/x-icon" }],
+      apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
     },
   };
 }
