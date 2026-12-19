@@ -29,14 +29,7 @@ export default async function ResearchIndexPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-8">
-            <LatestAnalysisFeed
-              initialArticles={articlesRes.items}
-              totalCount={articlesRes.total}
-              categories={categories}
-            />
-          </div>
-          <aside className="min-w-0 lg:col-span-4 space-y-6">
+          <aside className="order-2 min-w-0 space-y-6 lg:order-1 lg:col-span-4">
             <div className="border-t-2 border-[#2C1E12] border-x border-b border-x-[#8A7359] border-b-[#8A7359] bg-[#EDE7DB] p-6">
               <h2 className="font-serif-display text-xl font-bold text-[#2C1E12]">
                 Research Programmes
@@ -55,6 +48,13 @@ export default async function ResearchIndexPage() {
               </ul>
             </div>
           </aside>
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-8">
+            <LatestAnalysisFeed
+              initialArticles={articlesRes.items}
+              totalCount={articlesRes.total}
+              categories={categories}
+            />
+          </div>
         </div>
       </section>
     </div>

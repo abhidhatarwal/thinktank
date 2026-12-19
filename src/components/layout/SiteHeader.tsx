@@ -47,21 +47,21 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
           {isStaff ? (
             <Link
               href="/admin"
-              className="whitespace-nowrap border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
+              className="inline-flex h-8 items-center justify-center whitespace-nowrap border border-[#4A3522] bg-[#E4DDD0] px-2.5 text-[11px] font-bold leading-none text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
             >
               {getRolePortalLabel(currentUser.roleSlug)}
             </Link>
           ) : currentUser ? (
             <Link
               href="/account"
-              className="whitespace-nowrap border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
+              className="inline-flex h-8 items-center justify-center whitespace-nowrap border border-[#4A3522] bg-[#E4DDD0] px-2.5 text-[11px] font-bold leading-none text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
             >
               Account
             </Link>
           ) : (
             <Link
               href="/auth/login"
-              className="whitespace-nowrap border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
+              className="inline-flex h-8 items-center justify-center whitespace-nowrap border border-[#4A3522] bg-[#E4DDD0] px-2.5 text-[11px] font-bold leading-none text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
             >
               Sign In
             </Link>
@@ -71,7 +71,7 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Open global search"
-            className="inline-flex items-center gap-1.5 border border-[#4A3522] bg-[#E4DDD0] px-2.5 py-1.5 text-[11px] font-bold text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB]"
+            className="inline-flex h-8 w-8 items-center justify-center gap-1.5 border border-[#4A3522] bg-[#E4DDD0] text-[11px] font-bold leading-none text-[#111111] hover:bg-[#2C1E12] hover:text-[#EDE7DB] sm:w-auto sm:px-2.5"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Search</span>
@@ -82,7 +82,7 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center border border-[#4A3522] bg-[#E4DDD0] p-1.5 text-[#111111] lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center border border-[#4A3522] bg-[#E4DDD0] text-[#111111] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
