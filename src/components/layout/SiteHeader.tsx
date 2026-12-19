@@ -39,7 +39,7 @@ export function SiteHeader({ navItems, currentUser }: SiteHeaderProps) {
     <header className="sticky top-0 z-40 border-b border-[#2C1E12] bg-[#EDE7DB]">
       {/* Compact library nameplate & actions */}
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-        <Link href="/" className="min-w-0 shrink focus:outline-none" aria-label="TDD Home">
+        <Link href="/" className="inline-flex min-w-0 shrink items-center focus:outline-none" aria-label="TDD Home">
           <TddLogo variant="light" />
         </Link>
 

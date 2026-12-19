@@ -20,9 +20,9 @@ export function TddLogo({
   const logoSrc = src || "/tdd-mark.png";
 
   return (
-    <span className={`font-typewriter inline-flex min-w-0 items-center gap-2.5 ${className}`}>
+    <span className={`font-typewriter flex min-w-0 items-center gap-2.5 ${className}`}>
       <span
-        className={`inline-flex shrink-0 items-center justify-center ${
+        className={`flex shrink-0 items-center justify-center ${
           isDarkBg ? "bg-[#EDE7DB] px-2 py-1" : ""
         }`}
       >
@@ -30,16 +30,16 @@ export function TddLogo({
           src={logoSrc}
           alt="TDD Emblem"
           width={compact ? 48 : 54}
-          height={compact ? 36 : 41}
-          className={`shrink-0 object-contain ${
-            compact ? "h-9 w-auto" : "h-9 sm:h-11 w-auto"
+          height={compact ? 33 : 37}
+          className={`block shrink-0 object-contain ${
+            compact ? "h-8 w-auto" : "h-8 sm:h-10 w-auto"
           } ${isMono ? "grayscale contrast-125" : ""}`}
         />
       </span>
 
       {!compact && (
         <span
-          className="text-[10px] leading-tight font-bold tracking-[0.06em] uppercase sm:text-sm md:text-base sm:tracking-[0.08em]"
+          className="inline-flex items-center pt-[2px] text-[10px] leading-tight font-bold tracking-[0.06em] uppercase sm:text-sm sm:leading-none md:text-base sm:tracking-[0.08em]"
           style={{ color: textPrimary }}
         >
           Thuggee and Dacoity Department
