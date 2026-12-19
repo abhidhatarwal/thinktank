@@ -29,17 +29,17 @@ export function TddLogo({
         <img
           src={logoSrc}
           alt="TDD Emblem"
-          width={compact ? 48 : 42}
-          height={compact ? 36 : 32}
+          width={compact ? 48 : 54}
+          height={compact ? 36 : 41}
           className={`shrink-0 object-contain ${
-            compact ? "h-9 w-auto" : "h-8 w-auto"
+            compact ? "h-9 w-auto" : "h-9 sm:h-11 w-auto"
           } ${isMono ? "grayscale contrast-125" : ""}`}
         />
       </span>
 
       {!compact && (
         <span
-          className="hidden truncate text-xs font-bold tracking-[0.1em] uppercase md:inline-block"
+          className="text-[10px] leading-tight font-bold tracking-[0.06em] uppercase sm:text-sm md:text-base sm:tracking-[0.08em]"
           style={{ color: textPrimary }}
         >
           Thuggee and Dacoity Department

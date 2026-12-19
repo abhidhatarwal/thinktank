@@ -13,11 +13,11 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { name: /THUGGEE AND DACOITY DEPARTMENT/i })).toBeVisible();
-    await expect(page.locator("main").getByText("Insight Unveiled", { exact: true })).toHaveCount(1);
+    await expect(page.locator("header").getByText(/THUGGEE AND DACOITY DEPARTMENT/i)).toBeVisible();
+    await expect(page.locator("main").getByText("Insight Unveiled", { exact: true })).toHaveCount(0);
     await expect(page.getByText("Insight Unveiled.", { exact: true })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Explore Research" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Discover TDD" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore Research" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Discover TDD" })).toHaveCount(0);
 
     // No top Subscribe button or homepage newsletter section
     await expect(page.locator("header").getByRole("link", { name: "Subscribe" })).toHaveCount(0);

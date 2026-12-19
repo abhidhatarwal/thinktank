@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { HeroSection } from "@/components/home/HeroSection";
 import { LatestAnalysisFeed } from "@/components/home/LatestAnalysisFeed";
 import { ComingSoonNotice } from "@/components/ui/ComingSoonNotice";
 import {
@@ -31,10 +30,7 @@ export default async function HomePage() {
 
   return (
     <div className="bg-[#EDE7DB] text-[#111111]">
-      <HeroSection
-        title={settings.siteTitle}
-        tagline={settings.tagline}
-      />
+      <h1 className="sr-only">{settings.siteTitle}</h1>
 
       <div className="mx-auto max-w-5xl divide-y divide-[#4A3522]/45 px-4 sm:px-6">
         {/* Featured Analysis */}
