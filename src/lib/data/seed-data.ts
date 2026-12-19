@@ -1505,13 +1505,10 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
   const navigationItems: NavigationItem[] = [
     { id: "nav-1", label: "Home", href: "/", location: "header", displayOrder: 1, isVisible: true, openInNewTab: false },
     { id: "nav-2", label: "Research", href: "/research", location: "header", displayOrder: 2, isVisible: true, openInNewTab: false },
-    { id: "nav-3", label: "Geopolitics", href: "/geopolitics", location: "header", displayOrder: 3, isVisible: true, openInNewTab: false },
-    { id: "nav-4", label: "Strategic Affairs", href: "/strategic-affairs", location: "header", displayOrder: 4, isVisible: true, openInNewTab: false },
-    { id: "nav-5", label: "Publications", href: "/publications", location: "header", displayOrder: 5, isVisible: true, openInNewTab: false },
-    { id: "nav-6", label: "Data & Intelligence", href: "/intelligence", location: "header", displayOrder: 6, isVisible: true, openInNewTab: false },
-    { id: "nav-7", label: "Contributors", href: "/contributors", location: "header", displayOrder: 7, isVisible: true, openInNewTab: false },
-    { id: "nav-8", label: "Events", href: "/events", location: "header", displayOrder: 8, isVisible: true, openInNewTab: false },
-    { id: "nav-9", label: "About TDD", href: "/about", location: "header", displayOrder: 9, isVisible: true, openInNewTab: false },
+    { id: "nav-5", label: "Publications", href: "/publications", location: "header", displayOrder: 3, isVisible: true, openInNewTab: false },
+    { id: "nav-6", label: "Data & Intelligence", href: "/intelligence", location: "header", displayOrder: 4, isVisible: true, openInNewTab: false },
+    { id: "nav-7", label: "Contributors", href: "/contributors", location: "header", displayOrder: 5, isVisible: true, openInNewTab: false },
+    { id: "nav-9", label: "About TDD", href: "/about", location: "header", displayOrder: 6, isVisible: true, openInNewTab: false },
   ];
 
   const siteSettings: SiteSettings = {

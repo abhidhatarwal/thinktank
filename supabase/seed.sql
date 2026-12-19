@@ -663,11 +663,8 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.navigation_items (label, href, location, display_order, is_visible) VALUES
   ('Home', '/', 'header', 1, TRUE),
   ('Research', '/research', 'header', 2, TRUE),
-  ('Geopolitics', '/geopolitics', 'header', 3, TRUE),
-  ('Strategic Affairs', '/strategic-affairs', 'header', 4, TRUE),
-  ('Publications', '/publications', 'header', 5, TRUE),
-  ('Data & Intelligence', '/intelligence', 'header', 6, TRUE),
-  ('Contributors', '/contributors', 'header', 7, TRUE),
-  ('Events', '/events', 'header', 8, TRUE),
-  ('About TDD', '/about', 'header', 9, TRUE)
+  ('Publications', '/publications', 'header', 3, TRUE),
+  ('Data & Intelligence', '/intelligence', 'header', 4, TRUE),
+  ('Contributors', '/contributors', 'header', 5, TRUE),
+  ('About TDD', '/about', 'header', 6, TRUE)
 ON CONFLICT DO NOTHING;

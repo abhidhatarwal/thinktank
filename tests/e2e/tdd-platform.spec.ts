@@ -23,8 +23,10 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     await expect(page.locator("header").getByRole("link", { name: "Subscribe" })).toHaveCount(0);
     await expect(page.locator("#newsletter")).toHaveCount(0);
 
-    // Top nav excludes Dispatch Registry and Contact (they remain in the footer) and ends with About TDD
+    // Top nav excludes redundant sub-categories, Dispatch Registry, and Contact, ending with About TDD
     const navLabels = await page.locator("header nav ul li a").allInnerTexts();
+    expect(navLabels).not.toContain("Geopolitics");
+    expect(navLabels).not.toContain("Strategic Affairs");
     expect(navLabels).not.toContain("Dispatch Registry");
     expect(navLabels).not.toContain("Contact");
     expect(navLabels.slice(-1)).toEqual(["About TDD"]);
