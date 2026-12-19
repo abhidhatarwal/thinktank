@@ -268,4 +268,5 @@ export const siteSettingsUpdateSchema = z.object({
   maintenanceMode: z.boolean().default(false),
   maintenanceMessage: z.string().trim().max(500).default("Scheduled maintenance in progress."),
   newsletterDoubleOptIn: z.boolean().default(true),
+  portalVisibility: z.record(z.string(), z.unknown()).optional(),
 });

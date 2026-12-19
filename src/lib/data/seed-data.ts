@@ -1,3 +1,4 @@
+import { DEFAULT_PORTAL_VISIBILITY } from "../portal-visibility";
 import { hashPassword } from "../security";
 import type {
   AnalyticsSummary,
@@ -1549,6 +1550,7 @@ Demonstration profiles, events, and datasets marked as demonstration items exist
     maintenanceMessage: "The TDD platform is currently undergoing scheduled editorial maintenance.",
     newsletterDoubleOptIn: true,
     demoContentRemoved: !includeDemoContent,
+    portalVisibility: DEFAULT_PORTAL_VISIBILITY,
   };
 
   const mediaAssets: MediaAsset[] = [

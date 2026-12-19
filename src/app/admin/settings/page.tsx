@@ -11,5 +11,5 @@ export default async function AdminSettingsPage() {
   const session = await getCurrentSession();
   if (!session || !canManageSiteAdministration(session.user.roleSlug)) redirect("/admin");
   const settings = await getSiteSettings();
-  return <SettingsAdminClient initialSettings={settings} />;
+  return <SettingsAdminClient initialSettings={settings} actorRole={session.user.roleSlug} />;
 }

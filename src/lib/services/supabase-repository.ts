@@ -300,6 +300,7 @@ export async function sbGetSiteSettings(): Promise<SiteSettings> {
     maintenanceMessage: data.maintenance_message ?? "",
     newsletterDoubleOptIn: Boolean(data.newsletter_double_opt_in),
     demoContentRemoved: Boolean(data.demo_content_removed),
+    portalVisibility: (data.portal_visibility as SiteSettings["portalVisibility"]) ?? undefined,
   };
 }
 
@@ -325,6 +326,7 @@ export async function sbUpdateSiteSettings(actor: UserProfile, updates: Partial<
       maintenance_mode: updates.maintenanceMode,
       maintenance_message: updates.maintenanceMessage,
       newsletter_double_opt_in: updates.newsletterDoubleOptIn,
+      ...(updates.portalVisibility ? { portal_visibility: updates.portalVisibility } : {}),
     })
     .eq("setting_key", "global");
   await logAudit(db, actor, "settings.updated", "site_settings", "global", { fields: Object.keys(updates) });

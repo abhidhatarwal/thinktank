@@ -28,6 +28,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { getRolePortalVisibility, type PortalVisibilityMap } from "@/lib/portal-visibility";
 import { getRoleDisplayName, getRolePortalLabel, hasMinimumRole } from "@/lib/rbac";
 import type { RoleSlug, UserProfile } from "@/lib/types";
 import { SignOutButton } from "../auth/SignOutButton";
@@ -67,16 +68,26 @@ const ADMIN_NAV: NavDef[] = [
 
 export function AdminShell({
   user,
+  portalVisibility,
   children,
 }: {
   user: UserProfile;
   mode?: "supabase" | "local_store";
+  portalVisibility?: PortalVisibilityMap;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const visibleNav = ADMIN_NAV.filter((item) => hasMinimumRole(user.roleSlug, item.minRole));
+  const roleVisibility = getRolePortalVisibility(user.roleSlug, portalVisibility);
+  const hiddenSet = new Set(roleVisibility.hiddenPages);
+  const visibleNav = ADMIN_NAV.filter(
+    (item) => hasMinimumRole(user.roleSlug, item.minRole) && !hiddenSet.has(item.href)
+  );
+  const isRouteHidden =
+    pathname !== "/admin" &&
+    pathname !== "/admin/settings" &&
+    roleVisibility.hiddenPages.some((href) => pathname?.startsWith(href));
 
   return (
     <div className="admin-ui min-h-screen flex bg-[#EDE7DB] text-[#111111]">
@@ -158,7 +169,24 @@ export function AdminShell({
           </span>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          {isRouteHidden ? (
+            <div className="border border-[#4A3522] bg-[#E4DDD0] p-6 text-xs text-[#111111]">
+              <h2 className="text-base font-bold uppercase tracking-wider">Section Hidden</h2>
+              <p className="mt-2 text-[#4A3522]">
+                This portal section has been hidden for the {getRoleDisplayName(user.roleSlug)} profile by an administrator.
+              </p>
+              <Link
+                href="/admin"
+                className="mt-4 inline-block border border-[#2C1E12] bg-[#2C1E12] px-4 py-2 font-bold text-[#EDE7DB] uppercase hover:bg-[#111111]"
+              >
+                Return to Overview
+              </Link>
+            </div>
+          ) : (
+            children
+          )}
+        </main>
       </div>
     </div>
   );

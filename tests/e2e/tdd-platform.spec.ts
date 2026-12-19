@@ -236,6 +236,16 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
       await expect(page.getByText(acc.expectedPortal)).toBeVisible();
       await expect(page.getByText(`Signed in as ${acc.expectedName} (${acc.expectedLabel})`)).toBeVisible();
 
+      if (acc.expectedLabel === "SUPER ADMIN" || acc.expectedLabel === "ADMINISTRATOR") {
+        await expect(page.locator("[data-overview-section='metricsGrid']")).toBeVisible();
+        await expect(page.locator("[data-overview-section='activitySummary']")).toBeVisible();
+        await expect(page.getByRole("link", { name: "Configure Overview Sections" })).toBeVisible();
+      } else {
+        await expect(page.locator("[data-overview-section='metricsGrid']")).toHaveCount(0);
+        await expect(page.locator("[data-overview-section='activitySummary']")).toHaveCount(0);
+        await expect(page.getByRole("link", { name: "Configure Overview Sections" })).toHaveCount(0);
+      }
+
       const theme = await page.evaluate(() => {
         const container = document.querySelector(".admin-ui");
         if (!container) return { bg: "", font: "", overflow: 999 };
@@ -295,6 +305,26 @@ test.describe("TDD Institutional Platform — End-to-End Verification", () => {
     // Administrator is redirected away from Security Audit Logs
     await page.goto("/admin/audit-logs");
     await expect(page).toHaveURL(/\/admin$/);
+
+    // Administrator can configure Author Overview & Sidebar Visibility (cannot alter Super Admin tab)
+    await page.goto("/admin/settings");
+    const tabList = page.getByRole("tablist", { name: "Profile visibility selector" });
+    await expect(tabList.getByRole("tab", { name: "Super Admin" })).toHaveCount(0);
+    await tabList.getByRole("tab", { name: "Author" }).click();
+    await page.getByLabel(/Activity Summary/i).check();
+    await page.getByLabel("Media Library").uncheck();
+    await page.getByRole("button", { name: "Save Settings" }).click();
+    await expect(page.getByRole("status")).toContainText(/visibility updated/i);
+
+    // Verify Author now sees Activity Summary on /admin and Media Library is hidden from Author sidebar
+    await page.context().clearCookies();
+    await page.goto("/auth/login");
+    await page.getByLabel("Email Address").fill("author@thetdd.online");
+    await page.getByLabel("Password").fill("TDD-Researcher-Local-2026!");
+    await page.getByRole("button", { name: "Sign In" }).click();
+    await expect(page).toHaveURL(/\/admin/);
+    await expect(page.locator("[data-overview-section='activitySummary']")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Admin Modules" }).getByRole("link", { name: "Media Library" })).toHaveCount(0);
   });
 
   test("Security hardening: rejects SVG/spoofed uploads, blocks //evil.example redirect, blocks javascript: nav href, and escapes CSV formulas", async ({ page }) => {

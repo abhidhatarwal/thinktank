@@ -1,3 +1,5 @@
+import type { PortalVisibilityMap } from "./portal-visibility";
+
 export type RoleSlug = "super_admin" | "admin" | "editor" | "researcher" | "subscriber";
 
 export type ArticleStatus =
@@ -509,6 +511,7 @@ export interface SiteSettings {
   maintenanceMessage: string;
   newsletterDoubleOptIn: boolean;
   demoContentRemoved: boolean;
+  portalVisibility?: PortalVisibilityMap;
 }
 
 export interface AuditLog {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getRolePortalVisibility, normalizePortalVisibility } from "@/lib/portal-visibility";
 import {
   buildCitations,
   canActorAssignRole,
@@ -121,5 +122,28 @@ describe("Security, RBAC & Editorial Workflow", () => {
     expect((await checkRateLimitAsync(key, 2, 60_000)).allowed).toBe(true);
     expect((await checkRateLimitAsync(key, 2, 60_000)).allowed).toBe(true);
     expect((await checkRateLimitAsync(key, 2, 60_000)).allowed).toBe(false);
+  });
+
+  it("applies role-scoped portal visibility defaults and sanitizes hidden pages", () => {
+    expect(getRolePortalVisibility("super_admin").overviewSections).toEqual({
+      metricsGrid: true,
+      recentManuscripts: true,
+      operationalActions: true,
+      activitySummary: true,
+    });
+    expect(getRolePortalVisibility("admin").overviewSections.activitySummary).toBe(true);
+    expect(getRolePortalVisibility("editor").overviewSections.metricsGrid).toBe(false);
+    expect(getRolePortalVisibility("editor").overviewSections.activitySummary).toBe(false);
+    expect(getRolePortalVisibility("researcher").overviewSections.recentManuscripts).toBe(true);
+    expect(getRolePortalVisibility("researcher").overviewSections.activitySummary).toBe(false);
+
+    const sanitized = normalizePortalVisibility({
+      researcher: {
+        overviewSections: { activitySummary: true },
+        hiddenPages: ["/admin", "/admin/audit-logs", "/admin/media"],
+      },
+    });
+    expect(sanitized.researcher.overviewSections.activitySummary).toBe(true);
+    expect(sanitized.researcher.hiddenPages).toEqual(["/admin/media"]);
   });
 });

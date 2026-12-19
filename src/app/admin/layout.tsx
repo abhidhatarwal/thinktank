@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { canAccessAdminDashboard } from "@/lib/security";
 import { getCurrentSession } from "@/lib/services/auth";
+import { getSiteSettings } from "@/lib/services/repository";
 
 export const metadata: Metadata = {
   title: "Institutional Portal",
@@ -21,8 +22,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect("/account");
   }
 
+  const settings = await getSiteSettings();
+
   return (
-    <AdminShell user={session.user} mode={session.mode}>
+    <AdminShell
+      user={session.user}
+      mode={session.mode}
+      portalVisibility={settings.portalVisibility}
+    >
       {children}
     </AdminShell>
   );
